@@ -201,6 +201,18 @@ function vNwInfo(){
   const cfg=S.nw;
   const rpeRows=Object.entries(RPE_MAT).sort((a,b)=>b[0]-a[0]).map(([rpe,arr])=>`<tr><td><b>${Number(rpe).toFixed(1).replace('.',',')}</b></td>${[0,2,4,6,9].map(idx=>`<td>${String(arr[idx]).replace('.',',')} %</td>`).join('')}</tr>`).join('');
   return `
+  <div class="c" id="haltungKarte">
+    <h3>Haltung: Was stimmt?</h3>
+    <ul style="margin:6px 0 0 18px;padding:0;font-size:14px">
+      <li style="margin-bottom:6px"><b>Die eine perfekte Haltung gibt es nicht.</b> Körper sind verschieden gebaut. Dass eine bestimmte Haltung Rückenschmerzen verursacht, ist nicht belegt.</li>
+      <li style="margin-bottom:6px"><b>Wechseln ist besser als gerade sitzen.</b> Steh beim Sitzen öfter kurz auf und beweg dich. In einer kleineren Studie bekamen Büroangestellte so seltener Nacken- und Kreuzschmerzen.</li>
+      <li style="margin-bottom:6px"><b>Kraft hilft deinem Rücken.</b> Wer regelmäßig trainiert, bekommt seltener Kreuzschmerzen. Empfohlen sind 2 bis 3 Einheiten pro Woche. Kräftigung kann auch Nacken und oberen Rücken aufrichten, ein Versprechen gegen Schmerzen ist das nicht.</li>
+      <li><b>Dehnen macht beweglich, aber nicht gerade.</b> Für die Haltung bringt Dehnen allein nichts. Beweglicher wirst du auch durch Krafttraining mit Gewichten über den ganzen Weg.</li>
+    </ul>
+    <p class="m" style="margin:8px 0 0;font-size:12px">Quellen: Swain 2020, Waongenngarm 2021, Shiri 2018, Warneke 2024 und 2025, Alizadeh 2023. Bei anhaltenden oder starken Schmerzen bitte ärztlich abklären.</p>
+    <div class="r"><button type="button" class="b s" data-a="open" data-i="p6">Plan „Rücken &amp; Haltung“ ansehen</button></div>
+  </div>
+
 
   <div class="c">
     <h3>3 Mythen, die NWOS bewusst ausschließt</h3>

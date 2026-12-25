@@ -2,6 +2,19 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.10.0 (25.12.2026)
+
+- Plan „Rücken & Haltung“ ergänzt: Rumänisches Kreuzheben mit Kurzhanteln, Hüftheben und seitlicher Unterarmstütz, dazu eine Beschreibung des Ziels
+- Neue Karte „Haltung: Was stimmt?“ unter Mehr, Wissen, mit Quellen
+- Hüftbeuger-Dehnung genauer erklärt, elf Dehnübungen haben jetzt eine Zeitangabe
+- Formulierungen in Plänen, Aufwärmen und Einleitung versprechen keine „bessere Haltung“ und keinen Ausgleich von „Dysbalancen“ mehr
+- Alle 341 Übungen einzeln geprüft: über 100 Anleitungen neu geschrieben, weil der allgemeine Text nicht zur Haltung passte (zum Beispiel Hip Thrust, Konzentrationscurl, Kreuzheben)
+- Hinweise zu Griff, Stand, Gerät und Atmung berichtigt. Dehnübungen nennen die Dauer nur noch einmal
+- Bilder verbessert: Außenrotation in Seitlage, Handgelenkübungen bewegen die Hand, Schulterpresse und Reverse Butterfly mit Griffen, Türkischer Aufstand mit Stütz auf dem Boden, Hände beim erhöhten Liegestütz auf dem Kasten
+- Ein beschädigtes laufendes Training verhindert den Start der App nicht mehr
+- Scheibenrechner stürzt bei riesigen Zahlen nicht mehr ab, ungültige Tage wie der 31. Februar werden aussortiert
+- Kilo-Angaben überall mit Komma, langer Verlauf öffnet sich etwa viermal so schnell
+
 ## 31.9.0 (25.12.2026)
 
 - Typische Fehler ansehen: 169 Übungen zeigen unter der Animation zusammen 310 Fehler mit „So nicht“ und „Besser“

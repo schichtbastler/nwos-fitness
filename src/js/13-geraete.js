@@ -16,6 +16,8 @@ if(h('liegestütz','stütz','plank','crunch','sit-up','brücke','hüftheben','fr
 if(h('wand','wall angel'))a(N,'Wand');if(h('bank-dips','copenhagen'))a(N,'Stabile Bank');if(h('erhöhten händen'))a(N,'Stabile Bank oder Tisch');if(h('erhöhten füßen'))a(N,'Stabile Bank');if(h('australische'))a(N,'Tiefe Stange oder Schlingentrainer');if(h('rückenstrecker'))a(N,'Rückenstreckerbank oder Matte');if(h('wadenheben'))a(O,'Stufe');if(h('pistol'))a(O,'Festhalten (z. B. Türrahmen)');if(h('tiefe hocke'))a(O,'Polster unter den Fersen');if(h('türrahmen'))a(N,'Türrahmen')}
 else if(EQL[q])a(N,EQL[q]);else a(N,q);
 if(q==='Gymnastikball'&&h('wand'))a(N,'Wand');if(q==='Medizinball'&&h('wall ball'))a(N,'Wand');if(q==='Bauchroller'||h('rollout'))a(O,'Matte (für die Knie)');if(q==='Foam Roller'||q==='Sandbag')a(O,'Matte');if(h('seitlich')&&q==='Körpergewicht'&&h('unterarmstütz'))a(N,'Matte');
+if(id==='khvorg')N.splice(0,N.length,'Kurzhanteln');if(id==='ballbank')a(N,'Kurzhanteln');if(id==='einarmkabel')N.splice(0,N.length,'Kabelzug (Turm oder Station)','Einzelgriff (D-Griff)');if(id==='kbrudernbeide')N.splice(0,N.length,'Zwei Kettlebells');
+const wb=N.indexOf('Verstellbare Bank (etwa 30°)');if(wb>=0&&id==='inclinecurl')N[wb]='Verstellbare Bank (etwa 45 bis 60°)';if(wb>=0&&id==='khrudernst')N[wb]='Verstellbare Bank (etwa 30 bis 45°)';if(id==='frontknie'||id==='lhoverhead'){const p=O.indexOf('Nackenpolster');if(p>=0)O.splice(p,1)}
 return EQC[id]={n:N,o:O.filter(t=>!N.includes(t))}}
 const eqHas=(id,sel)=>eqOf(id).n.some(t=>sel==='Maschine (Gerät)'?t.startsWith('Gerät:'):t===sel);
 const eqAll=()=>[...new Set(E.flatMap(e=>eqOf(e.id).n.map(t=>t.startsWith('Gerät:')?'Maschine (Gerät)':t)))].sort((a,b)=>a.localeCompare(b,'de'));

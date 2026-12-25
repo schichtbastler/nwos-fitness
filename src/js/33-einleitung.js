@@ -21,7 +21,7 @@ const OB_GOALS=[
   ['fatloss','Abnehmen und straffen','Körperfett reduzieren, Muskeln erhalten und ein sinnvolles Energiedefizit einplanen.'],
   ['muscle','Muskeln aufbauen','Gezielter Muskelaufbau mit ausgewogenem Wochenvolumen für alle Muskelgruppen.'],
   ['strength','Stärker werden','Maximalkraft in den großen Grundübungen systematisch erhöhen.'],
-  ['fitness','Fitter und gesünder werden','Allgemeine Fitness, stabile Körperhaltung und ein starker Rücken für den Alltag.'],
+  ['fitness','Fitter und gesünder werden','Allgemeine Fitness, ein belastbarer Rücken und mehr Kraft für den Alltag.'],
   ['glutes','Beine und Gesäß betonen','Schwerpunkt auf Unterkörper und Gesäß, ergänzt durch ausgewogenes Oberkörpertraining.'],
   ['express','Kurz und zeiteffizient','Kompakte Einheiten für einen vollen Alltag mit hoher Wirksamkeit pro Minute.']
 ];

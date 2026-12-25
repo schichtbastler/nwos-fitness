@@ -230,6 +230,17 @@ V3.donkey=(e,rep)=>{const K=vierfuss(K3(e)),s=seite(rep),a=K.mix(2,100)*V3_R,D=[
 V3.fire=(e,rep)=>{const K=vierfuss(K3(e)),s=seite(rep),d=sr(s),a=K.mix(3,78)*V3_R;K.beinD(s,[.04,-Math.cos(a),d*Math.sin(a)],[-1,.0+.1*e,d*.02]);K.fuss(s,Math.PI,0);return K.o};
 const seiteLiegen=(K)=>{K.rumpf([0,14,0],{up:[-1,.12,0],side:[-.12,-1,0]});K.arm('r',[-62,5,9],[-.2,-.1,1]);K.arm('l',[-22,2.6,17],[-.5,.6,1]);return K};
 V3.clamshell=e=>{const K=seiteLiegen(K3(e));K.beinD('r',[.62,-.09,.78],[.74,-.06,-.67]);const a=K.mix(0,52)*V3_R;K.bein('l',v3a(K.o.zr,[0,5,0]),[.4,Math.sin(a)*1.5+.01,Math.cos(a)]);K.o.fu.r=K.o.fu.l={t:[.6,0,.8]};return K.o};
+// Seitlage links, der rechte Arm liegt oben. Nur der Unterarm dreht nach oben.
+V3.aussenrotkh=e=>{const K=K3(e);K.rumpf([0,14,0],{up:[1,.12,0],side:[-.12,1,0]});K.arm('l',[62,5,9],[.2,-.1,1]);const a=K.mix(-38,62)*V3_R;K.armD('r',[-1,-.05,.12],[0,Math.sin(a),Math.cos(a)]);
+  K.beinD('l',[-.62,-.09,.78],[-.74,-.06,-.67]);K.bein('r',v3a(K.o.zl,[0,5,0]),[-.4,.01,1]);K.o.fu.r=K.o.fu.l={t:[-.6,0,.8]};K.o.gd=0;return K.o};
+// Handgelenk: Der Unterarm liegt auf dem Oberschenkel, nur die Hand bewegt sich (wf = Beugung in Grad, gw = Ort des Gewichts)
+const handgelenk=(e,a,b,eine)=>{const K=sitz(K3(e),{v:54,kopf:-22}),w=K.mix(a,b);K.o.gw={};K.beide((s,d)=>{K.arm(s,[29.5,42.5,d*9.5],[-.6,-.5,d*.12]);const W=K.o['w'+s],D=v3n(v3a(W,K.o['e'+s],-1)),r=w*V3_R,P=v3a(W,D,-5);
+  K.o.gw[s]=v3a(P,[D[0]*Math.cos(r)-D[1]*Math.sin(r),D[0]*Math.sin(r)+D[1]*Math.cos(r),D[2]],7)});K.o.wf=w;K.o.g=v3m(K.o.gw.l,K.o.gw.r,.5);if(eine){K.o.g=K.o.gw.r;K.arm('l',[23,47,-9],[-.6,-.5,-.12]);K.o.gw.l=null}K.o.gd=0;return K.o};
+V3.handcurl=e=>handgelenk(e,-42,38);V3.handgelenkbeug=e=>handgelenk(e,-42,38,1);V3.fingerextens=e=>handgelenk(e,-42,34,1);
+V3.schulterpresse=e=>{const K=sitz(K3(e),{v:-6,kopf:4});K.beide((s,d)=>{const S=K.o['s'+s];K.arm(s,[S[0]+K.mix(7,3),S[1]+K.mix(3,42.5),d*K.mix(21,16)],[.35,-1,d*.8])});return K.o};
+// Türkischer Aufstand: gezeigt wird der erste Teil bis zum Sitz auf der Hand
+V3.tga=e=>{const K=K3(e),a=K.mix(2,62)*V3_R;K.rumpf([0,8.4,0],{up:[-Math.cos(a),Math.sin(a),0],tw:-K.mix(4,16),kopf:K.mix(4,-6)});const S=K.o.sr;K.arm('r',[S[0]+1,S[1]+43.6,S[2]+1],[-1,0,.4]);
+  K.arm('l',v3k(e,[[0,[-34,3,-44]],[.5,[-40,2.6,-34]],[1,[-34,2.6,-24]]]),[-.4,.2,-1]);K.bein('r',[33,2.4,13],[0,1,.1]);K.fuss('r',0,.1);K.bein('l',[58,4.6,-20],[0,1,0]);K.o.fu.l={t:[.25,1,-.1]};return K.o};
 V3.seitbeinheben=e=>{const K=seiteLiegen(K3(e));const a=K.mix(0,24)*V3_R;K.beide((s,d)=>{const D=[Math.cos(a),Math.sin(a)-(s==='r'?.06*(1-e):.0),0];K.beinD(s,D,D);K.o.fu[s]=zehVorn});return K.o};
 const seitbeuge=(e,rep,q)=>{const K=K3(e),s=q.s||seite(rep),d=sr(s),h=andere(s),t=e;const zb=d*q.z1,zs=-d*q.z2,y=q.y0+(q.y1-q.y0)*t,z=d*(q.p0+(q.p1-q.p0)*t);K.rumpf([-13*t,y,z],{v:34*t});
   K.bein(s,[0,2.4+(q.hop?q.hop*Math.sin(Math.PI*t):0),q.gleit?d*(8+(q.z1-8)*t):zb],[1,.2,d*.5]);K.bein(h,[0,2.4,zs],[1,0,-d*.1]);K.fuss(s,0,.3);K.fuss(h,0,.1);K.beide((k,n)=>K.arm(k,v3a(v3a(K.o.nk,K.f,18),[0,-13,n*2.5]),[0,-1,n]));return K.o};
@@ -319,8 +330,8 @@ const V3_ABLAUF={
 const V3_PAT={};
 Object.keys(V3_ABLAUF).forEach(id=>{const {b_,...q}=V3_ABLAUF[id],alt=PAT[ANI[id]];if(alt)V3_PAT[id]={...alt,...(b_?{k:b_,b:PAT[b_].b,p:PAT[b_].p,v:undefined}:{}),...q}});
 const V3_WT={ballbank:'db',multipresse:'bb',multibank:'bb'}; // Gewicht, das nicht im Gerätenamen steckt
-const V3_RAHMEN={rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
-const V3_BLICK={rudergeraet:50,clamshell:24,seitbeinheben:20}; // Kamerawinkel
+const V3_RAHMEN={sandbagpress:[[0,176,0]],wallball:[[34,176,0]],rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
+const V3_BLICK={rudergeraet:50,aussenrotkh:22,tga:46,clamshell:24,seitbeinheben:20}; // Kamerawinkel
 const patOf=id=>V3_PAT[id]||PAT[ANI[id]];
 // Einfache 2D-Zeichnung aus denselben Haltungen (Seitenansicht, leicht von vorn)
 function drawV3(id,e,P,G){

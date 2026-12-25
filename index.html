@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fitness Planer 31.9.0
+  Fitness Planer 31.10.0
   KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
   mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
   Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
@@ -746,7 +746,7 @@ body.in-tr .autoreg-up,body.in-tr .autoreg-dn{border:0;border-radius:var(--r-fla
 <div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
 <script>
 // Wird beim Bauen aus package.json eingesetzt
-const APP_VERSION='31.9.0';
+const APP_VERSION='31.10.0';
 const MN={schulter:'Schultern',brust:'Brust',bizeps:'Bizeps',trizeps:'Trizeps',unterarm:'Unterarme',bauch:'Bauch',ruecken:'Oberer Rücken',lat:'Latissimus',uruecken:'Unterer Rücken',gesaess:'Gesäß',quad:'Oberschenkel vorn',beuger:'Oberschenkel hinten',waden:'Waden',nacken:'Nacken',hueftbeuger:'Hüftbeuger',adduktor:'Adduktoren'};
 const M=[['schulter',20,30,7,6,'fb'],['brust',9,38,9,7,'f'],['bizeps',25,46,4.5,9,'f'],['trizeps',25,46,4.5,9,'b'],['unterarm',28,64,4,9,'fb'],['bauch',6,60,6,11,'f'],['ruecken',8,34,9,8,'b'],['lat',13,48,6,10,'b'],['uruecken',4,64,4,6,'b'],['gesaess',8,80,9,7,'b'],['quad',9,94,7,14,'f'],['beuger',9,94,7,14,'b'],['waden',9,116,5,9,'fb'],['nacken',0,21,5,4,'fb'],['hueftbeuger',8,74,5,5,'f'],['adduktor',4,90,3.5,9,'f']];
 const TIPS={
@@ -765,7 +765,7 @@ beinstrecker:'Drehpunkt auf Kniehöhe, das Polster liegt knapp über den Knöche
 brustpresse:'Sitzhöhe so einstellen, dass die Griffe auf Brusthöhe liegen. Die Schulterblätter liegen an der Lehne.',
 butterfly:'Sitzhöhe so einstellen, dass die Ellbogen etwa auf Schulterhöhe sind. Die Arme bleiben leicht gebeugt.',
 crosstrainer:'Einen niedrigen Widerstand wählen und erst nach einigen Minuten steigern. Die Schrittlänge bequem einstellen.',
-einarmkabel:'Das Kabel oben einstellen, mit leichtem Gewicht beginnen und fest stehen. Der Oberkörper bleibt stabil.',
+einarmkabel:'Das Kabel oben einstellen und das Polster so, dass die Oberschenkel fest darunter sitzen. Mit leichtem Gewicht beginnen.',
 ergometer:'Den Sattel so einstellen, dass das Knie unten leicht gebeugt bleibt. Mit niedrigem Widerstand starten.',
 facepull:'Das Seil auf Gesichtshöhe oder etwas darüber einstellen und mit etwas Abstand zum Gerät stehen.',
 frontkabel:'Das Kabel ganz unten einstellen und mit dem Rücken zum Gerät stehen.',
@@ -774,7 +774,7 @@ indoorcycling:'Der Sattel steht etwa auf Hüfthöhe, der Lenker so, dass der Rü
 intervalllauf:'Das Notaus-Band am Laufband befestigen und das Tempo schrittweise steigern.',
 kabelabduktion:'Die Manschette am Knöchel befestigen, das Kabel unten einstellen und sich mit der Hand am Gerät abstützen.',
 kabeladd:'Die Manschette am Knöchel des gerätenahen Beins befestigen, das Kabel unten einstellen und mit der Hand abstützen.',
-kabelbrust:'Das Kabel auf Brusthöhe einstellen und seitlich zum Gerät stehen, den Griff in einer Hand.',
+kabelbrust:'Das Kabel auf Brusthöhe einstellen und mit dem Rücken zum Gerät stehen, den Griff in einer Hand.',
 kabelcross:'Beide Kabel auf Brusthöhe einstellen und in Schrittstellung vor der Maschine stehen.',
 kabelcrunch:'Das Seil oben einstellen, mit etwas Abstand zum Gerät knien und das Seil am Kopf fixieren.',
 kabelcurl:'Das Kabel ganz unten einstellen, eine gerade oder SZ-Stange verwenden und nah am Gerät stehen.',
@@ -803,7 +803,7 @@ rudern:'Die Füße gegen die Platte stellen, die Knie leicht beugen und den Grif
 rueckenmasch:'Den Drehpunkt der Maschine auf Höhe der Hüfte einstellen und die Beine fest unter dem Polster fixieren.',
 schraegmasch:'Die Sitzhöhe so einstellen, dass die Griffe auf Höhe der oberen Brust liegen. Der Rücken liegt an der Lehne.',
 schulterpresse:'Die Sitzhöhe so einstellen, dass die Griffe auf Schulterhöhe liegen. Der Rücken liegt an der Lehne.',
-seilrudern:'Das Kabel auf Brust- bis Gesichtshöhe einstellen und mit Abstand zum Gerät stehen, das Seil mit beiden Händen.',
+seilrudern:'Das Kabel auf Bauch- bis Brusthöhe einstellen, die Füße gegen die Platte stellen und das Seil mit beiden Händen fassen.',
 seithebenkabel:'Das Kabel ganz unten einstellen und seitlich zum Gerät stehen, den Griff mit der gerätefernen Hand.',
 sitzwaden:'Das Polster liegt auf den unteren Oberschenkeln, die Fußballen stehen auf der Platte, die Fersen sind frei.',
 stepper:'Einen niedrigen Widerstand wählen und die Handgriffe nur zum Balancieren nutzen.',
@@ -914,7 +914,7 @@ const E=[
 ['khknie','Kniebeuge mit Kurzhanteln','Beine','quad','gesaess,beuger','Kurzhanteln',1,'Hanteln seitlich halten, Füße hüftbreit, tief beugen und aufrichten.'],
 ['khlunge','Gehende Ausfallschritte','Beine','quad','gesaess,beuger','Kurzhanteln',2,'Mit Hanteln in den Händen Schritt für Schritt vorwärts gehen, jeweils tief in den Ausfallschritt.'],
 ['khfliege','Fliegende auf der Schrägbank','Brust','brust','schulter','Kurzhanteln',2,'Bank leicht schräg, Hanteln über der Brust. Arme im Bogen öffnen und wieder zusammenführen.'],
-['khpullover','Kurzhantel-Pullover','Brust','brust','lat,trizeps','Kurzhantel',2,'Quer auf der Bank, die Hantel mit gestreckten Armen hinter den Kopf senken und wieder über die Brust ziehen.'],
+['khpullover','Kurzhantel-Pullover','Brust','brust','lat,trizeps','Kurzhantel',2,'Auf der Bank liegend die Hantel mit fast gestreckten Armen hinter den Kopf senken und wieder über die Brust ziehen.'],
 ['khschraeg','Schrägbankdrücken mit Kurzhanteln','Brust','brust','schulter,trizeps','Kurzhanteln',2,'Bank auf etwa 30 Grad, Hanteln zur oberen Brust senken und nach oben drücken.'],
 ['zottman','Zottman Curl','Arme','bizeps','unterarm','Kurzhanteln',2,'Hanteln im Untergriff hochcurlen, oben drehen und im Obergriff langsam absenken.'],
 ['inclinecurl','Schrägbank-Curl','Arme','bizeps','','Kurzhanteln',2,'Zurückgelehnt auf der schrägen Bank, Arme hängen lassen, curlen und langsam absenken.'],
@@ -971,19 +971,19 @@ const E=[
 ['dnacken','Nackendehnung','Dehnen','nacken','','Körpergewicht',1,'Aufrecht sitzen, das Ohr zur Schulter neigen und die Position halten. 20 bis 30 Sekunden pro Seite.','Die Schulter der gedehnten Seite bleibt unten, nicht ruckartig ziehen.'],
 ['dbrust','Brustdehnung im Türrahmen','Dehnen','brust','schulter','Körpergewicht',1,'Unterarm am Türrahmen, einen Schritt nach vorn gehen, bis die Brust zieht. 20 bis 30 Sekunden pro Seite.','Der Ellbogen bleibt etwa auf Schulterhöhe, nicht ins Hohlkreuz fallen.'],
 ['dschulter','Schulterdehnung quer','Dehnen','schulter','ruecken','Körpergewicht',1,'Einen Arm gestreckt quer vor die Brust ziehen und mit dem anderen Arm heranhalten. 20 bis 30 Sekunden.','Die Schulter nicht hochziehen, der Zug kommt hinten an der Schulter.'],
-['dtrizeps','Trizepsdehnung','Dehnen','trizeps','schulter','Körpergewicht',1,'Einen Ellbogen über den Kopf beugen, die Hand zwischen die Schulterblätter, mit der anderen Hand den Ellbogen sanft ziehen.','Der Rücken bleibt gerade, den Kopf nicht nach vorn schieben.'],
-['dbizeps','Bizepsdehnung','Dehnen','bizeps','brust,unterarm','Körpergewicht',1,'Den Arm seitlich ausstrecken, die Handfläche an die Wand legen und den Oberkörper leicht wegdrehen.','Nur bis zu einem angenehmen Zug dehnen, nicht in den Schmerz gehen.'],
+['dtrizeps','Trizepsdehnung','Dehnen','trizeps','schulter','Körpergewicht',1,'Einen Ellbogen über den Kopf beugen, die Hand zwischen die Schulterblätter, mit der anderen Hand den Ellbogen sanft ziehen. 30 Sekunden pro Seite.','Der Rücken bleibt gerade, den Kopf nicht nach vorn schieben.'],
+['dbizeps','Bizepsdehnung','Dehnen','bizeps','brust,unterarm','Körpergewicht',1,'Den Arm seitlich ausstrecken, die Handfläche an die Wand legen und den Oberkörper leicht wegdrehen. 30 Sekunden pro Seite.','Nur bis zu einem angenehmen Zug dehnen, nicht in den Schmerz gehen.'],
 ['dunterarm','Unterarmdehnung','Dehnen','unterarm','','Körpergewicht',1,'Arm nach vorn strecken, die Hand mit der anderen Hand sanft nach oben oder unten ziehen. 20 Sekunden je Richtung.','Der Ellbogen bleibt gestreckt, langsam nachlassen.'],
-['dlat','Latissimus-Dehnung','Dehnen','lat','ruecken','Körpergewicht',1,'Hände an einem Pfosten oder Türrahmen, das Gesäß nach hinten schieben und den Oberkörper nach unten sinken lassen.','Die Arme bleiben gestreckt, der Rücken ist lang statt rund.'],
-['dobrucken','Dehnung oberer Rücken','Dehnen','ruecken','schulter','Körpergewicht',1,'Beide Hände vor dem Körper falten, die Arme nach vorn strecken und den oberen Rücken rund machen.','Ruhig weiteratmen, der Kopf sinkt zwischen die Arme.'],
+['dlat','Latissimus-Dehnung','Dehnen','lat','ruecken','Körpergewicht',1,'Hände an einem Pfosten oder Türrahmen, das Gesäß nach hinten schieben und den Oberkörper nach unten sinken lassen. 30 Sekunden halten.','Die Arme bleiben gestreckt, der Rücken ist lang statt rund.'],
+['dobrucken','Dehnung oberer Rücken','Dehnen','ruecken','schulter','Körpergewicht',1,'Beide Hände vor dem Körper falten, die Arme nach vorn strecken und den oberen Rücken rund machen. 30 Sekunden halten.','Ruhig weiteratmen, der Kopf sinkt zwischen die Arme.'],
 ['dukrucken','Dehnung unterer Rücken','Dehnen','uruecken','gesaess','Körpergewicht',1,'In Rückenlage ein oder beide Knie zur Brust ziehen und halten. 20 bis 30 Sekunden.','Der Kopf bleibt am Boden, bei Beschwerden nur ein Knie heranziehen.'],
-['dkind','Kindhaltung','Dehnen','uruecken','lat,gesaess','Körpergewicht',1,'Kniend das Gesäß auf die Fersen setzen, die Arme nach vorn strecken und die Stirn ablegen.','Ruhig in den Bauch atmen, bei Kniebeschwerden ein Kissen unterlegen.'],
-['dhueft','Hüftbeuger-Dehnung','Dehnen','hueftbeuger','quad','Körpergewicht',1,'Im Ausfallschritt das hintere Knie am Boden, das Becken nach vorn schieben, bis die Hüftvorderseite zieht.','Den Oberkörper aufrecht halten und das Becken leicht nach hinten kippen.'],
+['dkind','Kindhaltung','Dehnen','uruecken','lat,gesaess','Körpergewicht',1,'Kniend das Gesäß auf die Fersen setzen, die Arme nach vorn strecken und die Stirn ablegen. 30 Sekunden halten.','Ruhig in den Bauch atmen, bei Kniebeschwerden ein Kissen unterlegen.'],
+['dhueft','Hüftbeuger-Dehnung','Dehnen','hueftbeuger','quad','Körpergewicht',1,'Halb knien: ein Fuß vorn, das hintere Knie am Boden. Gesäß der knienden Seite anspannen und das Becken aufrichten, als ziehst du die Gürtelschnalle nach oben. Diese Spannung halten und die Hüfte wenige Zentimeter nach vorn schieben, bis es vorn an der Hüfte zieht. 30 Sekunden pro Seite.','Nicht ins Hohlkreuz ausweichen, der Oberkörper bleibt aufrecht. Sticht es in der Leiste, hör auf und lass es bei Wiederholung abklären.'],
 ['dquad','Oberschenkeldehnung vorn','Dehnen','quad','hueftbeuger','Körpergewicht',1,'Im Stand die Ferse zum Gesäß ziehen, die Knie bleiben nah beieinander. 20 bis 30 Sekunden pro Seite.','Nicht ins Hohlkreuz fallen, zum Festhalten eine Wand nutzen.'],
-['dbeuger','Beinbeuger-Dehnung','Dehnen','beuger','uruecken','Körpergewicht',1,'Ein Bein gestreckt auf eine Erhöhung stellen, den Oberkörper mit geradem Rücken nach vorn neigen.','Der Rücken bleibt gerade, die Dehnung kommt hinten am Oberschenkel.'],
-['dgesaess','Gesäßdehnung im Liegen','Dehnen','gesaess','beuger','Körpergewicht',1,'In Rückenlage einen Knöchel auf das gegenüberliegende Knie legen und das Bein zur Brust ziehen.','Der Kopf bleibt am Boden, langsam heranziehen.'],
+['dbeuger','Beinbeuger-Dehnung','Dehnen','beuger','uruecken','Körpergewicht',1,'Ein Bein gestreckt auf eine Erhöhung stellen, den Oberkörper mit geradem Rücken nach vorn neigen. 30 Sekunden pro Seite.','Der Rücken bleibt gerade, die Dehnung kommt hinten am Oberschenkel.'],
+['dgesaess','Gesäßdehnung im Liegen','Dehnen','gesaess','beuger','Körpergewicht',1,'In Rückenlage einen Knöchel auf das gegenüberliegende Knie legen und das Bein zur Brust ziehen. 30 Sekunden pro Seite.','Der Kopf bleibt am Boden, langsam heranziehen.'],
 ['dadduktor','Adduktorendehnung','Dehnen','adduktor','','Körpergewicht',1,'Im breiten Stand das Gewicht zu einer Seite verlagern, das andere Bein bleibt gestreckt. 20 Sekunden pro Seite.','Beide Füße bleiben am Boden, das gebeugte Knie über dem Fuß.'],
-['dwade','Wadendehnung','Dehnen','waden','','Körpergewicht',1,'Mit einem Fuß einen Schritt zurück, die Ferse bleibt am Boden, das vordere Knie beugen.','Das hintere Bein bleibt gestreckt, die Zehen zeigen nach vorn.'],
+['dwade','Wadendehnung','Dehnen','waden','','Körpergewicht',1,'Mit einem Fuß einen Schritt zurück, die Ferse bleibt am Boden, das vordere Knie beugen. 30 Sekunden pro Seite.','Das hintere Bein bleibt gestreckt, die Zehen zeigen nach vorn.'],
 ['drotation','Wirbelsäulenrotation','Dehnen','uruecken','bauch','Körpergewicht',1,'In Rückenlage die gebeugten Knie zu einer Seite sinken lassen, die Schultern bleiben am Boden.','Langsam atmen und nur so weit drehen, wie es angenehm ist.'],
 ['katzekuh','Katzenbuckel und Kuhhaltung','Dehnen','uruecken','ruecken,bauch','Körpergewicht',1,'Im Vierfüßlerstand abwechselnd den Rücken rund machen und durchhängen lassen, im Atemrhythmus.','Langsame, fließende Bewegung ohne Ruck am Ende.'],
 ['foamrucken','Foam Roller Rücken','Dehnen','ruecken','uruecken','Foam Roller',1,'Rückenlage auf der Rolle, Hände hinter dem Kopf, mit den Füßen vor und zurück rollen. Nur oberen und mittleren Rücken.','Nicht über den unteren Rücken rollen, auf druckempfindlichen Stellen kurz verweilen.'],
@@ -1023,7 +1023,7 @@ const E=[
 ['rueckenmasch','Rückenstrecker an der Maschine','Rücken','uruecken','gesaess','Maschine',1,'Sitzend den Oberkörper gegen das Polster nach hinten drücken und kontrolliert zurückführen.','Nicht ins Hohlkreuz überstrecken, mit leichtem Gewicht arbeiten.'],
 ['ruderm','Rudermaschine sitzend','Rücken','ruecken','lat,bizeps','Maschine',1,'Brust am Polster, die Griffe zum Körper ziehen und die Schulterblätter zusammenführen.','Die Schultern bleiben unten, nicht mit dem Oberkörper nachhelfen.'],
 ['latzugeng','Enger Latzug','Rücken','lat','bizeps,ruecken','Kabelzug',1,'Mit engem Griff die Stange zur oberen Brust ziehen und langsam zurückführen.','Die Ellbogen nah am Körper führen.'],
-['seilrudern','Seilrudern am Kabelzug','Rücken','ruecken','lat,bizeps','Kabelzug',1,'Mit dem Seil zum Gesicht oder zur Brust ziehen, die Ellbogen führen nach hinten.','Die Schultern bleiben unten, der Oberkörper aufrecht.'],
+['seilrudern','Seilrudern am Kabelzug','Rücken','ruecken','lat,bizeps','Kabelzug',1,'Das Seil im Sitzen zur Brust ziehen, die Ellbogen führen nach hinten.','Die Schultern bleiben unten, der Oberkörper aufrecht.'],
 ['einarmkabel','Einarmiger Latzug','Rücken','lat','bizeps,ruecken','Kabelzug',2,'Mit einer Hand am Kabel von oben zur Schulter ziehen und kontrolliert zurückführen.','Die Hüfte stabil halten, nicht zur Seite drehen.'],
 ['ballheben','L-Heben auf dem Gymnastikball','Rücken','ruecken','schulter,uruecken','Gymnastikball',2,'Bauchlage auf dem Ball, die Arme zu einem L anheben und die Schulterblätter zusammenführen.','Mit leichtem Gewicht oder ganz ohne arbeiten, der Nacken bleibt lang.'],
 ['aussenrot','Außenrotation am Kabelzug','Rücken','schulter','ruecken','Kabelzug',1,'Ellbogen am Körper, den Unterarm nach außen drehen und kontrolliert zurückführen.','Sehr leichtes Gewicht, die Drehung kommt aus der Schulter.'],
@@ -1083,8 +1083,8 @@ const E=[
 ['beinpendel','Beinpendeln','Dehnen','hueftbeuger','beuger,gesaess','Körpergewicht',1,'An einer Wand abstützen und das Bein locker vor und zurück schwingen.','Der Oberkörper bleibt aufrecht, die Schwünge werden langsam größer.'],
 ['handgelenkkreisen','Handgelenkkreisen','Dehnen','unterarm','','Körpergewicht',1,'Die Hände zu Fäusten schließen und die Handgelenke langsam in beide Richtungen kreisen lassen.','Langsam und ohne Druck bewegen.'],
 ['seitdehnung','Seitdehnung im Stand','Dehnen','lat','bauch','Körpergewicht',1,'Aufrecht stehen, einen Arm über den Kopf strecken und den Oberkörper zur Seite neigen. 20 bis 30 Sekunden pro Seite.','Nicht nach vorn kippen, die Hüfte bleibt gerade.'],
-['schmetterling','Schmetterling-Dehnung','Dehnen','adduktor','gesaess','Körpergewicht',1,'Im Sitzen die Fußsohlen aneinanderlegen, die Knie sinken lassen und den Rücken gerade halten.','Nicht auf die Knie drücken, der Rücken bleibt lang.'],
-['taubendehnung','Taubenhaltung','Dehnen','gesaess','hueftbeuger','Körpergewicht',2,'Ein Bein angewinkelt vor dem Körper am Boden, das andere nach hinten gestreckt, den Oberkörper nach vorn absenken.','Bei Knieschmerzen die Position verändern oder auslassen.'],
+['schmetterling','Schmetterling-Dehnung','Dehnen','adduktor','gesaess','Körpergewicht',1,'Im Sitzen die Fußsohlen aneinanderlegen, die Knie sinken lassen und den Rücken gerade halten. 30 Sekunden halten.','Nicht auf die Knie drücken, der Rücken bleibt lang.'],
+['taubendehnung','Taubenhaltung','Dehnen','gesaess','hueftbeuger','Körpergewicht',2,'Ein Bein angewinkelt vor dem Körper am Boden, das andere nach hinten gestreckt, den Oberkörper nach vorn absenken. 30 Sekunden pro Seite.','Bei Knieschmerzen die Position verändern oder auslassen.'],
 ['ballkniebeuge','Kniebeuge mit Ball an der Wand','Beine','quad','gesaess','Gymnastikball',1,'Den Ball zwischen Rücken und Wand klemmen, in die Kniebeuge gehen und wieder aufrichten.','Die Füße etwas nach vorn stellen, die Knie bleiben über den Füßen.'],
 ['ballbruecke','Hüftheben mit Füßen auf dem Ball','Beine','gesaess','beuger,uruecken','Gymnastikball',2,'Rückenlage, die Fersen auf dem Ball, die Hüfte anheben und kontrolliert senken.','Der Ball soll nicht wegrollen, das Gesäß fest anspannen.'],
 ['ballbeincurl','Beincurl auf dem Gymnastikball','Beine','beuger','gesaess','Gymnastikball',2,'Rückenlage, Fersen auf dem Ball, die Hüfte anheben und den Ball zum Gesäß heranrollen.','Die Hüfte bleibt oben, langsam rollen.'],
@@ -1152,7 +1152,7 @@ const E=[
 ['kabeltrizeps','Trizepsdrücken am Seil','Arme','trizeps','','Kabelzug',1,'Mit dem Seil am oberen Kabel nach unten durchstrecken und die Hände am Ende leicht nach außen führen.','Die Ellbogen bleiben am Körper.'],
 ['krebsgang','Krebsgang','Ganzkörper','trizeps','bauch,schulter','Körpergewicht',2,'Im Sitzen mit Händen und Füßen am Boden die Hüfte anheben und rückwärts laufen.','Die Hüfte bleibt oben, kleine Schritte.'],
 ['hockwechsel','Hocke zum Stand mit Reichen','Ganzkörper','quad','schulter,gesaess','Körpergewicht',1,'Aus der tiefen Hocke aufstehen und die Arme über den Kopf strecken, dann wieder in die Hocke gehen.','Aufrecht bleiben und die Arme bewusst strecken.'],
-['kabelbrust','Einarmige Brustpresse am Kabelzug','Brust','brust','trizeps,schulter','Kabelzug',1,'Seitlich zum Kabel eine Hand nach vorn drücken, der Rumpf bleibt stabil und dreht nicht mit.','Ein Fuß steht vor dem anderen für den Halt.']
+['kabelbrust','Einarmige Brustpresse am Kabelzug','Brust','brust','trizeps,schulter','Kabelzug',1,'Mit dem Rücken zum Kabel eine Hand nach vorn drücken, der Rumpf bleibt stabil und dreht nicht mit.','Ein Fuß steht vor dem anderen für den Halt.']
 ].map(a=>({id:a[0],n:a[1],g:a[2],p:a[3].split(','),s:a[4].split(','),eq:a[5],lv:a[6],how:a[7],tip:a[8]||TIPS[a[0]]||''}));
 const P=[
 {id:'p1',n:'Einstieg Ganzkörper',goal:'Fitness',lv:1,days:[{t:'Tag A',ex:[['presse',3,'12'],['liege',3,'10'],['latzug',3,'12'],['plank',3,'30 Sek.']]},{t:'Tag B',ex:[['aus',3,'10'],['schulterpresse',3,'10'],['rudern',3,'12'],['crunch',3,'15']]}]},
@@ -1160,7 +1160,7 @@ const P=[
 {id:'p3',n:'Muskelaufbau Push/Pull/Beine',goal:'Muskelaufbau',lv:3,days:[{t:'Push',ex:[['bank',4,'8'],['schulter',3,'10'],['seit',3,'12'],['dips',3,'12']]},{t:'Pull',ex:[['klimm',4,'6'],['pendlay',3,'10'],['zottman',3,'12']]},{t:'Beine',ex:[['knie',4,'8'],['kreuz',3,'6'],['hacksquat',3,'12'],['waden',4,'15']]}]},
 {id:'p4',n:'Zuhause ohne Geräte',goal:'Fitness',lv:1,days:[{t:'Oberkörper',ex:[['liege',3,'10'],['bankdip',3,'10'],['inclinepush',3,'8'],['superman',3,'12'],['plank',3,'30 Sek.']]},{t:'Beine & Rumpf',ex:[['airsquat',3,'15'],['ausfallrueck',3,'10'],['hueft',3,'12'],['deadbug',3,'10'],['seitplank',3,'20 Sek.']]}]},
 {id:'p5',n:'Kurzhantel Ganzkörper',goal:'Fitness',lv:2,days:[{t:'Tag A',ex:[['khsplit',3,'10'],['khbank',3,'10'],['khvorg',3,'10'],['arnold',3,'10'],['zottman',3,'12']]},{t:'Tag B',ex:[['khrdl',3,'10'],['khlunge',3,'10'],['khseit',3,'12'],['curl',3,'12'],['kickback',3,'12']]}]},
-{id:'p6',n:'Rücken & Haltung',goal:'Gesundheit',lv:1,days:[{t:'Tag 1',ex:[['facepull',3,'15'],['rudern',3,'12'],['latzug',3,'12'],['wandengel',2,'10'],['kobra',2,'8']]},{t:'Tag 2',ex:[['bandrudern',3,'15'],['bandpull',3,'15'],['bandaussen',2,'12'],['birddog',3,'8'],['plank',3,'30 Sek.']]}]},
+{id:'p6',n:'Rücken & Haltung',goal:'Gesundheit',lv:1,d:'Macht Rücken, Nacken, Hüfte und Rumpf belastbarer. Ideal sind 2 bis 3 Einheiten pro Woche. Eine perfekte Haltung ist nicht das Ziel. Warum, steht unter „Mehr“ bei „Wissen“.',days:[{t:'Tag 1',ex:[['facepull',3,'15'],['rudern',3,'12'],['latzug',3,'12'],['khrdl',3,'10'],['wandengel',2,'10'],['kobra',2,'8']]},{t:'Tag 2',ex:[['bandrudern',3,'15'],['hueft',3,'12'],['bandpull',3,'15'],['bandaussen',2,'12'],['birddog',3,'8'],['seitplank',2,'20 Sek.'],['plank',3,'30 Sek.']]}]},
 {id:'p7',n:'Mobilität & Dehnen',goal:'Beweglichkeit',lv:1,days:[{t:'Ganzkörper',ex:[['katzekuh',1,'10'],['thoraxrot',1,'8'],['dhueft',1,'30 Sek.'],['dquad',1,'30 Sek.'],['dbeuger',1,'30 Sek.'],['dkind',1,'45 Sek.'],['dbrust',1,'30 Sek.']]},{t:'Schulter & Nacken',ex:[['schulterkreisen',2,'10'],['armkreisen',2,'10'],['dnacken',1,'30 Sek.'],['dschulter',1,'30 Sek.'],['dtrizeps',1,'30 Sek.']]}]},
 {id:'p8',n:'Kettlebell & Kondition',goal:'Kondition',lv:3,days:[{t:'Tag A',ex:[['kbswing',4,'15'],['kbcleanpress',3,'6'],['goblet',3,'10'],['kbrudern',3,'10'],['kbhalo',2,'8']]},{t:'Tag B',ex:[['kbswing1',3,'10'],['kbausfall',3,'8'],['kbpress',3,'8'],['burpee',3,'10'],['bear',3,'20 Sek.']]}]},
 {id:'p9',n:'Core-Fokus',goal:'Rumpf',lv:2,days:[{t:'Rumpf',ex:[['hollow',3,'40 Sek.'],['deadbug',3,'10'],['pallof',3,'12'],['russian',3,'20'],['vsitz',3,'12'],['seitplank',3,'30 Sek.']]}]},
@@ -1270,7 +1270,7 @@ return {sex:['m','w','d'].includes(u.sex)?u.sex:d.sex,age:Math.max(14,Math.min(9
 const FOOD_DEF=()=>({log:[],own:[],dish:[],fav:[],hist:{}});
 function cleanFood(o){
   const r=FOOD_DEF();if(!o||typeof o!=='object')return r;
-  const A=x=>Array.isArray(x)?x:[],ID=/^[\w-]{1,24}$/,T=x=>String(x==null?'':x).slice(0,200);
+  const A=x=>Array.isArray(x)?x:[],ID=/^[\w-]{1,24}$/,T=x=>(typeof x==='string'||Number.isFinite(x)?String(x):'').slice(0,200);
   const V=(v,max)=>Array.from({length:7},(_,k)=>{const n=A(v)[k];return n==null||n===''||!isFinite(+n)?null:Math.max(0,Math.min(max,+n))});
   const M=(g,max)=>isFinite(+g)&&+g>0?Math.min(max,+g):0;
   const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.id)&&s.add(x.id))};
@@ -1281,13 +1281,13 @@ function cleanFood(o){
   if(o.hist&&typeof o.hist==='object')for(const d in o.hist)if(isDate(d))r.hist[d]=V(o.hist[d],50000).slice(0,5).map(x=>x||0);
   return r;
 }
-const isDate=d=>typeof d==='string'&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d);
+const isDate=d=>typeof d==='string'&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d)&&new Date(d+'T12:00:00Z').getUTCDate()===+d.slice(8);
 const okKg=v=>+v>=30&&+v<=250,okH=v=>+v>=120&&+v<=230;
 const setN=v=>{const n=Math.round(+v);return n>=1?Math.min(20,n):(n<1&&v!==''&&v!=null?1:3)};
 function clean(o){const has=id=>typeof id==='string'&&E.some(e=>e.id===id),A=x=>Array.isArray(x)?x:[],notes={};
 if(o&&o.notes&&typeof o.notes==='object'){for(const k in o.notes){if(has(k)&&typeof o.notes[k]==='string'&&o.notes[k].trim())notes[k]=o.notes[k].trim().slice(0,220)}}
 // Strenge Prüfung: nur echte Datumswerte, eindeutige Zahlen-IDs und einfache Plan-IDs (K7)
-const T1=(v,n)=>String(v==null?'':v).slice(0,n),num=(v,lo,hi)=>Math.max(lo,Math.min(hi,+v||0));
+const T1=(v,n)=>(typeof v==='string'||Number.isFinite(v)?String(v):'').slice(0,n),num=(v,lo,hi)=>Math.max(lo,Math.min(hi,+v||0));
 const used=new Set();let nx=Date.now()-1e6;
 const nid=(v,d)=>{let n=typeof v==='number'?v:(/^\d{1,16}$/.test(v)?+v:NaN);if(!Number.isFinite(n)||used.has(n)){n=new Date(d+'T12:00:00').getTime()||nx;while(used.has(n))n++}used.add(n);return n};
 const idMap={},pids=new Set();
@@ -1295,16 +1295,26 @@ const cus=A(o.cus).filter(p=>p&&Array.isArray(p.days)).map(p=>{
   const old=T1(p.id,200);let id=/^[\w-]{1,60}$/.test(old)?old:'';
   if(!id||pids.has(id)){do{id='c'+(nx++)}while(pids.has(id))}
   pids.add(id);if(!(old in idMap))idMap[old]=id;
-  const days=p.days.filter(d=>d&&Array.isArray(d.ex)).map(d=>({t:T1(d.t||'Tag',120),n:T1(d.n,600),ex:d.ex.filter(r=>Array.isArray(r)&&has(r[0])).map(r=>[r[0],setN(r[1]),T1(r[2],40),...(r[3]||r[4]?[T1(r[3],200),/^[A-Z][12]$/.test(r[4])?r[4]:'']:[])])})).filter(d=>d.ex.length);
-  return {id,n:T1(p.n||'Eigener Plan',160),goal:T1(p.goal,60),lv:[1,2,3].includes(+p.lv)?+p.lv:1,m:T1(p.m,60),d:T1(p.d,900),...(/^[\w-]{1,60}$/.test(p.from||'')?{from:p.from}:{}),days};
+  const days=p.days.filter(d=>d&&Array.isArray(d.ex)).map(d=>({t:T1(d.t,120)||'Tag',n:T1(d.n,600),ex:d.ex.filter(r=>Array.isArray(r)&&has(r[0])).map(r=>[r[0],setN(r[1]),T1(r[2],40),...(r[3]||r[4]?[T1(r[3],200),/^[A-Z][12]$/.test(r[4])?r[4]:'']:[])])})).filter(d=>d.ex.length);
+  return {id,n:T1(p.n,160)||'Eigener Plan',goal:T1(p.goal,60),lv:[1,2,3].includes(+p.lv)?+p.lv:1,m:T1(p.m,60),d:T1(p.d,900),...(/^[\w-]{1,60}$/.test(p.from||'')?{from:p.from}:{}),days};
 }).filter(p=>p.days.length);
 const mapId=x=>idMap[x]||x;
 const readiness=A(o.readiness).filter(x=>x&&isDate(x.date)).map(x=>({date:x.date,sleep:Math.max(1,Math.min(5,+x.sleep||3)),joints:Math.max(1,Math.min(5,+x.joints||4)),rhr:x.rhr&&isFinite(+x.rhr)&&+x.rhr>=30&&+x.rhr<=140?Math.round(+x.rhr):0})).slice(-60);
 const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),grf:Object.fromEntries(Object.entries(o.grf&&typeof o.grf==='object'&&!Array.isArray(o.grf)?o.grf:{}).filter(([k,v])=>has(k)&&/^[a-z]{2,10}$/.test(v))),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
 log:A(o.log).filter(e=>e&&isDate(e.date)&&Array.isArray(e.ss)).map(e=>({id:nid(e.id,e.date),date:e.date,pn:T1(e.pn,200),dn:T1(e.dn,200),ss:e.ss.filter(x=>x&&has(x.ex)).map(x=>({ex:x.ex,w:num(x.w,0,2000),r:num(x.r,0,9999),...(x.rir!=null&&x.rir!==''&&isFinite(+x.rir)?{rir:num(x.rir,0,10)}:{}),...(x.tp==='D'||x.tp==='R'?{tp:x.tp}:{})})),...(e.sRPE!=null&&isFinite(+e.sRPE)?{sRPE:num(e.sRPE,0,10)}:{}),...(e.durMin!=null&&isFinite(+e.durMin)?{durMin:num(e.durMin,0,1440)}:{}),...(e.mode?{mode:e.mode==='nwos'?'nwos':'classic'}:{}),...(e.deload?{deload:true}:{}),...(e.mesoW?{mesoW:num(e.mesoW,1,6)}:{}),...(e.warmup?{warmup:true}:{}),...(typeof e.pid==='string'&&Number.isInteger(e.di)?{pid:mapId(T1(e.pid,200)),di:num(e.di,0,50)}:{})})),
-body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:+b.kg})),
+body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:Math.round(+b.kg*100)/100})),
 cus,
 nw:cleanNw(o.nw)};r.nw.activePlanId=mapId(r.nw.activePlanId);return r}
+// Laufendes Training: beschädigte Angaben ergänzen, damit die App immer startet
+function cleanAct(s){
+  if(!s||typeof s!=='object'||!Array.isArray(s.ex))return null;
+  const t=(v,n=200)=>(typeof v==='string'||Number.isFinite(v)?String(v):'').slice(0,n),wert=v=>{const x=t(v,12);return x!==''&&+x.replace(',','.')>=0?x:''},O=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const e=s.ex.filter(x=>O(x)&&E.some(y=>y.id===x.id)&&Array.isArray(x.s)).map(x=>({...x,t:t(x.t,40),note:t(x.note),ss:/^[A-Z][12]$/.test(x.ss)?x.ss:'',s:x.s.filter(O).slice(0,40).map(z=>({...z,w:wert(z.w),r:wert(z.r),rir:wert(z.rir),d:z.d?1:0,tp:z.tp==='D'||z.tp==='R'?z.tp:undefined}))}));
+  if(!e.length)return null;
+  const jetzt=Date.now(),w=O(s.wu)&&Array.isArray(s.wu.items)?s.wu.items.filter(x=>O(x)&&E.some(y=>y.id===x.id)).map(x=>({...x,phase:t(x.phase,2),sets:Math.max(1,Math.min(9,+x.sets||1)),reps:t(x.reps,40),why:t(x.why,300)})):[];
+  return {...s,pn:t(s.pn)||'Training',dn:t(s.dn),goal:['hypertrophie','kraft','power','ausdauer'].includes(s.goal)?s.goal:'hypertrophie',mode:s.mode==='nwos'?'nwos':'classic',rest:+s.rest>0&&+s.rest<=900?+s.rest:0,startedAt:+s.startedAt>0&&+s.startedAt<=jetzt?+s.startedAt:jetzt,sRPE:Math.max(1,Math.min(10,+s.sRPE||7)),mesoWeek:Math.max(1,Math.min(6,+s.mesoWeek||1)),
+    ani:null,swp:null,wu:w.length?{...s.wu,label:t(s.wu.label)||'Aufwärmen',mins:t(s.wu.mins,40),ani:null,items:w}:null,ex:e};
+}
 let S={fav:[],favE:[],grf:{},cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
 // Laden: Unlesbare Daten werden gesichert statt überschrieben (S7)
 let loadErrRaw=null,saveBlocked=false,saveErr=false,lastRaw='';
@@ -1352,7 +1362,7 @@ function adoptRaw(raw){
 }
 function dlFile(name,blob){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
 const $=s=>document.querySelector(s),X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ex=id=>E.find(e=>e.id===id),all=()=>[...P,...S.cus],tg=(a,i)=>{const k=a.indexOf(i);k<0?a.push(i):a.splice(k,1)},today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let tmDur0=60,T='plans',sub=null,D=null,S2=null,tmr=null,tmEnd=0,left=0,pause=60,audioCtx=null,openLog={},logq='',statEx='',toastTmr=null,fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:''};let esq='';let wz=null,cat=false;const saveAct=()=>{try{localStorage.setItem('fp2_pause',String(pause));if(S2)localStorage.setItem('fp2_act',JSON.stringify({s:S2,tmEnd,tmDur}));else localStorage.removeItem('fp2_act');return true}catch(x){if(S2){saveErr=true;showNotice()}return false}};try{const ps=+localStorage.getItem('fp2_pause');if(PAUSES.includes(ps))pause=ps;const ra=JSON.parse(localStorage.getItem('fp2_act')||'null');if(ra&&ra.s&&Array.isArray(ra.s.ex)&&ra.s.ex.length){ra.s.ex=ra.s.ex.filter(e=>e&&ex(e.id)&&Array.isArray(e.s));if(ra.s.ex.length){S2=ra.s;S2.ani=null;S2.swp=null;if(S2.wu)S2.wu.ani=null;T='tr';if(ra.tmEnd&&ra.tmEnd>Date.now()){tmEnd=ra.tmEnd;tmDur0=Math.max(5,+ra.tmDur||60,Math.ceil((tmEnd-Date.now())/1000))}}}}catch(x){}
+let tmDur0=60,T='plans',sub=null,D=null,S2=null,tmr=null,tmEnd=0,left=0,pause=60,audioCtx=null,openLog={},logq='',statEx='',toastTmr=null,fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:''};let esq='';let wz=null,cat=false;const saveAct=()=>{try{localStorage.setItem('fp2_pause',String(pause));if(S2)localStorage.setItem('fp2_act',JSON.stringify({s:S2,tmEnd,tmDur}));else localStorage.removeItem('fp2_act');return true}catch(x){if(S2){saveErr=true;showNotice()}return false}};try{const ps=+localStorage.getItem('fp2_pause');if(PAUSES.includes(ps))pause=ps;const ra=JSON.parse(localStorage.getItem('fp2_act')||'null');const la=ra&&cleanAct(ra.s);if(la){S2=la;T='tr';if(ra.tmEnd&&ra.tmEnd>Date.now()){tmEnd=ra.tmEnd;tmDur0=Math.max(5,+ra.tmDur||60,Math.ceil((tmEnd-Date.now())/1000))}}}catch(x){}
 const UI_ICO={book:'<svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',moon:'<svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',sun:'<svg viewBox="0 0 24 24" class="uico"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',plates:'<svg viewBox="0 0 24 24" class="uico-sm"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>'};
 let curTheme='';
 function applyTheme(t){
@@ -1370,7 +1380,7 @@ let undoFn=null,dlgState=null,tmDur=tmDur0;
 function toast(msg,onUndo){
   const el=$('#toast');if(!el)return;
   undoFn=typeof onUndo==='function'?onUndo:null;
-  const txt=typeof langText==='function'?langText(msg):msg;
+  const txt=kommaKg(langText(String(msg)));
   if(undoFn){
     el.innerHTML=`<span>${X(txt)}</span><button type="button" class="toast-undo" data-a="toastUndo">Rückgängig</button>`;
     el.classList.add('has-undo');
@@ -1915,7 +1925,7 @@ const PLATE_HEIGHT={25:38,20:36,15:32,10:28,5:24,2.5:20,1.25:17};
 function hasBarbell(id){const e=ex(id);return !!(e&&(e.eq==='Langhantel'||e.eq==='SZ-Stange'||e.eq==='Multipresse'))}
 function defaultBarFor(id){const e=ex(id);if(e&&e.eq==='SZ-Stange')return 10;return (S.nw.plates&&S.nw.plates.bar)||20}
 function calcPlates(totalKg,barKg,avail){
-  totalKg=+totalKg||0;barKg=+barKg||20;
+  totalKg=Math.max(0,Math.min(1000,+totalKg||0));barKg=+barKg||20;
   const list=(avail&&avail.length?avail:ALL_PLATES).slice().sort((a,b)=>b-a);
   if(totalKg<=barKg)return {bar:barKg,perSide:[],loaded:barKg,diff:+(totalKg-barKg).toFixed(2),tooLight:totalKg>0&&totalKg<barKg};
   let rem=(totalKg-barKg)/2;
@@ -1977,20 +1987,20 @@ function nwLiveAutoreg(exItem,rx){
     const factor=actRir>=tgt+2.5?1.05:1.025;
     let nw=roundW(w*factor);
     if(nw<=w)nw=w+(w<20?1:2.5);
-    return {kind:'up',newW:nw,msg:`Satz ${lastIdx+1} war leichter als geplant (RIR ${actRir} statt Ziel ${tgt}) → Für offene Sätze auf <b>${nw} kg</b> erhöhen (+${Math.round((nw/w-1)*100)} %).`};
+    return {kind:'up',newW:nw,msg:`Satz ${lastIdx+1} war leichter als geplant (RIR ${String(actRir).replace('.',',')} statt Ziel ${String(tgt).replace('.',',')}) → Für offene Sätze auf <b>${nw} kg</b> erhöhen (+${Math.round((nw/w-1)*100)} %).`};
   }
   if(actRir<=0&&tgt>=1){
     const factor=tgt>=2.5?0.925:0.95;
     let nw=Math.max(2.5,roundW(w*factor));
     if(nw>=w)nw=Math.max(2.5,w-(w<=20?1:2.5));
-    return {kind:'dn',newW:nw,msg:`Ungeplantes Muskelversagen in Satz ${lastIdx+1} (RIR 0 statt Ziel ${tgt}) → Für offene Sätze auf <b>${nw} kg</b> senken (−${Math.round((1-nw/w)*100)} %), um +24–48 h ZNS-Ermüdung zu vermeiden.`};
+    return {kind:'dn',newW:nw,msg:`Ungeplantes Muskelversagen in Satz ${lastIdx+1} (RIR 0 statt Ziel ${String(tgt).replace('.',',')}) → Für offene Sätze auf <b>${nw} kg</b> senken (−${Math.round((1-nw/w)*100)} %), um +24–48 h ZNS-Ermüdung zu vermeiden.`};
   }
   if(actRir<=tgt-1.5){
     let nw=Math.max(2.5,roundW(w*0.95));
     if(nw>=w)nw=Math.max(2.5,w-(w<=20?1:2.5));
-    return {kind:'dn',newW:nw,msg:`Satz ${lastIdx+1} war härter als geplant (RIR ${actRir} statt Ziel ${tgt}) → Für offene Sätze leicht auf <b>${nw} kg</b> reduzieren.`};
+    return {kind:'dn',newW:nw,msg:`Satz ${lastIdx+1} war härter als geplant (RIR ${String(actRir).replace('.',',')} statt Ziel ${String(tgt).replace('.',',')}) → Für offene Sätze leicht auf <b>${nw} kg</b> reduzieren.`};
   }
-  return {kind:'ok',newW:w,msg:`✓ Satz ${lastIdx+1} genau im RIR-Zielkorridor (${actRir} ≈ Ziel ${tgt}) — Last von ${w} kg halten.`};
+  return {kind:'ok',newW:w,msg:`✓ Satz ${lastIdx+1} genau im RIR-Zielkorridor (${String(actRir).replace('.',',')} ≈ Ziel ${String(tgt).replace('.',',')}) — Last von ${w} kg halten.`};
 }
 
 // Wake Lock Pill HTML (shown in both Classic & NWOS workout header)
@@ -2009,7 +2019,7 @@ function setTypeBtn(i,j,tp){
   return `<button class="stp-btn tp-${k}" data-a="setType" data-i="${i}" data-j="${j}" title="Satztyp wechseln: Arbeitssatz / Drop-Set / Rest-Pause (${STP_META[k].name})">${lbl}</button>`;
 }
 
-function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<div class="ux-kopf"><button type="button" class="t-back" data-a="back">${CH_L}${uxOffen()?'Alle Übungen':'Zurück'}</button>${uxNav(id)}</div><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Übungsausführung</h3>${descBox(id,`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div><div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(e.p,e.s)}<div class="c"><p class="m" style="margin:0 0 4px">Hauptmuskel (blau · 1,0 Satz)</p>${nm(e.p)}<p class="m" style="margin:10px 0 4px">Unterstützend (hellblau · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div>${altBox(e)}`}
+function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<div class="ux-kopf"><button type="button" class="t-back" data-a="back">${CH_L}${uxOffen()?'Alle Übungen':'Zurück'}</button>${uxNav(id)}</div><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Übungsausführung</h3>${descBox(id,`${ablaufVon(id)?`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>`:''}${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div><div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(e.p,e.s)}<div class="c"><p class="m" style="margin:0 0 4px">Hauptmuskel (blau · 1,0 Satz)</p>${nm(e.p)}<p class="m" style="margin:10px 0 4px">Unterstützend (hellblau · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div>${altBox(e)}`}
 function exOpts(sel){const q=esq.toLowerCase();return [...new Set(E.map(e=>e.g))].map(g=>{const l=E.filter(e=>e.g===g&&(e.id===sel||e.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n,'de'));return l.length?`<optgroup label="${g}">${l.map(e=>`<option value="${e.id}" ${e.id===sel?'selected':''}>${e.n}</option>`).join('')}</optgroup>`:''}).join('')}
 function wkStart(d){const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return m}
 // Eine gemeinsame Regel für beide Modi: Maximalgewicht nur aus Sätzen bis 10 Wiederholungen (K11)
@@ -2301,13 +2311,13 @@ function axis(P,e,G){const d=P.gx===2?1-e:e,sw=(G&&G.sw)||24;let g='';
 for(const s of[-1,1]){const hx=100+s*14,ax=100+s*sw,kx=ax-s*4*(1-d);g+=LN([ax,6],[ax,66],'#CBD3DD',1.5).replace('stroke-linecap','stroke-dasharray="3 2" stroke-linecap')+LN([hx,8],[kx,36],'#0F1B2D',5)+LN([kx,36],[ax,64],'#0F1B2D',5)+LN([ax,64],[ax+s*9,60],'#1E78FF',3)+CI([kx,36],3.5,'#fff','stroke="#F5A400" stroke-width="2"')}
 return `<svg viewBox="0 0 200 84" class="mm" role="img" aria-label="Frontansicht Gelenkachse">${g}<text x="100" y="80" font-size="7" text-anchor="middle" fill="#5F6B7A">Frontansicht: Knie zeigen über die Fußspitzen (blau)</text></svg>`}
 const PG={urow:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},cpress:{g:'Neutralgriff'},fly:{g:'Neutralgriff'},rfly:{g:'Neutralgriff'},clean:{g:'Neutralgriff'},thr:{g:'Obergriff',w:'schulterbreit',s:'schulterbreit'},arow:{g:'Obergriff',w:'schulterbreit'},dpo:{g:'Neutralgriff'},wc:{g:'Untergriff'},step:{s:'hüftbreit'},jsq:{s:'schulterbreit'},ps:{s:'hüftbreit'},dsq:{s:'schulterbreit'},sq:{s:'schulterbreit'},hg:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},lg:{s:'hüftbreit, große Schrittlänge'},bp:{g:'Obergriff',w:'etwas breiter als schulterbreit'},pu:{g:'Handflächen am Boden',w:'etwas breiter als schulterbreit'},ohp:{g:'Obergriff',w:'etwas breiter als schulterbreit',s:'hüftbreit'},curl:{g:'Untergriff',w:'schulterbreit',s:'hüftbreit'},tri:{g:'Obergriff',w:'eng',s:'hüftbreit'},lat:{g:'Obergriff',w:'breit'},pull:{g:'Obergriff',w:'etwas breiter als schulterbreit'},row:{g:'Neutralgriff',w:'schulterbreit'},brow:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},raise:{g:'Neutralgriff',s:'hüftbreit'},fp:{g:'Neutralgriff',w:'schulterbreit',s:'hüftbreit'},shrug:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},kick:{g:'Neutralgriff'},skull:{g:'Obergriff',w:'schulterbreit'},otri:{g:'Neutralgriff'},po:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},dip:{g:'Neutralgriff',w:'schulterbreit'},hlr:{g:'Obergriff',w:'schulterbreit'},swing:{g:'Obergriff',s:'etwas breiter als schulterbreit'},sr:{g:'Neutralgriff',s:'hüftbreit'},hab:{s:'hüftbreit'},lpress:{s:'schulterbreit'},calf:{s:'hüftbreit'},lkick:{s:'hüftbreit'},lraise:{},bridge:{s:'hüftbreit'}};
-const GOV={knie:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)',s:'schulterbreit'},aus:{g:'Neutralgriff',s:'hüftbreit'},kabelcrunch:{g:'Neutralgriff (Seilenden neben dem Kopf)'},frontknie:{g:'Frontgriff (Stange auf den vorderen Schultern, Ellbogen hoch)',w:'schulterbreit',s:'schulterbreit'},goblet:{g:'Neutralgriff (Hantel senkrecht vor der Brust)',s:'schulterbreit'},bulgar:{g:'Neutralgriff'},stepup:{g:'Neutralgriff',s:'hüftbreit'},hipthrust:{g:'Obergriff (Stange auf der Hüfte halten)',w:'breit'},kabelkick:{g:'Hände stützen am Gerät'},khknie:{g:'Neutralgriff',s:'schulterbreit'},khlunge:{g:'Neutralgriff'},holzfaeller:{g:'Neutralgriff (beide Hände am Hantelkopf)',s:'schulterbreit'},bauernwalk:{g:'Neutralgriff, fest zugreifen',s:'hüftbreit'},khsplit:{g:'Neutralgriff'},khhueft:{g:'Obergriff (Hantel quer auf der Hüfte)'},khwade:{g:'Neutralgriff',s:'hüftbreit'},khseitbeuge:{g:'Neutralgriff',s:'hüftbreit'},lhlunge:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)'},zercher:{g:'Zerchergriff (Stange in den Ellbogenbeugen)',s:'schulterbreit'},tga:{g:'Neutralgriff (Handgelenk gerade über dem Ellbogen)'},bandpull:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},bandwalk:{g:'Hände in die Hüfte gestützt',s:'hüftbreit'},kbsnatch:{g:'Obergriff (einhändig)',s:'etwas breiter als schulterbreit'},kbcarry:{g:'Neutralgriff, fest zugreifen'},kabelholz:{g:'Neutralgriff (beide Hände am Griff)',s:'schulterbreit'},aussenrot:{g:'Neutralgriff'},schulterblattzug:{g:'Obergriff',w:'schulterbreit'},multipresse:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)',s:'schulterbreit'},kabelabduktion:{g:'Hände stützen am Gerät',s:'hüftbreit'},kabeladd:{g:'Hände stützen am Gerät',s:'hüftbreit'},slingkniebeuge:{g:'Neutralgriff (je ein Griff pro Hand)',s:'schulterbreit'},slingausfall:{g:'Hände in die Hüfte gestützt'},slingcurl:{g:'Hände flach neben dem Körper am Boden'},aussenrotkh:{g:'Neutralgriff'},khkreuzein:{g:'Neutralgriff'},khrenegade:{g:'Neutralgriff (Hanteln als Stütze)',w:'schulterbreit',s:'breit für mehr Stabilität'},khstepseit:{g:'Neutralgriff'},lhoverhead:{g:'Obergriff (Reißgriff)',w:'breit',s:'schulterbreit'},lhhipbridge:{g:'Obergriff (Stange auf der Hüfte halten)',w:'breit'},lhabrollen:{g:'Obergriff',w:'schulterbreit'},kbwindmill:{g:'Neutralgriff (Kettlebell über dem Kopf)',s:'etwas breiter als schulterbreit'},kbausfall:{g:'Neutralgriff'},kbhighpull:{g:'Obergriff',s:'etwas breiter als schulterbreit'},slingbeinheben:{g:'Hände flach neben dem Körper am Boden'},slingknie:{g:'Hände am Boden unter den Schultern'},sandbagkniebeuge:{g:'Umarmgriff (Sandbag vor der Brust)',s:'schulterbreit'},sandbagtrag:{g:'Umarmgriff (Sandbag vor der Brust)'},bandaussen:{g:'Neutralgriff'},bandinnen:{g:'Neutralgriff'},griffhang:{g:'Obergriff',w:'schulterbreit'}};
+const GOV={knie:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)',s:'schulterbreit'},aus:{g:'Neutralgriff',s:'hüftbreit'},kabelcrunch:{g:'Neutralgriff (Seilenden neben dem Kopf)'},frontknie:{g:'Frontgriff (Stange auf den vorderen Schultern, Ellbogen hoch)',w:'schulterbreit',s:'schulterbreit'},goblet:{g:'Neutralgriff (Hantel senkrecht vor der Brust)',s:'schulterbreit'},bulgar:{g:'Neutralgriff'},stepup:{g:'Neutralgriff',s:'hüftbreit'},hipthrust:{g:'Obergriff (Stange auf der Hüfte halten)',w:'breit'},kabelkick:{g:'Hände stützen am Gerät'},khknie:{g:'Neutralgriff',s:'schulterbreit'},khlunge:{g:'Neutralgriff'},holzfaeller:{g:'Neutralgriff (beide Hände am Hantelkopf)',s:'schulterbreit'},bauernwalk:{g:'Neutralgriff, fest zugreifen',s:'hüftbreit'},khsplit:{g:'Neutralgriff'},khhueft:{g:'Obergriff (Hantel quer auf der Hüfte)'},khwade:{g:'Neutralgriff',s:'hüftbreit'},khseitbeuge:{g:'Neutralgriff',s:'hüftbreit'},lhlunge:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)'},zercher:{g:'Zerchergriff (Stange in den Ellbogenbeugen)',s:'schulterbreit'},tga:{g:'Neutralgriff (Handgelenk gerade über dem Ellbogen)'},bandpull:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},bandwalk:{g:'Hände in die Hüfte gestützt',s:'hüftbreit'},kbsnatch:{g:'Obergriff (einhändig)',s:'etwas breiter als schulterbreit'},kbcarry:{g:'Neutralgriff, fest zugreifen'},kabelholz:{g:'Neutralgriff (beide Hände am Griff)',s:'schulterbreit'},aussenrot:{g:'Neutralgriff'},schulterblattzug:{g:'Obergriff',w:'schulterbreit'},multipresse:{g:'Obergriff',w:'eng (knapp außerhalb der Schultern)',s:'schulterbreit'},kabelabduktion:{g:'Hände stützen am Gerät',s:'hüftbreit'},kabeladd:{g:'Hände stützen am Gerät',s:'hüftbreit'},slingkniebeuge:{g:'Neutralgriff (je ein Griff pro Hand)',s:'schulterbreit'},slingausfall:{g:'Hände in die Hüfte gestützt'},slingcurl:{g:'Hände flach neben dem Körper am Boden'},aussenrotkh:{g:'Neutralgriff'},khkreuzein:{g:'Neutralgriff'},khrenegade:{g:'Neutralgriff (Hanteln als Stütze)',w:'schulterbreit',s:'breit für mehr Stabilität'},khstepseit:{g:'Neutralgriff'},lhoverhead:{g:'Obergriff (Reißgriff)',w:'breit',s:'schulterbreit'},lhhipbridge:{g:'Obergriff (Stange auf der Hüfte halten)',w:'breit'},lhabrollen:{g:'Obergriff',w:'schulterbreit'},kbwindmill:{g:'Neutralgriff (Kettlebell über dem Kopf)',s:'etwas breiter als schulterbreit'},kbausfall:{g:'Neutralgriff'},kbhighpull:{g:'Obergriff',s:'etwas breiter als schulterbreit'},slingbeinheben:{g:'Hände flach neben dem Körper am Boden'},slingknie:{g:'Hände am Boden unter den Schultern'},sandbagkniebeuge:{g:'Umarmgriff (Sandbag vor der Brust)',s:'schulterbreit'},sandbagtrag:{g:'Umarmgriff (Sandbag vor der Brust)'},bandaussen:{g:'Neutralgriff'},bandinnen:{g:'Neutralgriff'},griffhang:{g:'Obergriff',w:'schulterbreit'},shrugs:{g:'Neutralgriff'},khrudern:{g:'Neutralgriff',w:''},kbrudern:{g:'Neutralgriff',w:''},kbrudernbeide:{g:'Neutralgriff'},khtriz:{g:'Neutralgriff'},kbpress:{g:'Neutralgriff',w:''},kbdoppel:{g:'Neutralgriff'},khdrueckenein:{w:''},khrudernst:{s:''},engbank:{w:'etwa schulterbreit'},khbankeng:{w:'etwa schulterbreit'},kbfloorpress:{g:'Neutralgriff',w:''},khthruster:{g:'Neutralgriff'},manmaker:{g:'Neutralgriff'},latzugeng:{g:'Neutralgriff',w:'eng'},kabelshrug:{g:'Neutralgriff'},ruderschlinge:{g:'Neutralgriff (je ein Griff pro Hand)',w:''},einarmkabel:{g:'Neutralgriff (einhändig)',w:'',s:''},sandbagpress:{g:'Neutralgriff (Sack seitlich fassen)'},khvorg:{g:'Obergriff oder Neutralgriff'},frontheben:{g:'Obergriff oder Neutralgriff',w:''},floorpress:{g:'Obergriff oder Neutralgriff',w:''},kreuz:{g:'Obergriff, bei schweren Gewichten Kreuzgriff'},sumo:{g:'Obergriff, bei schweren Gewichten Kreuzgriff'},fingerextens:{g:'Obergriff (Handrücken nach oben)'},cleanpress:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},lhfrontheben:{g:'Obergriff',w:'schulterbreit',s:'hüftbreit'},lhtrizeps:{g:'Obergriff',w:'eng'},sandbaggm:{g:'Umarmgriff (Sandbag vor der Brust)',w:''},wandliege:{g:'Handflächen an der Wand'},slingliege:{g:'Obergriff (je ein Griff pro Hand)'},ballliege:{g:'Hände seitlich auf dem Ball',w:'schulterbreit'},inclinepush:{g:'Handflächen auf der Kante'},bankdip:{g:'Hände auf der Bankkante, Finger nach vorn'},wallball:{g:'Ball mit beiden Händen',w:''},arnold:{s:''},khsitz:{s:''},schulterpresse:{s:''},konzcurl:{w:'',s:''},inclinecurl:{w:'',s:''},scottcurl:{w:'',s:''},khcurlsitz:{w:'',s:''},khseit:{s:''},trizepsmasch:{g:'Neutralgriff',w:'',s:''},sitzwaden:{s:''},wadenpresse:{s:'hüftbreit'},abduktor:{s:''},adduktormasch:{s:''},wadenein:{s:''},pistol:{s:''},beinpresseein:{s:''}};
 function gripOf(id){PG.sqb=PG.sqb||PG.sq;const e=ex(id),n=e.n.toLowerCase(),a=ANI[id]||'',b=PG[a]||PG[a.replace(/s$/,'')]||{},h=(...x)=>x.some(y=>n.includes(y));let g=b.g,w=b.w,s=b.s;
 if(g){if(h('untergriff'))g='Untergriff';else if(h('hammer','seil'))g='Neutralgriff';else if(h('reverse')&&a!=='rfly')g=id==='pushdownrev'?'Untergriff':'Obergriff';else if(h('zottman'))g='Untergriff, oben drehen';else if(h('arnold'))g='Untergriff, beim Drücken eindrehen';else if(h('kreuzheben')&&e.eq==='Langhantel'&&!h('rumänisch'))g='Kreuzgriff (ein Ober-, ein Untergriff)';else if(h('kurzhantel')&&a==='bp')g='Obergriff oder Neutralgriff'}
 if(w){if(h('diamant'))w='sehr eng (Raute)';else if(h('enges','enger'))w='eng';else if(h('breit')&&!h('schulterbreit'))w='breit'}
 if(h('sumo'))s='breit, Zehen nach außen';
 const nw=t=>!t?0:/sehr eng/.test(t)?9:/^eng/.test(t)?15:/etwas breiter/.test(t)?32:/^breit/.test(t)?46:24,ns=t=>!t?0:/^hüft/.test(t)?14:/etwas breiter/.test(t)?32:/^breit/.test(t)?40:24;
-{const o=GOV[id];if(o){if(o.g)g=o.g;if(o.w)w=o.w;if(o.s)s=o.s}}
+{const o=GOV[id];if(o){if('g'in o)g=o.g;if('w'in o)w=o.w;if('s'in o)s=o.s}}
 const gv=griffVon(id);if(gv){if(gv.g)g=gv.g;if(gv.w)w=gv.w}
 return {wt:V3_WT[id]||({Kurzhanteln:'db',Kurzhantel:'db1',Langhantel:'bb',Kettlebell:'kb','SZ-Stange':'sz',Medizinball:'ball',Sandbag:'ball'})[e.eq]||'',g,w,s,k:g?(/^Unter/.test(g)?'U':/^Neutral/.test(g)?'N':/^Kreuz/.test(g)?'K':/^Hand/.test(g)?'H':/^Ober/.test(g)?'O':''):'',gw:nw(w),sw:ns(s),gk:gv&&gv.k||''}}
 function setupSvg(G){if(!G.gw&&!G.sw)return '';let g='';
@@ -2354,6 +2364,8 @@ if(h('liegestütz','stütz','plank','crunch','sit-up','brücke','hüftheben','fr
 if(h('wand','wall angel'))a(N,'Wand');if(h('bank-dips','copenhagen'))a(N,'Stabile Bank');if(h('erhöhten händen'))a(N,'Stabile Bank oder Tisch');if(h('erhöhten füßen'))a(N,'Stabile Bank');if(h('australische'))a(N,'Tiefe Stange oder Schlingentrainer');if(h('rückenstrecker'))a(N,'Rückenstreckerbank oder Matte');if(h('wadenheben'))a(O,'Stufe');if(h('pistol'))a(O,'Festhalten (z. B. Türrahmen)');if(h('tiefe hocke'))a(O,'Polster unter den Fersen');if(h('türrahmen'))a(N,'Türrahmen')}
 else if(EQL[q])a(N,EQL[q]);else a(N,q);
 if(q==='Gymnastikball'&&h('wand'))a(N,'Wand');if(q==='Medizinball'&&h('wall ball'))a(N,'Wand');if(q==='Bauchroller'||h('rollout'))a(O,'Matte (für die Knie)');if(q==='Foam Roller'||q==='Sandbag')a(O,'Matte');if(h('seitlich')&&q==='Körpergewicht'&&h('unterarmstütz'))a(N,'Matte');
+if(id==='khvorg')N.splice(0,N.length,'Kurzhanteln');if(id==='ballbank')a(N,'Kurzhanteln');if(id==='einarmkabel')N.splice(0,N.length,'Kabelzug (Turm oder Station)','Einzelgriff (D-Griff)');if(id==='kbrudernbeide')N.splice(0,N.length,'Zwei Kettlebells');
+const wb=N.indexOf('Verstellbare Bank (etwa 30°)');if(wb>=0&&id==='inclinecurl')N[wb]='Verstellbare Bank (etwa 45 bis 60°)';if(wb>=0&&id==='khrudernst')N[wb]='Verstellbare Bank (etwa 30 bis 45°)';if(id==='frontknie'||id==='lhoverhead'){const p=O.indexOf('Nackenpolster');if(p>=0)O.splice(p,1)}
 return EQC[id]={n:N,o:O.filter(t=>!N.includes(t))}}
 const eqHas=(id,sel)=>eqOf(id).n.some(t=>sel==='Maschine (Gerät)'?t.startsWith('Gerät:'):t===sel);
 const eqAll=()=>[...new Set(E.flatMap(e=>eqOf(e.id).n.map(t=>t.startsWith('Gerät:')?'Maschine (Gerät)':t)))].sort((a,b)=>a.localeCompare(b,'de'));
@@ -2968,7 +2980,7 @@ fly:[['Stehe oder liege stabil, die Arme sind leicht gebeugt und die Gewichte au
 // Für diese Übungen passt der allgemeine Text des Bewegungsmusters nicht
 const OHNE_MUSTERTEXT=new Set('seitplank seitstuetzhub copenhagen ballseitstuetz stuetzhueft bodysaw bankdip slingtrizeps slingcurlarm pike archer spiderman curtsy jumplunge kabelunten krebsgang reverseplank wadenhuepf negcrunch seitcrunch rueckenmasch ballstrecker slingliege ballliege wandliege knieliege inclinepush declinepush slingdips vorgebeugtheben kbwindmill wallball manmaker pallof windshield schwimmer supermandiag bauchlagearme ballheben ballrollout fire skater kosaken clamshell seitschritt seitausfall bear plankjack ballpike bandwalk beinkreisen sprawl frosch box holzfaeller kbcleanpress seitbeinheben russian'.split(' '));
 // Hier zeigt die Figur die Übung nur ungefähr (mehrteilige Abläufe)
-const APPROX=new Set('manmaker tga fingerextens'.split(' '));
+const APPROX=new Set('manmaker tga'.split(' '));
 Object.assign(XT,{sr:[['Stehe aufrecht, die Gewichte hängen neben dem Körper, die Ellbogen sind leicht gebeugt und die Schultern entspannt.', 'Hebe die Arme seitlich bis etwa auf Schulterhöhe, die Ellbogen führen leicht vor den Händen.', 'Senke langsam zurück, ohne die Schultern hochzuziehen.'],'Schwung aus dem Körper|Arme gehen über Schulterhöhe|Schultern ziehen zu den Ohren'],
 wc:[['Setze dich und lege den Unterarm auf den Oberschenkel, die Hand ragt über das Knie.', 'Bewege nur das Handgelenk und rolle das Gewicht nach oben, der Unterarm bleibt liegen.', 'Senke langsam bis zur vollen Streckung.'],'Unterarm hebt ab|Zu schweres Gewicht|Halber Bewegungsweg','Bei der Beugung liegt die Handfläche oben, bei der Streckung unten.'],
 roll:[['Knie dich auf eine Matte, greife den Roller oder die Stange, die Arme stehen unter den Schultern, der Bauch ist fest.', 'Rolle langsam nach vorn, nur so weit, wie du die Hüfte nicht durchhängen lässt.', 'Spanne den Bauch an und ziehe den Roller kontrolliert zurück.'],'Hohlkreuz|Hüfte hängt durch|Zu weit gerollt'],
@@ -3015,19 +3027,18 @@ cpress:[['Stehe in Schrittstellung, Band oder Griffe liegen auf Brusthöhe.', 'D
 XT.sqb=XT.sq;
 Object.assign(XT,{rt:[['Stelle dich seitlich zum Kabelzug, die Füße schulterbreit, beide Hände halten den Griff vor der Brust.', 'Drehe den Oberkörper mit gestreckten Armen vom Gerät weg, die Hüfte bleibt nach vorn ausgerichtet.', 'Drehe langsam zurück, ohne dass das Gewicht dich zieht.'],'Hüfte dreht mit|Arme ziehen statt der Rumpf|Schwung'],bicycle:[['Lege dich auf den Rücken, die Hände liegen locker neben den Schläfen, die Beine sind angehoben.', 'Führe den Ellbogen zum gegenüberliegenden Knie, das andere Bein streckt sich.', 'Wechsle langsam die Seite, der untere Rücken bleibt am Boden.'],'Ziehen am Nacken|Zu schnell|Unterer Rücken hebt ab'],mc:[['Gehe in den hohen Liegestütz, die Hände stehen unter den Schultern, der Körper bildet eine Linie.', 'Ziehe ein Knie Richtung Brust und strecke es wieder.', 'Wechsle die Beine zügig, die Hüfte bleibt tief und ruhig.'],'Hüfte geht hoch|Schultern wandern hinter die Hände|Hohlkreuz'],hab:[['Setze dich mit dem Rücken an die Lehne, die Polster liegen außen an den Knien.', 'Drücke die Beine gegen den Widerstand nach außen.', 'Führe sie langsam zusammen, ohne die Gewichte aufschlagen zu lassen.'],'Oberkörper lehnt sich nach vorn|Schwung|Gewichte schlagen auf'],hadd:[['Setze dich mit dem Rücken an die Lehne, die Polster liegen innen an den Knien.', 'Drücke die Beine gegen den Widerstand zusammen.', 'Öffne sie langsam nur so weit, wie es ohne Ziehen geht.'],'Zu weite Startposition|Schwung|Gesäß rutscht vom Sitz'],sleg:[['Stehe aufrecht und halte dich am Gerät oder an der Wand fest, das Standbein ist leicht gebeugt.', 'Hebe das gestreckte Bein seitlich an, die Fußspitze zeigt nach vorn.', 'Senke es langsam ab, der Oberkörper bleibt aufrecht.'],'Oberkörper kippt zur Seite|Fußspitze dreht nach oben|Schwung'],jsq:[['Stelle dich schulterbreit hin und gehe kontrolliert in die Kniebeuge.', 'Springe explosiv nach oben, die Arme schwingen mit.', 'Lande weich auf dem Vorfuß und gehe direkt in die nächste Kniebeuge.'],'Harte Landung mit gestreckten Knien|Knie fallen nach innen|Rundrücken'],tap:[['Gehe in den hohen Liegestütz, die Füße etwas breiter als hüftbreit.', 'Tippe mit einer Hand an die gegenüberliegende Schulter.', 'Setze die Hand ab und wechsle, die Hüfte bleibt ruhig.'],'Hüfte schaukelt|Hüfte hängt durch|Zu schnell'],flut:[['Lege dich auf den Rücken, die Hände liegen neben dem Gesäß, der untere Rücken ist am Boden.', 'Hebe die gestreckten Beine knapp über den Boden.', 'Bewege sie abwechselnd in kleinen, schnellen Schlägen auf und ab.'],'Hohlkreuz|Beine zu hoch|Atem angehalten'],sb:[['Stehe aufrecht, die Hantel in einer Hand, die andere Hand an der Hüfte.', 'Neige den Oberkörper langsam zur Seite der Hantel.', 'Richte dich mit der gegenüberliegenden Rumpfseite wieder auf.'],'Oberkörper kippt nach vorn|Hüfte schiebt zur Seite|Schwung'],tga:[['Lege dich auf den Rücken, halte das Gewicht mit gestrecktem Arm über der Schulter, das Bein auf derselben Seite ist aufgestellt.', 'Stütze dich auf den Unterarm, dann auf die Hand, hebe die Hüfte und führe das andere Bein unter den Körper.', 'Komme über den Halbkniestand zum Stand, der Blick bleibt beim Gewicht, und gehe in umgekehrter Reihenfolge zurück.'],'Arm knickt ein|Blick vom Gewicht weg|Zu schnell'],snatch:[['Stelle die Kettlebell vor dich und schwinge sie wie beim Swing zwischen die Beine.', 'Strecke die Hüfte explosiv und führe das Gewicht nah am Körper nach oben.', 'Drehe die Hand unter das Gewicht und fange es mit gestrecktem Arm über dem Kopf ab, dann kontrolliert zurückschwingen.'],'Gewicht schlägt auf den Unterarm|Arm zieht statt der Hüfte|Hohlkreuz oben'],clean:[['Stelle dich hüftbreit hin, das Gewicht vor oder zwischen den Füßen, der Rücken ist gerade.', 'Strecke Hüfte und Knie explosiv und ziehe das Gewicht dicht am Körper nach oben.', 'Fange es weich auf der Schulter ab, die Ellbogen zeigen nach vorn, dann kontrolliert absenken.'],'Gewicht schwingt weit vom Körper|Arme ziehen statt der Hüfte|Rundrücken'],rope:[['Stelle dich leicht in die Knie, die Seilenden in den Händen, der Rücken ist gerade.', 'Schlage die Seile abwechselnd oder gleichzeitig kräftig auf und ab.', 'Halte das Tempo gleichmäßig, die Kraft kommt aus Schultern und Rumpf.'],'Rundrücken|Zu aufrecht|Nur aus den Handgelenken'],bcurl:[['Lege dich auf den Rücken, die Fersen auf dem Ball oder in den Schlingen.', 'Hebe die Hüfte an, bis der Körper eine Linie bildet.', 'Ziehe die Fersen zum Gesäß und strecke die Beine wieder, die Hüfte bleibt oben.'],'Hüfte sinkt ab|Ball rollt zur Seite|Zu schnell'],hpull:[['Stelle dich etwas breiter als hüftbreit hin und schwinge die Kettlebell zwischen die Beine.', 'Strecke die Hüfte explosiv und ziehe das Gewicht mit hohem Ellbogen bis auf Brusthöhe.', 'Lasse es kontrolliert zurückschwingen.'],'Arme ziehen statt der Hüfte|Rundrücken|Schultern ziehen hoch'],upd:[['Beginne im Unterarmstütz, die Ellbogen unter den Schultern.', 'Drücke dich nacheinander auf die Hände hoch.', 'Senke dich nacheinander wieder auf die Unterarme, die Hüfte bleibt ruhig.'],'Hüfte schaukelt|Hüfte hängt durch|Immer mit demselben Arm beginnen'],tuck:[['Setze dich auf, die Hände stützen hinter dem Körper, die Beine sind leicht angehoben.', 'Ziehe Knie und Oberkörper gleichzeitig zueinander.', 'Strecke die Beine wieder aus, ohne sie abzulegen.'],'Rundrücken|Schwung|Füße setzen ab'],iw:[['Stehe aufrecht und beuge dich aus der Hüfte nach vorn, bis die Hände am Boden sind.', 'Laufe mit den Händen nach vorn bis in den Liegestütz, der Körper bildet eine Linie.', 'Laufe mit den Füßen in kleinen Schritten zu den Händen und richte dich auf.'],'Hüfte hängt im Stütz durch|Knie stark gebeugt|Zu schnell']});
 const XTI={rudergeraet:[['Setz dich, stell die Füße fest in die Bänder und greif den Griff locker. Die Arme sind lang, die Schienbeine stehen fast senkrecht, der Oberkörper neigt sich aus der Hüfte leicht nach vorn.','Drück dich mit den Beinen ab. Arme und Rücken bleiben dabei, wie sie sind.','Sind die Beine fast gestreckt, lehnst du den Oberkörper leicht zurück.','Zieh erst jetzt die Arme an, der Griff kommt zum unteren Rand der Brust.','Zurück in umgekehrter Reihenfolge: Arme strecken, Oberkörper nach vorn, dann die Knie beugen und langsam vorrollen.'],'Arme ziehen zu früh|Sitz rollt weg und der Griff bleibt stehen|Rücken rund|Zu weit zurückgelehnt|Knie kommen hoch, bevor die Hände vorbei sind|Nach vorn gehetzt'],kabeladd:[['Befestige die Manschette am Knöchel des gerätenahen Beins und halte dich am Gerät fest.', 'Ziehe das Bein vor dem Standbein zur Mitte.', 'Führe es langsam zurück, der Oberkörper bleibt aufrecht.'],'Oberkörper lehnt sich zur Seite|Schwung|Hüfte dreht auf'],kabelabduktion:[['Befestige die Manschette am Knöchel des geräteabgewandten Beins und halte dich am Gerät fest.', 'Hebe das Bein seitlich vom Gerät weg, die Fußspitze zeigt nach vorn.', 'Führe es langsam zurück.'],'Oberkörper kippt zur Seite|Fußspitze dreht nach oben|Schwung']};
-function execBox(id){const e=ex(id),a=ANI[id]||'',P=patOf(id),t=OHNE_MUSTERTEXT.has(id)?null:XTI[id]||XT[a]||XT[a.replace(/s$/,'')],G=gripOf(id),q=eqOf(id),
+function execBox(id){const e=ex(id),P=patOf(id),t=ablaufVon(id),G=gripOf(id),q=eqOf(id),
 Lst=(arr,tag='ul')=>`<${tag} style="margin:4px 0 6px 18px;padding:0">${arr.map(x=>`<li>${X(x)}</li>`).join('')}</${tag}>`,Hd=x=>`<p class="m" style="margin:8px 0 0"><b>${x}</b></p>`,prep=[];
 if(q.n.length||q.o.length)prep.push('Equipment: '+(q.n.map(x=>x==='Matte'?'Matte (empfohlen)':x).join(', ')||'keins')+(q.o.length?'. Optional: '+q.o.join(', '):''));
 if(SETUP[id])prep.push('Einstellung am Gerät: '+SETUP[id]);
 const gl=[G.g&&'Griff: '+G.g,G.w&&'Griffweite: '+G.w,G.s&&'Stand: '+G.s].filter(Boolean).join(' · ');if(gl)prep.push(gl);
 if(t&&t[2])prep.push(t[2]);
-const fxt={T:'Die Wirbelsäule bleibt neutral.',E:'Die Ellbogen bleiben fixiert.',S:'Die Schultern bleiben unten und stabil.',H:'Hüfte bleibt am Sitz, an der Bank oder am Boden.',Z:'Die Füße bleiben fest am Boden.',K:'Die Knie bleiben leicht gebeugt und werden nicht durchgedrückt.'};
-if(P&&P.fx)prep.push('Fixpunkte: '+[...P.fx].map(c=>fxt[c]).filter(Boolean).join(' '));
+const fest=P?fixText(id,P):'';if(fest)prep.push('Das bleibt ruhig: '+fest);
 if(e.g!=='Dehnen'&&e.g!=='Ausdauer')prep.push('Körperspannung: Bauch fest, Rippen unten'+(P&&P.sc?', Schulterblätter zurück und nach unten':'')+'.');
 const steps=t?t[0]:e.how.split(/(?<=\.)\s+/);
 let br='Atme gleichmäßig weiter und halte die Luft nicht an.',tp='';
 if(P){const T=tempo(P),f=x=>String(x).replace('.',',');if(P.c===0){br='Atme beim zügigen Überwinden des Gewichts aus und beim langsamen Ablassen ein.';tp=`Tempo: ${f(T[0])} s zügig überwinden, ${f(T[1])} s halten, ${f(T[2])} s langsam ablassen, ${f(T[3])} s halten.`}else if(P.c===1){br='Atme vor dem Absenken ein, spanne den Rumpf an und atme beim kräftigen Zurückdrücken aus.';tp=`Tempo: ${f(T[0])} s langsam absenken, ${f(T[1])} s halten, ${f(T[2])} s zügig zurück, ${f(T[3])} s halten.`}}
-if(e.g==='Dehnen'&&P&&P.mob)br='Atme ruhig weiter und bewege dich fließend, ohne am Ende nachzufedern.';else if(e.g==='Dehnen')br='Atme ruhig weiter und gehe mit jeder Ausatmung etwas tiefer in die Dehnung. Halte 20 bis 30 Sekunden pro Seite, ohne zu wippen.';if(e.g==='Ausdauer')br='Atme gleichmäßig, du solltest dich dabei noch unterhalten können.';
+br=atemText(e,P)||br;if(e.g==='Dehnen'||e.g==='Ausdauer')tp='';
 const errs=t&&t[1]?t[1].split('|'):[];
 return (prep.length?Hd('Vorbereitung')+Lst(prep):'')+Hd('Ausführung')+Lst(steps,'ol')+Hd('Atmung und Tempo')+Lst(tp?[br,tp]:[br])+(errs.length?Hd('Häufige Fehler')+Lst(errs):'')}
 // ===== Übungsbeschreibung „Darauf achten“: Ziel, Fehler und Lösung statt Ablauf =====
@@ -3055,7 +3066,7 @@ ohp:{z:'Das Gewicht soll gerade nach oben. Die Schulter drückt, der Rumpf hält
 ohps:{z:'Im Sitzen fällt der Schwung weg. Die Schulter muss allein arbeiten.',p:['Lehne und Sitz|Die Lehne ist flach oder der Sitz falsch hoch.|Stell die Lehne fast senkrecht. An der Maschine liegen die Griffe auf Schulterhöhe.|Sonst drückt die obere Brust mit.','!Rücken|Er löst sich von der Lehne.|Spann den Bauch an und lass den Rücken anliegen.|Ein Hohlkreuz nimmt der Schulter die Arbeit ab.','Ellbogen|Sie zeigen ganz zur Seite.|Lass sie leicht nach vorn zeigen.|Das ist für das Schultergelenk angenehmer.','Unten|Es wird zu früh wieder hochgedrückt.|Senk bis etwa auf Schulterhöhe, langsam und ohne abzulegen.|So bleibt die Spannung erhalten.'],x:'Zieh oben die Schultern nicht absichtlich hoch. Ein ruhiger Nacken zeigt dir, dass die Schulter arbeitet.'},
 sr:{z:'Die seitliche Schulter soll heben, nicht der Nacken.',p:['!Gewicht|Es ist zu schwer, der Körper schwingt mit.|Nimm so wenig, dass du ruhig stehen bleibst.|Die seitliche Schulter ist klein. Schwung nimmt ihr die Arbeit ab.','Schultern|Sie ziehen zu den Ohren.|Halte sie tief und schieb die Hände weit nach außen statt nach oben.|Sonst arbeitet der Nacken.','Ellbogen|Die Hände steigen höher als die Ellbogen.|Führ mit den Ellbogen, leicht gebeugt.|So hebt die Schulter und nicht der Unterarm.','Weg|Die Arme gehen genau zur Seite oder weit nach vorn.|Heb sie etwas vor dem Körper an, bis etwa Schulterhöhe.|In dieser Linie bewegt sich die Schulter am freiesten.'],x:'Denk daran, zwei Eimer Wasser nach außen wegzuschieben. Lass langsam ab, dort passiert viel.'},
 srk:{z:'Am Kabel zieht das Gewicht auch unten. Genau dort ist die freie Hantel zu leicht.',p:['Rolle|Sie ist auf Kniehöhe oder höher eingestellt.|Stell sie auf Höhe der Hand oder etwas tiefer.|So spürst du die Schulter schon am Anfang.','!Oberkörper|Er kippt zur Gegenseite und hilft mit.|Halte dich fest und bleib ruhig.|Dann hebt nur die seitliche Schulter.','Startpunkt|Der Arm startet weit neben dem Körper.|Lass die Hand vor dem Körper vorbeiziehen, bis du eine Dehnung spürst.|Dort wird die seitliche Schulter besonders gefordert.','Schulter|Sie zieht zum Ohr.|Halte sie tief und führ mit dem Ellbogen.|Sonst arbeitet der Nacken.'],x:'Geh nur bis Schulterhöhe. Mehr Weg macht die Übung nicht besser.'},
-raise:{z:'Die vordere Schulter hebt. Sie arbeitet schon bei jedem Drücken mit, wenige Sätze reichen.',p:['!Schwung|Der Oberkörper lehnt sich zurück.|Steh mit festem Bauch ruhig, notfalls mit dem Rücken an der Wand.|Dann merkst du sofort, ob das Gewicht passt.','Höhe|Die Arme gehen weit über den Kopf.|Heb bis etwa auf Augenhöhe.|Danach übernimmt immer mehr der Nacken.','Schultern|Sie ziehen hoch.|Halte sie tief und den Hals lang.|So bleibt die Arbeit vorn an der Schulter.','Absenken|Das Gewicht fällt.|Lass es zwei bis drei Sekunden sinken.|Damit wird leichtes Gewicht schwer genug.'],x:'Machst du viel Brust- und Schulterdrücken, kannst du diese Übung oft weglassen.'},
+raise:{z:'Die vordere Schulter hebt. Sie arbeitet schon bei jedem Drücken mit, wenige Sätze reichen.',p:['!Schwung|Der Oberkörper lehnt sich zurück.|Steh mit festem Bauch ruhig, notfalls mit dem Rücken an der Wand.|Dann merkst du sofort, ob das Gewicht passt.','Höhe|Die Arme gehen weit über den Kopf.|Heb bis etwa auf Schulterhöhe.|Danach übernimmt immer mehr der Nacken.','Schultern|Sie ziehen hoch.|Halte sie tief und den Hals lang.|So bleibt die Arbeit vorn an der Schulter.','Absenken|Das Gewicht fällt.|Lass es zwei bis drei Sekunden sinken.|Damit wird leichtes Gewicht schwer genug.'],x:'Machst du viel Brust- und Schulterdrücken, kannst du diese Übung oft weglassen.'},
 vorg:{z:'Die hintere Schulter soll arbeiten, nicht der Schwung aus dem Rücken.',p:['Oberkörper|Er steht zu aufrecht.|Beug dich aus der Hüfte weit vor oder leg die Brust auf eine Schrägbank.|Nur so hebst du gegen die hintere Schulter.','!Schwung|Der Rücken wippt bei jeder Wiederholung.|Nimm deutlich weniger Gewicht und bleib still.|Die hintere Schulter ist ein kleiner Muskel.','Richtung|Die Schulterblätter werden zusammengekniffen.|Schieb die Hände weit nach außen.|Sonst arbeiten vor allem die Muskeln dazwischen.','Endpunkt|Die Arme gehen weit über den Rücken.|Stopp auf Schulterhöhe.|Mehr Weg kommt nicht aus der hinteren Schulter.'],x:'Halte die Handflächen zueinander und die Ellbogen leicht gebeugt.'},
 curl:{z:'Nur der Unterarm bewegt sich. Dann muss der Bizeps alles allein machen.',p:['!Schwung|Die Hüfte schiebt das Gewicht hoch.|Steh fest, Bauch angespannt, Oberkörper ruhig.|Was der Körper schwingt, muss der Bizeps nicht heben.','Ellbogen|Sie wandern nach vorn.|Lass sie an den Seiten, als wären sie festgeschraubt.|Sonst hilft die vordere Schulter.','Unten|Die Arme bleiben gebeugt.|Lass das Gewicht langsam herunter, bis die Arme fast gestreckt sind.|In der Dehnung wächst der Bizeps besonders gut.','Handgelenke|Sie rollen nach innen oder hinten.|Halte sie gerade.|So ermüdet nicht zuerst der Unterarm.'],x:'Halte den Weg nach unten zwei bis drei Sekunden lang. Schaffst du das nicht, ist das Gewicht zu schwer.'},
 hammer:{z:'Mit den Handflächen zueinander arbeiten Oberarm und Unterarm zusammen.',p:['!Schwung|Die Gewichte pendeln aus der Schulter.|Lass die Oberarme ruhig neben dem Körper.|Nur dann arbeitet der Armbeuger.','Griff|Die Hände drehen sich beim Heben.|Lass die Daumen die ganze Zeit nach oben zeigen.|So bleibt der Unterarm gefordert.','Unten|Es fehlt das letzte Stück.|Streck die Arme fast ganz.|Der volle Weg bringt mehr als mehr Gewicht.','Schultern|Sie ziehen nach vorn.|Halte die Brust offen.|Das hält die Ellbogen an ihrem Platz.'],x:'Drück den Griff fest zusammen. Damit trainierst du nebenbei deine Griffkraft.'},
@@ -3198,6 +3209,147 @@ function focusBox(id){
 function descBox(id,after=''){
   const fo=S.nw.descMode==='focus'&&focusOf(id);
   return `${focusOf(id)?`<div class="fo-seg" role="group" aria-label="Art der Beschreibung">${[['steps','Schritt für Schritt'],['focus','Darauf achten']].map(([k,t])=>`<button type="button" class="${(fo?'focus':'steps')===k?'on':''}" data-a="descMode" data-i="${k}" aria-pressed="${(fo?'focus':'steps')===k}">${t}</button>`).join('')}</div>`:''}${fo?focusBox(id):execBox(id)+after}`;
+}
+// ===== Eigene Abläufe: wo der gemeinsame Mustertext aus 15 nicht zur Übung passt =====
+// XTI[id] = [Schritte, häufige Fehler, Zusatz]. XT1[id] ersetzt nur den ersten Schritt des Mustertextes.
+const XT1={};
+{const F=(ids,s,f,z)=>ids.split(' ').forEach(id=>{XTI[id]=[s,f,z]}),E1=o=>Object.assign(XT1,o);
+// Drücken
+F('brustpresse schraegmasch',['Setz dich mit dem Rücken an die Lehne, die Füße stehen fest. Zieh die Schulterblätter leicht nach hinten und unten.','Fass die Griffe, die Handgelenke bleiben gerade.','Drück die Griffe nach vorn, bis die Arme fast gestreckt sind. Der Rücken bleibt an der Lehne.','Lass die Griffe langsam zurückkommen, bis du eine leichte Dehnung in der Brust spürst.'],'Schultern schieben nach vorn|Ellbogen auf Schulterhöhe|Gewicht schlägt auf');
+F('floorpress lhfloor kbfloorpress',['Leg dich auf den Rücken und stell die Füße auf. Das Gewicht ist über der Brust, die Handgelenke sind gerade.','Senk das Gewicht langsam, die Oberarme zeigen schräg vom Körper weg.','Berühr mit den Oberarmen kurz den Boden, ohne aufzuschlagen.','Drück das Gewicht hoch, bis die Arme fast gestreckt sind.'],'Oberarme knallen auf den Boden|Ellbogen im rechten Winkel zur Seite|Handgelenke knicken ab');
+F('khbank khschraeg',['Setz dich mit den Hanteln auf den Oberschenkeln auf die Bank und lass dich nach hinten sinken. Die Füße stehen fest, die Schulterblätter liegen hinten und unten.','Halte die Hanteln über der Brust, die Handgelenke sind gerade.','Senk sie langsam neben die Brust. Die Oberarme zeigen schräg vom Körper weg, die Unterarme bleiben senkrecht.','Drück die Hanteln nach oben, bis die Arme fast gestreckt sind.'],'Ellbogen weit abgespreizt|Schultern rollen nach vorn|Hanteln schlagen oben zusammen');
+F('ballbank',['Setz dich mit den Hanteln auf den Ball und lauf mit den Füßen nach vorn, bis der obere Rücken aufliegt. Die Hüfte ist hoch, die Knie sind etwa rechtwinklig.','Halte die Hanteln über der Brust und spann Bauch und Gesäß an.','Senk die Hanteln langsam neben die Brust.','Drück sie nach oben, ohne dass der Ball wegrollt.'],'Hüfte sinkt ab|Ball rollt|Zu schwere Hanteln');
+F('engbank khbankeng',['Leg dich auf die Bank, die Füße stehen fest. Halte das Gewicht etwa schulterbreit, die Handgelenke bleiben gerade.','Senk es langsam zum unteren Rand der Brust. Die Ellbogen bleiben nah am Körper.','Drück das Gewicht hoch, bis die Arme gestreckt sind.'],'Hände zu eng|Ellbogen gehen nach außen|Handgelenke knicken ab');
+F('multibank',['Leg dich so auf die Bank, dass die Stange über der Mitte der Brust läuft. Die Füße stehen fest, die Schulterblätter liegen hinten und unten.','Dreh die Stange aus der Sicherung und senk sie langsam zur Brust. Die Oberarme zeigen schräg vom Körper weg.','Drück sie nach oben, bis die Arme fast gestreckt sind.','Häng die Stange nach dem Satz wieder ein.'],'Bank steht falsch unter der Stange|Ellbogen weit abgespreizt|Gesäß hebt ab');
+F('diamant',['Setz die Hände unter der Brust auf, Daumen und Zeigefinger bilden eine Raute. Der Körper ist eine gerade Linie.','Senk die Brust zu den Händen, die Ellbogen bleiben nah am Körper.','Drück dich hoch, bis die Arme gestreckt sind.'],'Ellbogen gehen weit nach außen|Hüfte hängt durch|Halber Bewegungsweg');
+// Fliegende
+F('fliegende khfliege',['Leg dich auf die Bank, die Hanteln sind über der Brust, die Handflächen zeigen zueinander. Beug die Ellbogen leicht.','Öffne die Arme langsam im Bogen, bis du eine angenehme Dehnung in der Brust spürst.','Führ die Arme im gleichen Bogen wieder zusammen. Der Winkel im Ellbogen bleibt gleich.'],'Arme beugen und strecken sich|Zu weit geöffnet|Gewicht zu schwer');
+F('butterfly',['Setz dich mit dem Rücken an die Lehne und fass die Griffe. Die Ellbogen sind leicht gebeugt und etwa auf Schulterhöhe.','Führ die Griffe vor der Brust zusammen und halte kurz.','Öffne die Arme langsam, bis du eine angenehme Dehnung in der Brust spürst.'],'Schultern kommen nach vorn|Zu weit geöffnet|Mit Schwung');
+F('kabelfly',['Stell dich in Schrittstellung zwischen die Kabel, in jeder Hand ein Griff. Der Oberkörper ist leicht vorgeneigt, die Ellbogen sind leicht gebeugt.','Führ die Hände im Bogen vor der Brust zusammen und halte kurz.','Lass die Arme langsam zurück, bis du eine angenehme Dehnung in der Brust spürst.'],'Es wird ein Drücken daraus|Schultern ziehen nach vorn|Kabel reißt die Arme zurück');
+// Kniebeugen
+const kb=['Schieb die Hüfte nach hinten und beug gleichzeitig die Knie. Die Fersen bleiben am Boden.','Geh so tief, wie der Rücken gerade bleibt.','Drück dich über den ganzen Fuß nach oben, bis du aufrecht stehst.'];
+F('frontknie',['Leg die Stange vorn auf die Schultern, die Ellbogen zeigen nach vorn und bleiben hoch. Die Füße stehen etwa schulterbreit.','Beug Hüfte und Knie gleichzeitig, der Oberkörper bleibt möglichst aufrecht.','Geh so tief, wie Rücken und Ellbogen ihre Haltung behalten.','Drück dich über den ganzen Fuß nach oben.'],'Ellbogen sinken ab|Oberkörper kippt nach vorn|Knie fallen nach innen|Fersen heben ab');
+F('zercher',['Leg die Stange in die Ellbogenbeugen und halte sie dicht am Körper. Die Füße stehen etwa schulterbreit.',...kb],'Oberer Rücken rundet sich|Stange wandert vom Körper weg|Knie fallen nach innen');
+F('lhoverhead',['Greif die Stange breit und halte sie mit gestreckten Armen über dem Kopf. Sie steht über der Fußmitte.','Beug Hüfte und Knie, die Arme bleiben gestreckt.','Geh nur so tief, wie die Stange über der Fußmitte bleibt.','Drück dich nach oben.'],'Stange wandert nach vorn|Arme beugen sich|Fersen heben ab');
+F('multipresse',['Leg die Stange auf den oberen Rücken, die Füße stehen leicht vor dem Körper. Dreh die Stange aus der Sicherung.','Beug Hüfte und Knie und geh langsam nach unten. Die Fersen bleiben am Boden.','Geh so tief, wie der Rücken gerade bleibt.','Drück dich über den ganzen Fuß nach oben und häng die Stange nach dem Satz wieder ein.'],'Füße zu weit vorn|Knie fallen nach innen|Unterer Rücken rundet sich');
+F('hacksquat',['Stell dich mit dem Rücken an das Polster, die Schultern liegen unter den Schulterpolstern. Die Füße stehen schulterbreit auf der Platte.','Lös die Sicherung und beug die Knie langsam. Rücken und Becken bleiben am Polster.','Geh so tief, wie das Becken anliegt und die Fersen unten bleiben.','Drück die Platte über den ganzen Fuß weg, ohne die Knie hart durchzudrücken.'],'Becken rollt ein|Fersen heben ab|Knie fallen nach innen');
+F('slingkniebeuge',['Fass die Griffe vor dem Körper und stell die Füße schulterbreit. Die Arme halten nur das Gleichgewicht.',...kb],'Mit den Armen hochziehen|Knie fallen nach innen|Fersen heben ab');
+F('ballkniebeuge',['Klemm den Ball zwischen unteren Rücken und Wand. Die Füße stehen schulterbreit und einen Schritt vor dir.','Beug die Knie, der Ball rollt am Rücken mit. Die Knie bleiben über den Füßen.','Geh so tief, bis die Oberschenkel etwa waagerecht sind.','Drück dich über den ganzen Fuß nach oben.'],'Füße zu nah an der Wand|Knie fallen nach innen|Ball rutscht weg');
+F('hockwechsel',['Geh in die tiefe Hocke, die Fersen bleiben am Boden und die Brust ist aufrecht.','Steh zügig auf und streck die Arme über den Kopf.','Senk die Arme und geh langsam zurück in die Hocke.'],'Fersen heben ab|Hohlkreuz beim Strecken|Knie fallen nach innen');
+E1({goblet:'Halte die Hantel senkrecht vor der Brust, die Ellbogen zeigen nach unten. Die Füße stehen etwa schulterbreit, die Zehen leicht nach außen.',khknie:'Lass die Hanteln neben dem Körper hängen. Die Füße stehen etwa schulterbreit, der Rumpf ist fest.',airsquat:'Stell die Füße etwa schulterbreit, die Zehen zeigen leicht nach außen. Streck die Arme nach vorn, der Rumpf ist fest.',sandbagkniebeuge:'Umarme den Sandbag vor der Brust. Die Füße stehen etwa schulterbreit, der Rumpf ist fest.',minibandsq:'Zieh das Miniband über die Knie und stell die Füße schulterbreit. Drück die Knie die ganze Zeit leicht nach außen.',sumosq:'Stell die Füße deutlich breiter als die Schultern, die Zehen zeigen nach außen. Der Rumpf ist fest.',sprungknie:'Stell die Füße schulterbreit und geh kontrolliert in die Kniebeuge.'});
+F('tuckjump',['Geh leicht in die Knie und nimm mit den Armen Schwung.','Spring nach oben und zieh die Knie zur Brust.','Lande weich auf dem Vorfuß, beug die Knie und such kurz das Gleichgewicht, bevor du wieder springst.'],'Harte Landung mit gestreckten Knien|Knie fallen nach innen|Rücken rundet sich');
+// Heben und Hüftbeuge
+F('kreuz',['Stell dich hüftbreit so hin, dass die Stange über der Mitte der Füße liegt. Greif sie knapp außerhalb der Beine.','Beug die Knie, bis die Schienbeine die Stange berühren. Mach den Rücken gerade, atme ein und spann den Bauch an.','Drück den Boden mit den Füßen weg. Hüfte und Schultern steigen gleichzeitig, die Stange bleibt dicht an den Beinen.','Steh aufrecht mit festem Gesäß, ohne dich nach hinten zu lehnen.','Schieb die Hüfte zurück, führ die Stange an den Beinen hinunter und leg sie kontrolliert ab.'],'Rundrücken beim Abheben|Stange weit weg vom Körper|Gesäß steigt zuerst|Hohlkreuz am Ende');
+F('sumo',['Stell die Füße deutlich breiter als die Schultern, die Zehen zeigen nach außen. Greif die Stange zwischen den Beinen.','Senk die Hüfte und drück die Knie in Richtung der Zehen. Der Rücken ist gerade, der Bauch fest.','Drück den Boden mit den Füßen weg, die Brust bleibt oben. Die Stange bleibt dicht am Körper.','Steh aufrecht mit festem Gesäß und leg die Stange kontrolliert ab.'],'Knie fallen nach innen|Rundrücken|Gesäß steigt zuerst');
+F('goodmorning',['Leg die Stange auf die Muskeln des oberen Rückens. Die Füße stehen hüftbreit, die Knie sind leicht gebeugt.','Schieb das Gesäß nach hinten und neig den Oberkörper mit geradem Rücken nach vorn.','Geh nur so tief, wie der Rücken gerade bleibt.','Streck die Hüfte und richte dich wieder auf.'],'Rundrücken|Zu schweres Gewicht|Knie beugen sich immer mehr');
+F('sandbaggm',['Umarme den Sandbag vor der Brust. Die Füße stehen hüftbreit, die Knie sind leicht gebeugt.','Schieb das Gesäß nach hinten und neig den Oberkörper mit geradem Rücken nach vorn.','Streck die Hüfte und richte dich wieder auf.'],'Rundrücken|Sack rutscht nach unten|Knie beugen sich immer mehr');
+E1({einbeinrdl:'Stell dich auf ein Bein, das Knie ist leicht gebeugt. Die Arme hängen locker.',kbswing1:'Stell dich etwas breiter als hüftbreit hin, die Kettlebell steht vor dir. Greif sie mit einer Hand, der andere Arm bleibt frei.'});
+// Ausfallschritte
+const af=['Senk das hintere Knie langsam Richtung Boden. Das vordere Knie zeigt in Richtung der Zehen.'];
+F('aus kbausfall',['Halte die Gewichte neben dem Körper und steh aufrecht. Mach einen großen Schritt nach vorn.',...af,'Drück dich über den ganzen vorderen Fuß zurück in den Stand und wechsle die Seite.'],'Vorderes Knie fällt nach innen|Schritt zu kurz|Oberkörper kippt nach vorn');
+F('lhlunge',['Leg die Stange auf den oberen Rücken und steh aufrecht. Mach einen großen Schritt nach vorn.',...af,'Drück dich über den ganzen vorderen Fuß zurück in den Stand und wechsle die Seite.'],'Vorderes Knie fällt nach innen|Schritt zu kurz|Gleichgewicht geht verloren');
+F('ausfallrueck',['Steh aufrecht und mach einen großen Schritt nach hinten.',...af,'Drück dich mit dem vorderen Bein wieder in den Stand und wechsle die Seite.'],'Mit dem hinteren Bein abdrücken|Vorderes Knie fällt nach innen|Oberkörper kippt nach vorn');
+F('khlunge',['Halte die Hanteln neben dem Körper und mach einen großen Schritt nach vorn.',...af,'Drück dich mit dem vorderen Bein hoch und setz das hintere Bein direkt zum nächsten Schritt nach vorn.'],'Schritte zu kurz|Vorderes Knie fällt nach innen|Mit Schwung weiterlaufen');
+F('khsplit',['Stell dich in einen großen Schritt, die Füße stehen hüftbreit auseinander. Die Hanteln hängen neben dem Körper.',...af,'Drück dich über den vorderen Fuß nach oben. Die Füße bleiben den ganzen Satz stehen.'],'Schritt zu kurz|Mit dem hinteren Bein abdrücken|Vorderes Knie fällt nach innen');
+F('bulgar',['Leg den hinteren Fuß auf die Bank, der vordere steht einen großen Schritt davor. Die Hanteln hängen neben dem Körper.','Senk dich langsam ab. Das Gewicht liegt auf dem ganzen vorderen Fuß, das Knie zeigt in Richtung der Zehen.','Drück dich mit dem vorderen Bein wieder hoch.'],'Mit dem hinteren Bein abdrücken|Vorderer Fuß zu nah an der Bank|Vorderes Knie fällt nach innen');
+F('slingausfall',['Häng den hinteren Fuß in die Schlinge und stell den vorderen einen Schritt davor.','Senk dich langsam ab, der hintere Fuß wandert dabei nach hinten.','Drück dich mit dem vorderen Bein wieder hoch.'],'Mit dem hinteren Bein ziehen|Vorderes Knie fällt nach innen|Oberkörper kippt nach vorn');
+// Schulter
+const kopf='Drück das Gewicht nach oben, dicht am Gesicht vorbei. Weich mit dem Kopf kurz aus und bring ihn unter dem Gewicht wieder nach vorn.';
+F('lhschulter lhmilitary sandbagpress',['Halte das Gewicht vorn auf Schulterhöhe. Bauch und Gesäß sind angespannt.',kopf,'Streck die Arme oben fast ganz.','Senk das Gewicht langsam zurück auf Schulterhöhe.'],'Hohlkreuz|Gewicht wandert nach vorn|Schultern hochgezogen');
+F('khsitz',['Setz dich an die fast senkrechte Lehne. Halte die Hanteln auf Schulterhöhe, der Bauch ist fest.','Drück die Hanteln nach oben, bis die Arme fast gestreckt sind. Der Rücken bleibt an der Lehne.','Senk sie langsam zurück auf Schulterhöhe.'],'Hohlkreuz|Ellbogen ganz zur Seite|Schultern hochgezogen');
+F('schulterpresse',['Setz dich mit dem Rücken an die Lehne. Die Griffe sind etwa auf Schulterhöhe.','Drück die Griffe nach oben, bis die Arme fast gestreckt sind.','Lass sie langsam zurück, ohne das Gewicht abzusetzen.'],'Hohlkreuz|Sitz falsch eingestellt|Gewicht schlägt auf');
+F('arnold',['Setz oder stell dich aufrecht hin. Halte die Hanteln vor den Schultern, die Handflächen zeigen zu dir.','Drück nach oben und dreh dabei die Hände, bis die Handflächen nach vorn zeigen.','Senk die Hanteln langsam und dreh die Hände wieder zurück.'],'Hohlkreuz|Drehen und Drücken getrennt|Zu schwere Hanteln');
+E1({khseit:'Setz dich aufrecht auf eine Bank, die Hanteln hängen neben dem Körper. Die Ellbogen sind leicht gebeugt.',seithebenkabel:'Stell dich seitlich zum Kabel und halte den Griff in der äußeren Hand. Der Ellbogen ist leicht gebeugt.',ytband:'Stell dich auf das Band und nimm in jede Hand ein Ende. Die Ellbogen sind leicht gebeugt.',bandschulter:'Stell dich auf das Band und halte die Enden auf Schulterhöhe. Bauch und Gesäß sind angespannt.',
+frontheben:'Steh aufrecht, die Hanteln sind vor den Oberschenkeln. Die Ellbogen sind leicht gebeugt.',lhfrontheben:'Steh aufrecht und halte die Stange schulterbreit vor den Oberschenkeln. Die Ellbogen sind leicht gebeugt.',frontkabel:'Stell dich mit dem Rücken zum Kabel und halte den Griff neben dem Oberschenkel. Der Ellbogen ist leicht gebeugt.'});
+F('aussenrotkh',['Leg dich auf die Seite, der obere Ellbogen liegt am Körper und ist rechtwinklig gebeugt. Ein kleines Handtuch unter dem Ellbogen hilft.','Dreh den Unterarm langsam nach oben, der Oberarm bleibt am Körper.','Senk die Hantel langsam wieder vor den Bauch.'],'Ellbogen löst sich vom Körper|Oberkörper rollt nach hinten|Zu schweres Gewicht');
+// Arme
+F('konzcurl',['Setz dich auf die Bank, die Beine sind geöffnet. Lehn den Oberarm innen an den Oberschenkel, der Arm hängt lang.','Beug den Arm und führ die Hantel zur Schulter. Der Oberarm bleibt am Bein.','Senk die Hantel langsam, bis der Arm fast gestreckt ist. Danach wechsle die Seite.'],'Oberarm löst sich vom Bein|Oberkörper hilft mit|Unten zu früh gestoppt');
+F('inclinecurl',['Stell die Lehne auf etwa 45 bis 60 Grad und lehn dich an. Die Arme hängen senkrecht nach unten, die Handflächen zeigen nach vorn.','Beug die Arme, die Oberarme bleiben hängen.','Senk die Hanteln langsam bis zur Dehnung.'],'Oberarme wandern nach vorn|Schultern rollen nach vorn|Gewicht fällt nach unten');
+F('scottcurl',['Leg den Oberarm ganz auf das Polster, die Achsel liegt an der Kante. Der Arm ist fast gestreckt.','Beug den Arm und führ die Hantel zur Schulter.','Senk sie langsam, bis der Arm fast gestreckt ist.'],'Oberarm hebt ab|Unten durchfallen lassen|Mit der Schulter ziehen');
+F('khcurlsitz',['Setz dich aufrecht hin, der Rücken lehnt an. Die Arme hängen neben dem Körper.','Beug die Arme und führ die Hanteln zu den Schultern. Die Oberarme bleiben ruhig.','Senk sie langsam, bis die Arme fast gestreckt sind.'],'Ellbogen wandern nach vorn|Rücken löst sich|Unten zu früh gestoppt');
+F('zottman',['Steh aufrecht, die Handflächen zeigen nach vorn, die Ellbogen liegen am Körper.','Beug die Arme und führ die Hanteln zu den Schultern.','Dreh die Hände oben, bis die Handflächen nach vorn unten zeigen.','Senk die Hanteln in diesem Griff langsam ab und dreh unten wieder zurück.'],'Schwung aus dem Rücken|Beim Senken zu schnell|Zu schwere Hanteln');
+F('khalt',['Steh aufrecht, die Hanteln hängen neben dem Körper, die Ellbogen liegen an.','Beug einen Arm und führ die Hantel zur Schulter. Der Oberarm bleibt ruhig.','Senk sie langsam und wechsle die Seite.'],'Oberkörper schaukelt|Ellbogen wandern nach vorn|Unten zu früh gestoppt');
+E1({bandcurl:'Stell dich auf das Band und nimm in jede Hand ein Ende. Die Ellbogen liegen am Körper.',kabelcurl:'Stell dich nah an das untere Kabel und greif die Stange von unten. Die Ellbogen liegen am Körper.',kabelhammer:'Stell dich nah an das untere Kabel und halte das Seil, die Daumen zeigen nach oben. Die Ellbogen liegen am Körper.'});
+F('trizepsmasch',['Setz dich mit dem Rücken an die Lehne und fass die Griffe. Die Oberarme bleiben an ihrem Platz.','Drück die Griffe nach unten, bis die Arme gestreckt sind.','Lass sie langsam zurück, ohne das Gewicht abzusetzen.'],'Schultern ziehen hoch|Oberkörper drückt mit|Gewicht schlägt auf');
+F('fingerextens',['Leg den Unterarm auf den Oberschenkel, der Handrücken zeigt nach oben. Die Hand ragt über das Knie.','Heb nur die Hand nach oben, der Unterarm bleibt liegen.','Senk sie langsam wieder ab.'],'Unterarm hebt ab|Zu schweres Gewicht|Mit Schwung');
+XT.wc[2]='';
+// Ziehen
+F('einarmkabel',['Setz dich an den Latzug, die Oberschenkel klemmen unter dem Polster. Fass den Griff mit einer Hand.','Zieh die Schulter nach unten und führ den Ellbogen zur Seite des Körpers.','Lass den Arm langsam nach oben, bis er fast gestreckt ist. Danach wechsle die Seite.'],'Oberkörper kippt zur Seite|Schulter zieht zum Ohr|Halber Bewegungsweg');
+F('negklimm',['Stell dich auf eine Kiste oder spring hoch, bis das Kinn über der Stange ist.','Spann Bauch und Gesäß an und halte kurz.','Lass dich über 3 bis 5 Sekunden herunter, bis die Arme fast gestreckt sind.','Steig wieder auf und beginn von vorn.'],'Fallen lassen|Schultern zu den Ohren gezogen|Schwung aus den Beinen');
+F('bandrudern',['Befestige das Band etwa auf Bauchhöhe und geh zurück, bis es leicht gespannt ist. Die Knie sind leicht gebeugt.','Zieh die Griffe zum Bauch, die Ellbogen gehen nah am Körper nach hinten.','Lass die Arme langsam wieder lang werden.'],'Oberkörper lehnt sich zurück|Schultern gehen nach oben|Band schnellt zurück');
+F('ruderm',['Setz dich so, dass die Brust am Polster liegt. Fass die Griffe mit langen Armen.','Zieh die Ellbogen nach hinten und führ die Schulterblätter zusammen. Die Brust bleibt am Polster.','Lass die Griffe langsam nach vorn, bis die Arme lang sind.'],'Brust löst sich vom Polster|Schultern gehen nach oben|Gewicht schlägt auf');
+F('seilrudern',['Setz dich aufrecht hin, die Füße stehen gegen die Platte, die Knie sind leicht gebeugt. Fass das Seil mit beiden Händen.','Zieh das Seil zur Brust, die Ellbogen gehen nach hinten und leicht nach außen.','Lass die Arme langsam wieder lang werden.'],'Oberkörper schwingt mit|Schultern gehen nach oben|Rücken rundet sich');
+F('khrudern',['Stütz dich mit einer Hand und dem Knie derselben Seite auf der Bank ab. Der andere Fuß steht fest, der Rücken ist gerade.','Lass die Hantel lang nach unten hängen.','Zieh sie zur Hüfte, der Ellbogen bleibt nah am Körper.','Senk sie langsam wieder ab. Danach wechsle die Seite.'],'Oberkörper dreht mit auf|Hantel wird zur Brust gezogen|Rücken rundet sich');
+F('kbrudern',['Beug dich mit geradem Rücken nach vorn, die Knie sind leicht gebeugt. Die Kettlebell hängt an einem Arm.','Zieh sie zur Hüfte, der Ellbogen bleibt nah am Körper.','Senk sie langsam ab. Danach wechsle die Seite.'],'Oberkörper dreht mit auf|Rücken rundet sich|Mit Schwung');
+F('khrudernst',['Leg die Brust auf die schräge Bank, der Kopf ragt über die Kante. Die Arme hängen nach unten.','Zieh die Ellbogen nach hinten und führ die Schulterblätter zusammen. Die Brust bleibt liegen.','Senk die Hanteln langsam, bis die Arme lang sind.'],'Brust hebt ab|Schultern ziehen zu den Ohren|Halber Bewegungsweg');
+F('pendlay',['Stell dich wie beim Kreuzheben an die Stange. Der Oberkörper ist fast waagerecht, der Rücken gerade.','Zieh die Stange zügig vom Boden zum unteren Rand der Brust. Nur die Arme bewegen sich.','Führ sie kontrolliert zurück und leg sie jedes Mal ganz ab.'],'Oberkörper richtet sich auf|Rücken rundet sich|Aus dem Schwung weiterziehen');
+E1({tbar:'Stell dich über die Stange, die Knie sind leicht gebeugt. Beug dich mit geradem Rücken nach vorn und fass den Griff.'});
+F('ruderschlinge',['Fass die Griffe und lehn dich mit gestreckten Armen zurück. Der Körper ist von Kopf bis Ferse eine Linie.','Zieh die Brust zu den Griffen, die Schulterblätter kommen zusammen.','Streck die Arme langsam wieder, die Hüfte bleibt gerade.'],'Hüfte hängt durch|Schultern ziehen zu den Ohren|Halber Bewegungsweg');
+F('slingfacepull',['Fass die Griffe und lehn dich mit gestreckten Armen zurück. Der Körper ist eine gerade Linie.','Zieh die Griffe neben das Gesicht, die Ellbogen bleiben etwa auf Schulterhöhe.','Streck die Arme langsam wieder.'],'Hüfte hängt durch|Ellbogen hängen tief|Zu flach gelehnt');
+F('khpullover',['Leg dich auf die Bank, die Füße stehen fest. Halte eine Hantel mit beiden Händen über der Brust, die Ellbogen sind leicht gebeugt.','Senk die Hantel langsam im Bogen hinter den Kopf, nur bis zur angenehmen Dehnung.','Zieh sie im gleichen Bogen zurück über die Brust.'],'Arme beugen stark|Hohlkreuz|Zu schwere Hantel');
+// Waden, Gesäß, Beine
+E1({waden:'Stell dich mit den Fußballen auf eine Stufe, die Fersen sind frei. Die Knie sind fast gestreckt.',khwade:'Halte die Hanteln neben dem Körper und stell dich mit den Fußballen auf eine Stufe. Die Knie sind fast gestreckt.',wadenein:'Stell dich mit einem Fußballen auf eine Stufe und halte dich an der Wand fest. Das andere Bein ist angehoben.',wadenstehend:'Stell dich mit den Fußballen auf die Platte, die Schultern liegen unter den Polstern. Die Knie sind fast gestreckt.'});
+F('sitzwaden',['Setz dich hin und leg das Polster knapp hinter den Knien auf die Oberschenkel. Die Fußballen stehen auf der Platte.','Senk die Fersen langsam bis zur Dehnung.','Drück dich ganz auf die Fußballen und halte kurz.'],'Federn am unteren Punkt|Halber Weg|Zu schnell');
+F('wadenpresse',['Setz dich in die Beinpresse und stell nur die Fußballen auf den unteren Rand der Platte. Die Knie sind fast gestreckt.','Lass die Platte langsam näher kommen, bis die Waden gedehnt sind.','Drück die Platte mit den Fußballen weg und halte kurz.'],'Füße rutschen ab|Knie beugen sich mit|Halber Weg');
+F('hipthrust',['Lehn den oberen Rücken an die Bank, die Stange liegt gepolstert auf der Hüfte. Die Füße stehen hüftbreit.','Drück dich über den ganzen Fuß hoch, bis Oberkörper und Oberschenkel eine Linie sind. Die Schienbeine stehen oben etwa senkrecht.','Spann das Gesäß kurz fest an, das Kinn bleibt leicht zur Brust.','Senk die Hüfte langsam ab.'],'Hohlkreuz oben|Füße zu weit weg|Druck auf den Zehen');
+F('ballbruecke',['Leg dich auf den Rücken und stell die Fersen auf den Ball. Die Arme liegen neben dem Körper.','Heb die Hüfte, bis Schultern, Hüfte und Füße eine Linie bilden.','Halte kurz und senk die Hüfte langsam ab.'],'Ball rollt weg|Hohlkreuz oben|Hüfte sinkt zur Seite');
+F('glutemarsch',['Geh ins Hüftheben: Rückenlage, Füße aufgestellt, die Hüfte ist oben.','Zieh ein Knie Richtung Brust, die Hüfte bleibt auf gleicher Höhe.','Setz den Fuß leise ab und wechsle die Seite.'],'Hüfte sinkt ab|Becken kippt zur Seite|Zu schnell');
+F('frogpump',['Leg dich auf den Rücken, die Fußsohlen liegen aneinander, die Knie fallen nach außen.','Drück die Außenkanten der Füße in den Boden und heb die Hüfte.','Spann das Gesäß oben an und senk die Hüfte langsam.'],'Hohlkreuz oben|Füße zu weit weg|Mit Schwung');
+E1({khhueft:'Leg dich auf den Rücken und leg die Hantel quer auf die Hüfte. Die Füße stehen hüftbreit, die Fersen nah am Gesäß.',lhhipbridge:'Leg dich auf den Rücken, die gepolsterte Stange liegt auf der Hüfte. Die Füße stehen hüftbreit, die Fersen nah am Gesäß.',minibruecke:'Leg dich auf den Rücken, das Miniband liegt über den Knien. Die Füße stehen hüftbreit, die Knie drücken leicht nach außen.'});
+F('beinpresseein',['Setz dich in die Beinpresse und stell einen Fuß mittig auf die Platte. Der andere steht am Boden.','Lös die Sicherung und beug das Knie langsam, das Becken bleibt auf dem Sitz.','Drück die Platte weg, ohne das Knie hart durchzudrücken. Danach wechsle die Seite.'],'Becken dreht oder hebt ab|Knie fällt nach innen|Zu schweres Gewicht');
+F('beinbeugerstehend',['Stell dich an das Gerät und halte dich fest. Der Oberschenkel liegt am Polster, die Rolle knapp über der Ferse.','Beug das Knie und zieh die Ferse Richtung Gesäß.','Lass das Bein langsam zurück. Danach wechsle die Seite.'],'Hohlkreuz|Oberschenkel löst sich|Mit Schwung');
+F('beinbeuger',['Setz oder leg dich so in das Gerät, dass die Knie auf Höhe des Drehpunkts sind. Die Rolle liegt knapp über der Ferse.','Beug die Beine und zieh die Fersen Richtung Gesäß. Die Hüfte bleibt am Polster.','Streck die Beine langsam, bis sie fast gerade sind.'],'Hüfte hebt ab|Mit Schwung|Halber Bewegungsweg');
+F('khstepseit',['Stell dich seitlich neben die Bank und setz den nahen Fuß ganz auf.','Drück dich mit dem oberen Bein hoch, der untere Fuß hilft nicht mit.','Senk dich langsam wieder ab. Danach wechsle die Seite.'],'Mit dem unteren Fuß abdrücken|Knie fällt nach innen|Fallen lassen');
+// Rumpf
+F('kabelcrunch',['Knie dich vor das Gerät und halte die Seilenden neben dem Kopf. Die Hüfte bleibt an ihrem Platz.','Roll den Oberkörper ein, die Ellbogen gehen Richtung Oberschenkel.','Komm langsam wieder hoch, bis du die Dehnung im Bauch spürst.'],'Bewegung aus der Hüfte|Zug mit den Armen|Rücken bleibt gerade');
+F('ballcrunch',['Leg dich mit dem unteren Rücken auf den Ball, die Füße stehen fest. Die Finger liegen an den Schläfen.','Roll den Oberkörper ein, der Ball bleibt ruhig.','Senk dich langsam über den Ball, bis der Bauch leicht gedehnt ist.'],'Ziehen am Nacken|Ball rollt mit|Mit Schwung hochkommen');
+F('schraegcrunch',['Leg dich auf die Schrägbank, die Füße sind unter den Rollen fixiert. Die Finger liegen an den Schläfen.','Roll den Oberkörper ein und heb die Schulterblätter ab.','Senk dich langsam ab, die Spannung bleibt.'],'Ziehen am Nacken|Mit Schwung hochkommen|Bank zu steil');
+F('schraegbeinheben',['Leg dich auf die Schrägbank und halte dich oben hinter dem Kopf fest.','Heb die Beine an und roll das Becken oben leicht ein.','Senk die Beine langsam, nur so tief, wie der untere Rücken liegen bleibt.'],'Hohlkreuz|Schwung|Beine fallen schnell');
+F('slingbeinheben',['Leg dich auf den Rücken, die Fersen hängen in den Schlingen. Die Arme liegen neben dem Körper.','Heb die Beine an, der untere Rücken bleibt am Boden.','Senk sie langsam wieder ab.'],'Hohlkreuz|Schwung|Beine fallen schnell');
+F('slingknie',['Geh in den hohen Stütz, die Füße hängen in den Schlingen. Der Körper ist eine gerade Linie.','Zieh beide Knie Richtung Brust.','Streck die Beine langsam zurück, ohne dass die Hüfte durchhängt.'],'Hüfte hängt durch|Schultern wandern nach hinten|Mit Schwung');
+E1({ballplank:'Leg die Unterarme auf den Ball, die Ellbogen sind unter den Schultern. Die Füße stehen hüftbreit.',butterflysit:'Leg dich auf den Rücken, die Fußsohlen liegen aneinander und die Knie fallen nach außen.',kbcarry:'Nimm die Kettlebell in eine Hand und steh aufrecht. Die Schulter bleibt unten, der Rumpf hält dagegen.',sandbagtrag:'Umarme den Sandbag vor der Brust und steh aufrecht, der Rumpf ist angespannt.',bandpress:'Stell dich mit dem Rücken zur Befestigung, das Band ist auf Brusthöhe. Nimm in jede Hand ein Ende.',kabelcross:'Stell dich in Schrittstellung mit dem Rücken zum Gerät, die Griffe sind auf Brusthöhe.',kabelbrust:'Stell dich in Schrittstellung mit dem Rücken zum Kabel und halte einen Griff auf Brusthöhe.'});
+F('sandbagclean',['Stell dich hüftbreit an den Sandbag, der Rücken ist gerade. Greif ihn seitlich.','Streck Beine und Hüfte kräftig und zieh den Sack dicht am Körper hoch.','Fang ihn mit beiden Armen vor der Brust ab.','Leg ihn mit geradem Rücken kontrolliert ab.'],'Rundrücken|Arme ziehen statt der Beine|Sack weit vom Körper');
+}
+// Mustertexte, die für alle übrigen Übungen passen
+XT.sq[2]='Die Fußspitzen zeigen leicht nach außen, die Knie folgen derselben Richtung.';
+XT.sqb=XT.sq;
+XT1.knie='Leg die Stange auf die Muskeln des oberen Rückens, nicht auf den Nacken. Steh aufrecht, der Rumpf ist fest.';
+XT.ohp[0][1]='Drücke das Gewicht senkrecht nach oben.';
+XT.raise[0][1]='Hebe die Arme nach vorn bis etwa auf Schulterhöhe und führe die Bewegung über die Ellbogen.';
+XT.hg[0][1]='Beuge dich aus der Hüfte: Gesäß nach hinten schieben, Knie nur leicht gebeugt, das Gewicht dicht an den Beinen entlang absenken.';
+// Text zu einer Übung: eigener Ablauf, sonst Muster mit angepasstem Start, sonst Kurzbeschreibung
+XT1.lhshrug='Steh aufrecht, die Stange hängt mit langen Armen vor den Oberschenkeln.';
+XTI.lhdecline=[['Setz dich auf die Bank, klemm die Beine unter die Rollen und leg dich zurück. Die Augen sind unter der Stange, die Schulterblätter liegen hinten und unten.','Nimm die Stange aus der Ablage und halte sie über der unteren Brust.','Senk sie langsam zum unteren Rand der Brust. Die Oberarme zeigen schräg vom Körper weg.','Drück die Stange nach oben, bis die Arme fast gestreckt sind.'],'Beine nicht gesichert|Stange senkt sich zu weit Richtung Hals|Ellbogen weit abgespreizt'];
+function ablaufVon(id){
+  if(XTI[id])return XTI[id];
+  if(OHNE_MUSTERTEXT.has(id))return null;
+  const a=ANI[id]||'',t=XT[a]||XT[a.replace(/s$/,'')];
+  return t?(XT1[id]?[[XT1[id],...t[0].slice(1)],t[1],t[2]]:t):null;
+}
+// ===== Was beim Üben ruhig bleibt. Passt den Mustersatz an Sitz, Bank, Boden oder Stand an =====
+const FIX_STAND=new Set('langrudern tbar khvorg pendlay kbrudern kbrudernbeide lhrudernunter schulter lhschulter lhmilitary kbpress kbdoppel khdrueckenein sandbagpress bandschulter holzfaeller kabelholz skater seitschritt seitausfall kosaken standseit kabelabduktion kabeladd bandwalk bandrudern fire clamshell seitbeinheben ballcrunch ballstrecker ballheben ballbank ballliege beinbeugerstehend khrudern arnold'.split(' '));
+const FIX_SITZ=new Set('latzug latuntergriff latzugeng einarmkabel rudern ruderm seilrudern rudergeraet brustpresse schraegmasch khsitz schulterpresse presse beinpresseein beinstrecker beinbeuger abduktor adduktormasch bauchpresse revfly rueckenmasch'.split(' '));
+const FIX_BANK=new Set('bank schraeg khbank khschraeg engbank khbankeng lhdecline multibank khpullover schraegcrunch schraegbeinheben khrudernst'.split(' '));
+const FIX_SCHRITT=new Set('aus kbausfall lhlunge khlunge ausfallrueck curtsy jumplunge glutemarsch krebsgang manmaker'.split(' '));
+function fixText(id,P){
+  const a=ANI[id]||'',o=[];
+  for(const c of P.fx||''){
+    if(c==='T'&&!'windshield stuetzhueft inchworm holzfaeller kabelholz tga'.split(' ').includes(id))o.push('Der Rücken bleibt gerade.');
+    if(c==='E')o.push(/^(sr|raise)$/.test(a)?'Die Ellbogen bleiben leicht gebeugt.':a==='shrug'?'Die Arme bleiben lang.':a==='wc'?'Der Unterarm bleibt liegen.':'Die Oberarme bleiben ruhig.');
+    if(c==='S')o.push('Die Schultern bleiben unten.');
+    if(c==='H'&&!FIX_STAND.has(id))o.push(id==='rstrecker'?'Die Hüfte bleibt auf dem Polster.':id==='beinbeuger'?'Die Hüfte bleibt am Polster.':id==='kabelcrunch'?'Die Hüfte bleibt an ihrem Platz.':FIX_SITZ.has(id)?'Das Gesäß bleibt auf dem Sitz.':FIX_BANK.has(id)?'Das Gesäß bleibt auf der Bank.':'Die Hüfte bleibt am Boden.');
+    if(c==='Z'&&!FIX_SCHRITT.has(id))o.push(id==='hacksquat'?'Die Füße bleiben ganz auf der Platte.':id==='ballbruecke'?'Die Fersen bleiben auf dem Ball.':/^(ps|sbridge)$/.test(a)?'Der Standfuß bleibt fest am Boden.':a==='lg'?'Der vordere Fuß bleibt fest am Boden.':a==='step'?'Der obere Fuß bleibt ganz auf der Bank.':'Die Füße bleiben fest am Boden.');
+    if(c==='K'){if((a==='hg'&&!/^(kreuz|sumo)$/.test(id))||a==='srdl')o.push('Die Knie bleiben leicht gebeugt.');else if(a==='calf'&&id!=='sitzwaden')o.push('Die Knie bleiben fast gestreckt.')}
+  }
+  return o.join(' ');
+}
+// Schnelle Ausdauerübungen: hier wird man zu Recht außer Atem
+const AUSD_FLOTT=new Set('burpee hampelmann seilspringen kniehebe agility skipping shadowbox intervalllauf'.split(' '));
+function atemText(e,P){
+  if(e.eq==='Foam Roller')return 'Atme ruhig weiter und rolle langsam.';
+  if(e.g==='Dehnen')return P&&P.mob||/kreisen|pendel/i.test(e.n)?'Atme ruhig weiter und bewege dich fließend, ohne am Ende nachzufedern.':'Atme ruhig weiter und gehe mit jeder Ausatmung etwas tiefer in die Dehnung, ohne zu wippen.';
+  if(e.g==='Ausdauer')return AUSD_FLOTT.has(e.id)?'Atme gleichmäßig und halte die Luft nicht an. In den schnellen Phasen darfst du außer Atem kommen.':'Atme gleichmäßig. In lockerem Tempo kannst du dich dabei noch unterhalten.';
+  return '';
 }
 const GL3=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(x){return false}})();
 let threeP=null;
@@ -4006,6 +4158,17 @@ V3.donkey=(e,rep)=>{const K=vierfuss(K3(e)),s=seite(rep),a=K.mix(2,100)*V3_R,D=[
 V3.fire=(e,rep)=>{const K=vierfuss(K3(e)),s=seite(rep),d=sr(s),a=K.mix(3,78)*V3_R;K.beinD(s,[.04,-Math.cos(a),d*Math.sin(a)],[-1,.0+.1*e,d*.02]);K.fuss(s,Math.PI,0);return K.o};
 const seiteLiegen=(K)=>{K.rumpf([0,14,0],{up:[-1,.12,0],side:[-.12,-1,0]});K.arm('r',[-62,5,9],[-.2,-.1,1]);K.arm('l',[-22,2.6,17],[-.5,.6,1]);return K};
 V3.clamshell=e=>{const K=seiteLiegen(K3(e));K.beinD('r',[.62,-.09,.78],[.74,-.06,-.67]);const a=K.mix(0,52)*V3_R;K.bein('l',v3a(K.o.zr,[0,5,0]),[.4,Math.sin(a)*1.5+.01,Math.cos(a)]);K.o.fu.r=K.o.fu.l={t:[.6,0,.8]};return K.o};
+// Seitlage links, der rechte Arm liegt oben. Nur der Unterarm dreht nach oben.
+V3.aussenrotkh=e=>{const K=K3(e);K.rumpf([0,14,0],{up:[1,.12,0],side:[-.12,1,0]});K.arm('l',[62,5,9],[.2,-.1,1]);const a=K.mix(-38,62)*V3_R;K.armD('r',[-1,-.05,.12],[0,Math.sin(a),Math.cos(a)]);
+  K.beinD('l',[-.62,-.09,.78],[-.74,-.06,-.67]);K.bein('r',v3a(K.o.zl,[0,5,0]),[-.4,.01,1]);K.o.fu.r=K.o.fu.l={t:[-.6,0,.8]};K.o.gd=0;return K.o};
+// Handgelenk: Der Unterarm liegt auf dem Oberschenkel, nur die Hand bewegt sich (wf = Beugung in Grad, gw = Ort des Gewichts)
+const handgelenk=(e,a,b,eine)=>{const K=sitz(K3(e),{v:54,kopf:-22}),w=K.mix(a,b);K.o.gw={};K.beide((s,d)=>{K.arm(s,[29.5,42.5,d*9.5],[-.6,-.5,d*.12]);const W=K.o['w'+s],D=v3n(v3a(W,K.o['e'+s],-1)),r=w*V3_R,P=v3a(W,D,-5);
+  K.o.gw[s]=v3a(P,[D[0]*Math.cos(r)-D[1]*Math.sin(r),D[0]*Math.sin(r)+D[1]*Math.cos(r),D[2]],7)});K.o.wf=w;K.o.g=v3m(K.o.gw.l,K.o.gw.r,.5);if(eine){K.o.g=K.o.gw.r;K.arm('l',[23,47,-9],[-.6,-.5,-.12]);K.o.gw.l=null}K.o.gd=0;return K.o};
+V3.handcurl=e=>handgelenk(e,-42,38);V3.handgelenkbeug=e=>handgelenk(e,-42,38,1);V3.fingerextens=e=>handgelenk(e,-42,34,1);
+V3.schulterpresse=e=>{const K=sitz(K3(e),{v:-6,kopf:4});K.beide((s,d)=>{const S=K.o['s'+s];K.arm(s,[S[0]+K.mix(7,3),S[1]+K.mix(3,42.5),d*K.mix(21,16)],[.35,-1,d*.8])});return K.o};
+// Türkischer Aufstand: gezeigt wird der erste Teil bis zum Sitz auf der Hand
+V3.tga=e=>{const K=K3(e),a=K.mix(2,62)*V3_R;K.rumpf([0,8.4,0],{up:[-Math.cos(a),Math.sin(a),0],tw:-K.mix(4,16),kopf:K.mix(4,-6)});const S=K.o.sr;K.arm('r',[S[0]+1,S[1]+43.6,S[2]+1],[-1,0,.4]);
+  K.arm('l',v3k(e,[[0,[-34,3,-44]],[.5,[-40,2.6,-34]],[1,[-34,2.6,-24]]]),[-.4,.2,-1]);K.bein('r',[33,2.4,13],[0,1,.1]);K.fuss('r',0,.1);K.bein('l',[58,4.6,-20],[0,1,0]);K.o.fu.l={t:[.25,1,-.1]};return K.o};
 V3.seitbeinheben=e=>{const K=seiteLiegen(K3(e));const a=K.mix(0,24)*V3_R;K.beide((s,d)=>{const D=[Math.cos(a),Math.sin(a)-(s==='r'?.06*(1-e):.0),0];K.beinD(s,D,D);K.o.fu[s]=zehVorn});return K.o};
 const seitbeuge=(e,rep,q)=>{const K=K3(e),s=q.s||seite(rep),d=sr(s),h=andere(s),t=e;const zb=d*q.z1,zs=-d*q.z2,y=q.y0+(q.y1-q.y0)*t,z=d*(q.p0+(q.p1-q.p0)*t);K.rumpf([-13*t,y,z],{v:34*t});
   K.bein(s,[0,2.4+(q.hop?q.hop*Math.sin(Math.PI*t):0),q.gleit?d*(8+(q.z1-8)*t):zb],[1,.2,d*.5]);K.bein(h,[0,2.4,zs],[1,0,-d*.1]);K.fuss(s,0,.3);K.fuss(h,0,.1);K.beide((k,n)=>K.arm(k,v3a(v3a(K.o.nk,K.f,18),[0,-13,n*2.5]),[0,-1,n]));return K.o};
@@ -4095,8 +4258,8 @@ const V3_ABLAUF={
 const V3_PAT={};
 Object.keys(V3_ABLAUF).forEach(id=>{const {b_,...q}=V3_ABLAUF[id],alt=PAT[ANI[id]];if(alt)V3_PAT[id]={...alt,...(b_?{k:b_,b:PAT[b_].b,p:PAT[b_].p,v:undefined}:{}),...q}});
 const V3_WT={ballbank:'db',multipresse:'bb',multibank:'bb'}; // Gewicht, das nicht im Gerätenamen steckt
-const V3_RAHMEN={rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
-const V3_BLICK={rudergeraet:50,clamshell:24,seitbeinheben:20}; // Kamerawinkel
+const V3_RAHMEN={sandbagpress:[[0,176,0]],wallball:[[34,176,0]],rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
+const V3_BLICK={rudergeraet:50,aussenrotkh:22,tga:46,clamshell:24,seitbeinheben:20}; // Kamerawinkel
 const patOf=id=>V3_PAT[id]||PAT[ANI[id]];
 // Einfache 2D-Zeichnung aus denselben Haltungen (Seitenansicht, leicht von vorn)
 function drawV3(id,e,P,G){
@@ -5075,6 +5238,7 @@ function make3D(host,P,view,G,id){
           const qH=new T.Quaternion().setFromUnitVectors(Y,faDir);
           if(wRoll)qH.multiply(new T.Quaternion().setFromAxisAngle(Y,wRoll));
           hand.quaternion.copy(qH);
+          if(Jn.gw&&Jn.gw[k]){hand.position.copy(V(Jn.gw[k]));hand.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Jn.wf*Math.PI/180))}
         }
       }
     });
@@ -5106,8 +5270,8 @@ function make3D(host,P,view,G,id){
         });
       };
       if(wt==='db'){
-        if(ONE_ARM_EX.has(id)||eine)mk(()=>Jn.wr,'r');
-        else {mk(()=>Jn.wl,'l');mk(()=>Jn.wr,'r')}
+        const og=s=>()=>Jn.gw?Jn.gw[s]:Jn['w'+s];if(ONE_ARM_EX.has(id)||eine)mk(og('r'),'r');
+        else {mk(og('l'),'l');mk(og('r'),'r')}
       }else mk(mid3,null);
     }else if(wt==='bb'||wt==='sz'){
       const L=wt==='bb'?128:78,pr=wt==='bb'?13.6:8.8,pz=wt==='bb'?[43.5,48.4]:[30,34],g=G3();
@@ -5802,11 +5966,11 @@ const MACH=new Set(['Maschine','Kabelzug','Multipresse','Laufband','Ergometer','
 function artOf(p){const q=p.days.flatMap(d=>d.ex.map(r=>ex(r[0])).filter(Boolean).map(e=>e.eq)),k=q.filter(e=>MACH.has(e)).length;return !q.length?'':k===q.length?'Maschinen':k===0?'Frei':'Gemischt'}
 // Geräte und Hilfsmittel zu den eigenen Haltungen aus 16a.
 // V3G ersetzt die allgemeinen Geräte aus 18, V3Z kommt zusätzlich dazu.
-const V3_MATTE=new Set('kbfloorpress knieliege ballstrecker ballheben supermandiag schwimmer bauchlagearme spiderman archer pike declinepush slingliege ballliege khhueft lhhipbridge glutemarsch frogpump minibruecke ballbruecke ballbeincurl slingcurl krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch ballcrunch butterflysit kabelcrunch russian windshield beinkreisen seitplank seitstuetzhub ballseitstuetz copenhagen stuetzhueft bodysaw ballplank plankjack kneeup slingknie ballpike bear sprawl inchworm bauchroller lhabrollen ballrollout slingbeinheben'.split(' '));
+const V3_MATTE=new Set('aussenrotkh tga kbfloorpress knieliege ballstrecker ballheben supermandiag schwimmer bauchlagearme spiderman archer pike declinepush slingliege ballliege khhueft lhhipbridge glutemarsch frogpump minibruecke ballbruecke ballbeincurl slingcurl krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch ballcrunch butterflysit kabelcrunch russian windshield beinkreisen seitplank seitstuetzhub ballseitstuetz copenhagen stuetzhueft bodysaw ballplank plankjack kneeup slingknie ballpike bear sprawl inchworm bauchroller lhabrollen ballrollout slingbeinheben'.split(' '));
 const V3_OHNE=new Set(['tbar']); // Gewicht wird als Gerät gezeichnet
-const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl'.split(' ')); // Gewicht nur in der rechten Hand
+const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl handgelenkbeug fingerextens'.split(' ')); // Gewicht nur in der rechten Hand
 const V3_ZWEI=new Set('kbdoppel kbrudernbeide kbausfall'.split(' ')); // zwei Kettlebells
-const V3_GRIFF=new Set('australian rudergeraet bandrudern brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
+const V3_GRIFF=new Set('revfly australian rudergeraet bandrudern brustpresse schulterpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
 const handArtV3=(id,P,G)=>{const J=j3(P,0,G,id,0,0),M=j3(P,1,G,id,0,1);return J.hand||(J.hf||M.hf?'open':J.sack?'relax':aniWT||V3_GRIFF.has(id)?'grip':'relax')};
 const V3G={},V3Z={};
 function V3_BAU(X){
@@ -5854,6 +6018,9 @@ function V3_BAU(X){
   const nichts=()=>{},g=(ids,fn)=>ids.split(' ').forEach(i=>V3G[i]=fn),z=(ids,fn)=>ids.split(' ').forEach(i=>V3Z[i]=fn);
   // Brust
   g('brustpresse',(B,a)=>{B.sitz(a);B.saeule(-48,120);B.hebel([-38,112,30])});
+  g('handcurl handgelenkbeug fingerextens',(B,a)=>B.bank(-34,2,a.pel[1]-6.6));
+  z('revfly',(B,a)=>{const x=a.nk[0]+12;B.saeule(x+40,a.nk[1]+24);B.quader(58,4,8,x+14,a.nk[1]+22);B.quader(6,4,34,x-13,a.nk[1]+22);for(const s of 'lr'){const d=s==='r'?1:-1,P=[a.nk[0],a.nk[1]+20,d*13];B.stange(P,j=>[j['w'+s][0],a.nk[1]+20,j['w'+s][2]],1.7,B.m.darkSteel);B.stange(j=>[j['w'+s][0],a.nk[1]+20,j['w'+s][2]],j=>v3a(j['w'+s],[0,-6,0]),1.5,B.m.darkSteel)}});
+  g('schulterpresse',(B,a)=>{B.sitz(a);B.saeule(-50,150);B.hebel([-40,96,30])});
   g('schraegmasch',(B,a)=>{B.sitz(a);B.saeule(-58,120);B.hebel([-48,60,32])});
   g('butterfly',(B,a)=>{B.sitz(a);B.saeule(-44,150);B.quader(40,5,44,-26,140);for(const s of 'lr'){const d=s==='r'?1:-1,P=[-9,138,d*17];B.stange(P,j=>{const w=j['w'+s];return [w[0]+1,138,w[2]+d*2]},1.7,B.m.darkSteel);B.stange(j=>v3a(j['w'+s],[1,0,d*2]).map((x,i)=>i===1?138:x),j=>v3a(j['w'+s],[1,-6,d*2]),1.5,B.m.darkSteel)}});
   g('fliegende',(B,a)=>B.bank(-50,18,38.6));
@@ -5861,7 +6028,7 @@ function V3_BAU(X){
   g('lhdecline',(B,a)=>{B.polster(-10,35,70,16);B.fuss(-34,24);B.fuss(18,38);B.quader(56,3.6,6,-8,29,0,16*Math.PI/180);const k=v3m(a.kl,a.kr,.5);B.rolle([k[0]-5,k[1]-6.5,0],34);B.rolle([a.zl[0]+6.5,a.zl[1]+5,0],34);B.stange([k[0]-5,k[1]-7,0],[24,4,0],2,B.m.darkSteel)});
   g('ballbank',(B,a)=>B.ball([a.nk[0]+9,17.2,0],17.2));
   g('kbfloorpress knieliege archer spiderman pike frosch tuckjump skater jumplunge seitausfall kosaken seitschritt curtsy tiefehocke hockwechsel sumosq',nichts);
-  g('inclinepush',B=>B.kasten(47,41,34,60));
+  g('inclinepush',B=>B.kasten(26,41,34,60));
   g('declinepush',B=>B.kasten(-66,34.5,34,50));
   g('ballliege',(B,a)=>B.ball([a.wl[0],17,0],17));
   g('slingliege',(B,a)=>B.schlingen([a.wl[0]-4,185,14]));
@@ -5876,7 +6043,7 @@ function V3_BAU(X){
   g('rueckenmasch',(B,a)=>{B.sitz(a,false);B.rolle(j=>v3a(v3a(j.nk,v3a(j.nk,j.pel,-1),-.18),v3n([-(j.nk[1]-j.pel[1]),j.nk[0]-j.pel[0],0]),11),34,4.6);for(const d of[-19,19])B.stange([-12,42,d],j=>v3a(v3a(v3a(j.nk,v3a(j.nk,j.pel,-1),-.18),v3n([-(j.nk[1]-j.pel[1]),j.nk[0]-j.pel[0],0]),11),[0,0,d]),1.8,B.m.darkSteel);B.quader(3,16,30,a.zl[0]+13,9,0,-.3,B.m.iron)});
   g('ballstrecker ballheben',B=>B.ball([6,16.5,0],16.5));
   g('ballcrunch',B=>B.ball([-7,16.6,0],16.6));
-  g('supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
+  g('aussenrotkh tga supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
   g('ruderschlinge slingfacepull slingcurlarm',B=>B.schlingen([26,186,7]));
   g('slingtrizeps',B=>B.schlingen([-22,190,9]));
   g('australian',(B,a)=>{const x=a.wl[0],y=a.wl[1];B.stange([x,y,-36],[x,y,36],1.45);for(const d of[-35,35]){B.quader(4.6,y+4,4.6,x,(y+4)/2,d);B.quader(34,2.2,10,x,1.1,d,0,B.m.iron)}});
@@ -7072,7 +7239,7 @@ const KG_OVR={
     sci:'Kinoshita et al. (2026): Kein axialer Wirbelsäulendruck, hohe Lastkontrolle (~109° Knieflexion). Vorsicht bei Bluthochdruck: Beidbeinige Maximal-Beinpresse mit Pressatmung erzeugt extreme Blutdruckspitzen (MacDougall 1985) → offene Atmung oder einbeinig trainieren! Rectus femoris wächst kaum (+1,1 %) → Beinstrecker ergänzen.'},
   beinpresseein:{pat:'knie',lat:'unilateral',rom:'gedehnt',reg:'Vasti & Gluteus max.',tags:['no_axial_load'],
     cue:'Becken ruhig auf dem Polster, Knie über Zehenlinie, gleichmäßig weiteratmen.',
-    sci:'Unilateral ideal gegen Rechts-Links-Dysbalancen und deutlich blutdruckschonender als schwere beidbeinige Beinpresse.'},
+    sci:'Unilateral: zeigt Kraftunterschiede zwischen rechts und links und ist deutlich blutdruckschonender als schwere beidbeinige Beinpresse.'},
   beinstrecker:{pat:'core_iso',mech:'isolation',rom:'gedehnt',reg:'Rectus femoris (+13,2 %) & Vasti',tags:['no_axial_load','flexion_intolerant_safe'],
     cue:'Gelenkachse exakt am Knie ausrichten, volle Amplitude, ohne Schwung.',
     sci:'Zwingende Ergänzung zu Kniebeugen/Beinpresse: Nur isolierte Kniestreckung lässt den zweigelenkigen Rectus femoris signifikant wachsen (+13,2 % vs. +1,1 %, Kinoshita 2026). Bei PFPS: 45–90° gebeugt hat geringeren PFJ-Druck als 0–30° Endstreckung.'},
@@ -7798,11 +7965,11 @@ const NW_PLANS=[
         ['schraegmasch',3,'8-12','Obere Brust, geführter Pfad'],
         ['latzugeng',3,'8-12','Ellbogenfreundlicher neutraler/enger Zug'],
         ['revfly',3,'12-15','Hintere Schulter & Schulterblatt-Balance'],
-        ['facepull',3,'15','Rotatorenmanschette & Haltung'],
+        ['facepull',3,'15','Rotatorenmanschette & oberer Rücken'],
         ['kabelcurl',3,'10-14','Gleichmäßiger Kabelwiderstand'],
         ['trizepsmasch',3,'10-14','Stabile Oberarm-Auflage']
       ]},
-      {t:'Unterkörper B (Unilateral + Core)',n:'Einbeinige Beinpresse gegen Dysbalancen + Hüftstreckung.',ex:[
+      {t:'Unterkörper B (Unilateral + Core)',n:'Einbeinige Beinpresse, damit beide Beine gleich viel arbeiten + Hüftstreckung.',ex:[
         ['beinpresseein',3,'10-12','Unilateral ohne Wirbelsäulenkompression'],
         ['hipthrust',3,'10-12','Hohe Gesäßspannung ohne Knie-Stress'],
         ['beinbeuger',3,'10-14','Sitzend, volle Amplitude'],
@@ -7876,13 +8043,13 @@ const NW_PLANS=[
         ['overheadtri',2,'10-14','Trizeps'],
         ['inclinecurl',2,'10-12','Bizeps']
       ]},
-      {t:'Hybrid C · Ganzkörper Unilateral & Haltung',n:'Einbeinige Lauf-Stabilität + Oberkörper-2. Frequenz.',ex:[
+      {t:'Hybrid C · Ganzkörper Unilateral & oberer Rücken',n:'Einbeinige Lauf-Stabilität + Oberkörper-2. Frequenz.',ex:[
         ['bulgar',3,'8-10','Einbeinige Kraft & Gluteus medius'],
         ['beinbeuger',2,'10-12','Sitzend — Schutz des langen Biceps-femoris-Kopfes'],
         ['khschraeg',3,'8-12','30° Schrägbank'],
         ['klimmeng',3,'6-10','Vertikal Pull'],
         ['abduktor',2,'12-15','Beckenstabilität beim Laufen'],
-        ['facepull',3,'15','Haltung & Schultergesundheit']
+        ['facepull',3,'15','Kräftigt oberen Rücken & hintere Schulter']
       ]}
     ]
   },
@@ -7915,7 +8082,7 @@ const NW_PLANS=[
   },
   {
     id:'nwp_home_uni',n:'NWOS Home-Gym Unilateral (Kurzhanteln) · 3-Tage',goal:'hypertrophie',lv:2,equip:'kurzhantel',m:'Unilateral / Home-Gym',
-    why:'Nutzt das bilaterale Kraftdefizit (5–15 % mehr Kraft pro Gliedmaße unilateral, Liao 2022): Ideal für Home-Gyms mit begrenztem Kurzhantel-Gewicht, baut Dysbalancen ab und schont die Wirbelsäule.',
+    why:'Nutzt das bilaterale Kraftdefizit (5–15 % mehr Kraft pro Gliedmaße unilateral, Liao 2022): Ideal für Home-Gyms mit begrenztem Kurzhantel-Gewicht, lässt beide Seiten gleich viel arbeiten und belastet die Wirbelsäule weniger.',
     days:[
       {t:'Home A · Push/Beine Unilateral',n:'Hohe mechanische Spannung mit moderaten Kurzhanteln.',ex:[
         ['bulgar',3,'8-12','Pro Bein · 80–90 % Last auf Vorderfuß'],
@@ -7988,7 +8155,7 @@ const NW_PLANS=[
         ['kabelabduktion',3,'12-15','Oberer Gluteus max. & medius'],
         ['kabelcrunch',3,'12-15','Core']
       ]},
-      {t:'Oberkörper 2 (Haltung & Arme)',n:'Schultergesundheit + Arme + Core.',ex:[
+      {t:'Oberkörper 2 (Oberer Rücken & Arme)',n:'Hintere Schulter + Arme + Core.',ex:[
         ['schulter',3,'8-12','Skapulaebene'],
         ['ruderm',3,'10-12','Oberer Rücken'],
         ['facepull',3,'15','Rotatorenmanschette'],
@@ -9369,7 +9536,7 @@ const OB_GOALS=[
   ['fatloss','Abnehmen und straffen','Körperfett reduzieren, Muskeln erhalten und ein sinnvolles Energiedefizit einplanen.'],
   ['muscle','Muskeln aufbauen','Gezielter Muskelaufbau mit ausgewogenem Wochenvolumen für alle Muskelgruppen.'],
   ['strength','Stärker werden','Maximalkraft in den großen Grundübungen systematisch erhöhen.'],
-  ['fitness','Fitter und gesünder werden','Allgemeine Fitness, stabile Körperhaltung und ein starker Rücken für den Alltag.'],
+  ['fitness','Fitter und gesünder werden','Allgemeine Fitness, ein belastbarer Rücken und mehr Kraft für den Alltag.'],
   ['glutes','Beine und Gesäß betonen','Schwerpunkt auf Unterkörper und Gesäß, ergänzt durch ausgewogenes Oberkörpertraining.'],
   ['express','Kurz und zeiteffizient','Kompakte Einheiten für einen vollen Alltag mit hoher Wirksamkeit pro Minute.']
 ];
@@ -10110,10 +10277,14 @@ const LANG_NORMAL_EXTRA=[
   [/\bJunk Volume\b/g,'unnötige Extra-Sätze']
 ];
 
+const langMerk=new Map();
 function langText(str){
   if(!str||typeof str!=='string')return str;
   const norm=isNormalLang(),noAb=isNoAbbr();
   if(!norm&&!noAb)return str;
+  // Gleiche Texte kommen oft vor, zum Beispiel im Verlauf. Das Ergebnis wird gemerkt.
+  const key=(norm?1:0)+str,alt=langMerk.get(key);
+  if(alt!==undefined)return alt;
   let out=str;
   for(const [rx,nRep,fRep] of LANG_RULES){
     out=out.replace(rx,norm?nRep:fRep);
@@ -10127,13 +10298,15 @@ function langText(str){
   out=out.replace(/\b([A-ZÄÖÜa-zäöüß-]{3,})\s*\(\1\)/gi,'$1');
   out=out.replace(/\bvolle Bewegungsumfang\b/g,'voller Bewegungsumfang');
   out=out.replace(/\bSatzgrenze pro Einheit-Konflikte\b/g,'Konflikte bei der Satzgrenze pro Einheit');
+  if(langMerk.size>4000)langMerk.clear();
+  langMerk.set(key,out);
   return out;
 }
 
+// Kilo-Angaben immer mit deutschem Komma: 62,5 kg statt 62.5 kg
+const kommaKg=s=>s.includes('.')?s.replace(/(^|[^\d.])(\d+)\.(\d{1,2})(?=(?:\s*(?:bis|–|-)\s*[\d.,]+)?\s?kg(?![a-zäöü]))/gi,'$1$2,$3'):s;
 function applyLangDom(root){
   if(!root)return;
-  const norm=isNormalLang(),noAb=isNoAbbr();
-  if(!norm&&!noAb)return;
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];
   let n;
@@ -10144,7 +10317,7 @@ function applyLangDom(root){
     if(n.nodeValue&&n.nodeValue.trim())nodes.push(n);
   }
   for(const tn of nodes){
-    const nv=langText(tn.nodeValue);
+    const nv=kommaKg(langText(tn.nodeValue));
     if(nv!==tn.nodeValue)tn.nodeValue=nv;
   }
   // Also transform placeholders & tooltips safely (without altering user-typed values!)
@@ -10250,7 +10423,7 @@ function buildOptimalWarmup(day,plan){
         {id:'hampelmann',sets:1,reps:'60 Sek.',phase:'R',why:'Puls & Muskeltemperatur erhöhen'},
         {id:'armkreisen',sets:1,reps:'10',phase:'M',why:'Schultergelenk dynamisch durchbewegen'},
         {id:'thoraxrot',sets:1,reps:'8 / Seite',phase:'M',why:'Brustwirbelsäule mobilisieren'},
-        {id:'wandengel',sets:1,reps:'10',phase:'A',why:'Skapulakontrolle & aufrechte Haltung aktivieren'},
+        {id:'wandengel',sets:1,reps:'10',phase:'A',why:'Schulterblätter & oberen Rücken aktivieren'},
         {id:'bandaussen',sets:1,reps:'12 / Seite',phase:'A',why:'Rotatorenmanschette gezielt vorbereiten'}
       ];
     }
@@ -10933,6 +11106,18 @@ function vNwInfo(){
   const cfg=S.nw;
   const rpeRows=Object.entries(RPE_MAT).sort((a,b)=>b[0]-a[0]).map(([rpe,arr])=>`<tr><td><b>${Number(rpe).toFixed(1).replace('.',',')}</b></td>${[0,2,4,6,9].map(idx=>`<td>${String(arr[idx]).replace('.',',')} %</td>`).join('')}</tr>`).join('');
   return `
+  <div class="c" id="haltungKarte">
+    <h3>Haltung: Was stimmt?</h3>
+    <ul style="margin:6px 0 0 18px;padding:0;font-size:14px">
+      <li style="margin-bottom:6px"><b>Die eine perfekte Haltung gibt es nicht.</b> Körper sind verschieden gebaut. Dass eine bestimmte Haltung Rückenschmerzen verursacht, ist nicht belegt.</li>
+      <li style="margin-bottom:6px"><b>Wechseln ist besser als gerade sitzen.</b> Steh beim Sitzen öfter kurz auf und beweg dich. In einer kleineren Studie bekamen Büroangestellte so seltener Nacken- und Kreuzschmerzen.</li>
+      <li style="margin-bottom:6px"><b>Kraft hilft deinem Rücken.</b> Wer regelmäßig trainiert, bekommt seltener Kreuzschmerzen. Empfohlen sind 2 bis 3 Einheiten pro Woche. Kräftigung kann auch Nacken und oberen Rücken aufrichten, ein Versprechen gegen Schmerzen ist das nicht.</li>
+      <li><b>Dehnen macht beweglich, aber nicht gerade.</b> Für die Haltung bringt Dehnen allein nichts. Beweglicher wirst du auch durch Krafttraining mit Gewichten über den ganzen Weg.</li>
+    </ul>
+    <p class="m" style="margin:8px 0 0;font-size:12px">Quellen: Swain 2020, Waongenngarm 2021, Shiri 2018, Warneke 2024 und 2025, Alizadeh 2023. Bei anhaltenden oder starken Schmerzen bitte ärztlich abklären.</p>
+    <div class="r"><button type="button" class="b s" data-a="open" data-i="p6">Plan „Rücken &amp; Haltung“ ansehen</button></div>
+  </div>
+
 
   <div class="c">
     <h3>3 Mythen, die NWOS bewusst ausschließt</h3>
@@ -11650,7 +11835,7 @@ else if(f==='nw_equip'){S.nw.equip=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_focus'){S.nw.focus=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nwp_q')nwPlanF.q=v;else if(f==='gl_q'){glQ=v;glFocusId=''}else if(f==='nwp_goal')nwPlanF.goal=v;else if(f==='nwp_days')nwPlanF.days=v;else if(f==='nwp_equip')nwPlanF.equip=v
 else if(f==='nw_addq')nwAddQ=v
-else if(f==='plt_w'){if(pltOpen)pltOpen.w=+v||0}
+else if(f==='plt_w'){if(pltOpen)pltOpen.w=Math.max(0,Math.min(1000,+String(v).replace(',','.')||0))}
 else if(f==='ex_note'){if(!S.notes)S.notes={};const val=String(v).trim().slice(0,220);if(val)S.notes[i]=val;else delete S.notes[i];save();return}
 else if(f==='nw_exp_m'){S.nw.express=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_dup'){S.nw.dup=v;nwGenPlan=nwGeneratePlan();save()}

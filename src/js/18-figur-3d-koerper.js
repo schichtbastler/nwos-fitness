@@ -634,6 +634,7 @@ function make3D(host,P,view,G,id){
           const qH=new T.Quaternion().setFromUnitVectors(Y,faDir);
           if(wRoll)qH.multiply(new T.Quaternion().setFromAxisAngle(Y,wRoll));
           hand.quaternion.copy(qH);
+          if(Jn.gw&&Jn.gw[k]){hand.position.copy(V(Jn.gw[k]));hand.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Jn.wf*Math.PI/180))}
         }
       }
     });
@@ -665,8 +666,8 @@ function make3D(host,P,view,G,id){
         });
       };
       if(wt==='db'){
-        if(ONE_ARM_EX.has(id)||eine)mk(()=>Jn.wr,'r');
-        else {mk(()=>Jn.wl,'l');mk(()=>Jn.wr,'r')}
+        const og=s=>()=>Jn.gw?Jn.gw[s]:Jn['w'+s];if(ONE_ARM_EX.has(id)||eine)mk(og('r'),'r');
+        else {mk(og('l'),'l');mk(og('r'),'r')}
       }else mk(mid3,null);
     }else if(wt==='bb'||wt==='sz'){
       const L=wt==='bb'?128:78,pr=wt==='bb'?13.6:8.8,pz=wt==='bb'?[43.5,48.4]:[30,34],g=G3();

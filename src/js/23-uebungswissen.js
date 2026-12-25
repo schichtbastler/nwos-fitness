@@ -94,7 +94,7 @@ const KG_OVR={
     sci:'Kinoshita et al. (2026): Kein axialer Wirbelsäulendruck, hohe Lastkontrolle (~109° Knieflexion). Vorsicht bei Bluthochdruck: Beidbeinige Maximal-Beinpresse mit Pressatmung erzeugt extreme Blutdruckspitzen (MacDougall 1985) → offene Atmung oder einbeinig trainieren! Rectus femoris wächst kaum (+1,1 %) → Beinstrecker ergänzen.'},
   beinpresseein:{pat:'knie',lat:'unilateral',rom:'gedehnt',reg:'Vasti & Gluteus max.',tags:['no_axial_load'],
     cue:'Becken ruhig auf dem Polster, Knie über Zehenlinie, gleichmäßig weiteratmen.',
-    sci:'Unilateral ideal gegen Rechts-Links-Dysbalancen und deutlich blutdruckschonender als schwere beidbeinige Beinpresse.'},
+    sci:'Unilateral: zeigt Kraftunterschiede zwischen rechts und links und ist deutlich blutdruckschonender als schwere beidbeinige Beinpresse.'},
   beinstrecker:{pat:'core_iso',mech:'isolation',rom:'gedehnt',reg:'Rectus femoris (+13,2 %) & Vasti',tags:['no_axial_load','flexion_intolerant_safe'],
     cue:'Gelenkachse exakt am Knie ausrichten, volle Amplitude, ohne Schwung.',
     sci:'Zwingende Ergänzung zu Kniebeugen/Beinpresse: Nur isolierte Kniestreckung lässt den zweigelenkigen Rectus femoris signifikant wachsen (+13,2 % vs. +1,1 %, Kinoshita 2026). Bei PFPS: 45–90° gebeugt hat geringeren PFJ-Druck als 0–30° Endstreckung.'},

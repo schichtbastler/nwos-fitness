@@ -9,7 +9,7 @@ else if(f==='nw_equip'){S.nw.equip=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_focus'){S.nw.focus=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nwp_q')nwPlanF.q=v;else if(f==='gl_q'){glQ=v;glFocusId=''}else if(f==='nwp_goal')nwPlanF.goal=v;else if(f==='nwp_days')nwPlanF.days=v;else if(f==='nwp_equip')nwPlanF.equip=v
 else if(f==='nw_addq')nwAddQ=v
-else if(f==='plt_w'){if(pltOpen)pltOpen.w=+v||0}
+else if(f==='plt_w'){if(pltOpen)pltOpen.w=Math.max(0,Math.min(1000,+String(v).replace(',','.')||0))}
 else if(f==='ex_note'){if(!S.notes)S.notes={};const val=String(v).trim().slice(0,220);if(val)S.notes[i]=val;else delete S.notes[i];save();return}
 else if(f==='nw_exp_m'){S.nw.express=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_dup'){S.nw.dup=v;nwGenPlan=nwGeneratePlan();save()}

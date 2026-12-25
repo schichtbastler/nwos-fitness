@@ -170,11 +170,11 @@ const NW_PLANS=[
         ['schraegmasch',3,'8-12','Obere Brust, geführter Pfad'],
         ['latzugeng',3,'8-12','Ellbogenfreundlicher neutraler/enger Zug'],
         ['revfly',3,'12-15','Hintere Schulter & Schulterblatt-Balance'],
-        ['facepull',3,'15','Rotatorenmanschette & Haltung'],
+        ['facepull',3,'15','Rotatorenmanschette & oberer Rücken'],
         ['kabelcurl',3,'10-14','Gleichmäßiger Kabelwiderstand'],
         ['trizepsmasch',3,'10-14','Stabile Oberarm-Auflage']
       ]},
-      {t:'Unterkörper B (Unilateral + Core)',n:'Einbeinige Beinpresse gegen Dysbalancen + Hüftstreckung.',ex:[
+      {t:'Unterkörper B (Unilateral + Core)',n:'Einbeinige Beinpresse, damit beide Beine gleich viel arbeiten + Hüftstreckung.',ex:[
         ['beinpresseein',3,'10-12','Unilateral ohne Wirbelsäulenkompression'],
         ['hipthrust',3,'10-12','Hohe Gesäßspannung ohne Knie-Stress'],
         ['beinbeuger',3,'10-14','Sitzend, volle Amplitude'],
@@ -248,13 +248,13 @@ const NW_PLANS=[
         ['overheadtri',2,'10-14','Trizeps'],
         ['inclinecurl',2,'10-12','Bizeps']
       ]},
-      {t:'Hybrid C · Ganzkörper Unilateral & Haltung',n:'Einbeinige Lauf-Stabilität + Oberkörper-2. Frequenz.',ex:[
+      {t:'Hybrid C · Ganzkörper Unilateral & oberer Rücken',n:'Einbeinige Lauf-Stabilität + Oberkörper-2. Frequenz.',ex:[
         ['bulgar',3,'8-10','Einbeinige Kraft & Gluteus medius'],
         ['beinbeuger',2,'10-12','Sitzend — Schutz des langen Biceps-femoris-Kopfes'],
         ['khschraeg',3,'8-12','30° Schrägbank'],
         ['klimmeng',3,'6-10','Vertikal Pull'],
         ['abduktor',2,'12-15','Beckenstabilität beim Laufen'],
-        ['facepull',3,'15','Haltung & Schultergesundheit']
+        ['facepull',3,'15','Kräftigt oberen Rücken & hintere Schulter']
       ]}
     ]
   },
@@ -287,7 +287,7 @@ const NW_PLANS=[
   },
   {
     id:'nwp_home_uni',n:'NWOS Home-Gym Unilateral (Kurzhanteln) · 3-Tage',goal:'hypertrophie',lv:2,equip:'kurzhantel',m:'Unilateral / Home-Gym',
-    why:'Nutzt das bilaterale Kraftdefizit (5–15 % mehr Kraft pro Gliedmaße unilateral, Liao 2022): Ideal für Home-Gyms mit begrenztem Kurzhantel-Gewicht, baut Dysbalancen ab und schont die Wirbelsäule.',
+    why:'Nutzt das bilaterale Kraftdefizit (5–15 % mehr Kraft pro Gliedmaße unilateral, Liao 2022): Ideal für Home-Gyms mit begrenztem Kurzhantel-Gewicht, lässt beide Seiten gleich viel arbeiten und belastet die Wirbelsäule weniger.',
     days:[
       {t:'Home A · Push/Beine Unilateral',n:'Hohe mechanische Spannung mit moderaten Kurzhanteln.',ex:[
         ['bulgar',3,'8-12','Pro Bein · 80–90 % Last auf Vorderfuß'],
@@ -360,7 +360,7 @@ const NW_PLANS=[
         ['kabelabduktion',3,'12-15','Oberer Gluteus max. & medius'],
         ['kabelcrunch',3,'12-15','Core']
       ]},
-      {t:'Oberkörper 2 (Haltung & Arme)',n:'Schultergesundheit + Arme + Core.',ex:[
+      {t:'Oberkörper 2 (Oberer Rücken & Arme)',n:'Hintere Schulter + Arme + Core.',ex:[
         ['schulter',3,'8-12','Skapulaebene'],
         ['ruderm',3,'10-12','Oberer Rücken'],
         ['facepull',3,'15','Rotatorenmanschette'],

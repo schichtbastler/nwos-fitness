@@ -1,10 +1,10 @@
 // Geräte und Hilfsmittel zu den eigenen Haltungen aus 16a.
 // V3G ersetzt die allgemeinen Geräte aus 18, V3Z kommt zusätzlich dazu.
-const V3_MATTE=new Set('kbfloorpress knieliege ballstrecker ballheben supermandiag schwimmer bauchlagearme spiderman archer pike declinepush slingliege ballliege khhueft lhhipbridge glutemarsch frogpump minibruecke ballbruecke ballbeincurl slingcurl krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch ballcrunch butterflysit kabelcrunch russian windshield beinkreisen seitplank seitstuetzhub ballseitstuetz copenhagen stuetzhueft bodysaw ballplank plankjack kneeup slingknie ballpike bear sprawl inchworm bauchroller lhabrollen ballrollout slingbeinheben'.split(' '));
+const V3_MATTE=new Set('aussenrotkh tga kbfloorpress knieliege ballstrecker ballheben supermandiag schwimmer bauchlagearme spiderman archer pike declinepush slingliege ballliege khhueft lhhipbridge glutemarsch frogpump minibruecke ballbruecke ballbeincurl slingcurl krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch ballcrunch butterflysit kabelcrunch russian windshield beinkreisen seitplank seitstuetzhub ballseitstuetz copenhagen stuetzhueft bodysaw ballplank plankjack kneeup slingknie ballpike bear sprawl inchworm bauchroller lhabrollen ballrollout slingbeinheben'.split(' '));
 const V3_OHNE=new Set(['tbar']); // Gewicht wird als Gerät gezeichnet
-const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl'.split(' ')); // Gewicht nur in der rechten Hand
+const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl handgelenkbeug fingerextens'.split(' ')); // Gewicht nur in der rechten Hand
 const V3_ZWEI=new Set('kbdoppel kbrudernbeide kbausfall'.split(' ')); // zwei Kettlebells
-const V3_GRIFF=new Set('australian rudergeraet bandrudern brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
+const V3_GRIFF=new Set('revfly australian rudergeraet bandrudern brustpresse schulterpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
 const handArtV3=(id,P,G)=>{const J=j3(P,0,G,id,0,0),M=j3(P,1,G,id,0,1);return J.hand||(J.hf||M.hf?'open':J.sack?'relax':aniWT||V3_GRIFF.has(id)?'grip':'relax')};
 const V3G={},V3Z={};
 function V3_BAU(X){
@@ -52,6 +52,9 @@ function V3_BAU(X){
   const nichts=()=>{},g=(ids,fn)=>ids.split(' ').forEach(i=>V3G[i]=fn),z=(ids,fn)=>ids.split(' ').forEach(i=>V3Z[i]=fn);
   // Brust
   g('brustpresse',(B,a)=>{B.sitz(a);B.saeule(-48,120);B.hebel([-38,112,30])});
+  g('handcurl handgelenkbeug fingerextens',(B,a)=>B.bank(-34,2,a.pel[1]-6.6));
+  z('revfly',(B,a)=>{const x=a.nk[0]+12;B.saeule(x+40,a.nk[1]+24);B.quader(58,4,8,x+14,a.nk[1]+22);B.quader(6,4,34,x-13,a.nk[1]+22);for(const s of 'lr'){const d=s==='r'?1:-1,P=[a.nk[0],a.nk[1]+20,d*13];B.stange(P,j=>[j['w'+s][0],a.nk[1]+20,j['w'+s][2]],1.7,B.m.darkSteel);B.stange(j=>[j['w'+s][0],a.nk[1]+20,j['w'+s][2]],j=>v3a(j['w'+s],[0,-6,0]),1.5,B.m.darkSteel)}});
+  g('schulterpresse',(B,a)=>{B.sitz(a);B.saeule(-50,150);B.hebel([-40,96,30])});
   g('schraegmasch',(B,a)=>{B.sitz(a);B.saeule(-58,120);B.hebel([-48,60,32])});
   g('butterfly',(B,a)=>{B.sitz(a);B.saeule(-44,150);B.quader(40,5,44,-26,140);for(const s of 'lr'){const d=s==='r'?1:-1,P=[-9,138,d*17];B.stange(P,j=>{const w=j['w'+s];return [w[0]+1,138,w[2]+d*2]},1.7,B.m.darkSteel);B.stange(j=>v3a(j['w'+s],[1,0,d*2]).map((x,i)=>i===1?138:x),j=>v3a(j['w'+s],[1,-6,d*2]),1.5,B.m.darkSteel)}});
   g('fliegende',(B,a)=>B.bank(-50,18,38.6));
@@ -59,7 +62,7 @@ function V3_BAU(X){
   g('lhdecline',(B,a)=>{B.polster(-10,35,70,16);B.fuss(-34,24);B.fuss(18,38);B.quader(56,3.6,6,-8,29,0,16*Math.PI/180);const k=v3m(a.kl,a.kr,.5);B.rolle([k[0]-5,k[1]-6.5,0],34);B.rolle([a.zl[0]+6.5,a.zl[1]+5,0],34);B.stange([k[0]-5,k[1]-7,0],[24,4,0],2,B.m.darkSteel)});
   g('ballbank',(B,a)=>B.ball([a.nk[0]+9,17.2,0],17.2));
   g('kbfloorpress knieliege archer spiderman pike frosch tuckjump skater jumplunge seitausfall kosaken seitschritt curtsy tiefehocke hockwechsel sumosq',nichts);
-  g('inclinepush',B=>B.kasten(47,41,34,60));
+  g('inclinepush',B=>B.kasten(26,41,34,60));
   g('declinepush',B=>B.kasten(-66,34.5,34,50));
   g('ballliege',(B,a)=>B.ball([a.wl[0],17,0],17));
   g('slingliege',(B,a)=>B.schlingen([a.wl[0]-4,185,14]));
@@ -74,7 +77,7 @@ function V3_BAU(X){
   g('rueckenmasch',(B,a)=>{B.sitz(a,false);B.rolle(j=>v3a(v3a(j.nk,v3a(j.nk,j.pel,-1),-.18),v3n([-(j.nk[1]-j.pel[1]),j.nk[0]-j.pel[0],0]),11),34,4.6);for(const d of[-19,19])B.stange([-12,42,d],j=>v3a(v3a(v3a(j.nk,v3a(j.nk,j.pel,-1),-.18),v3n([-(j.nk[1]-j.pel[1]),j.nk[0]-j.pel[0],0]),11),[0,0,d]),1.8,B.m.darkSteel);B.quader(3,16,30,a.zl[0]+13,9,0,-.3,B.m.iron)});
   g('ballstrecker ballheben',B=>B.ball([6,16.5,0],16.5));
   g('ballcrunch',B=>B.ball([-7,16.6,0],16.6));
-  g('supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
+  g('aussenrotkh tga supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
   g('ruderschlinge slingfacepull slingcurlarm',B=>B.schlingen([26,186,7]));
   g('slingtrizeps',B=>B.schlingen([-22,190,9]));
   g('australian',(B,a)=>{const x=a.wl[0],y=a.wl[1];B.stange([x,y,-36],[x,y,36],1.45);for(const d of[-35,35]){B.quader(4.6,y+4,4.6,x,(y+4)/2,d);B.quader(34,2.2,10,x,1.1,d,0,B.m.iron)}});

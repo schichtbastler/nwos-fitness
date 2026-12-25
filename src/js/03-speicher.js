@@ -23,7 +23,7 @@ return {sex:['m','w','d'].includes(u.sex)?u.sex:d.sex,age:Math.max(14,Math.min(9
 const FOOD_DEF=()=>({log:[],own:[],dish:[],fav:[],hist:{}});
 function cleanFood(o){
   const r=FOOD_DEF();if(!o||typeof o!=='object')return r;
-  const A=x=>Array.isArray(x)?x:[],ID=/^[\w-]{1,24}$/,T=x=>String(x==null?'':x).slice(0,200);
+  const A=x=>Array.isArray(x)?x:[],ID=/^[\w-]{1,24}$/,T=x=>(typeof x==='string'||Number.isFinite(x)?String(x):'').slice(0,200);
   const V=(v,max)=>Array.from({length:7},(_,k)=>{const n=A(v)[k];return n==null||n===''||!isFinite(+n)?null:Math.max(0,Math.min(max,+n))});
   const M=(g,max)=>isFinite(+g)&&+g>0?Math.min(max,+g):0;
   const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.id)&&s.add(x.id))};
@@ -34,13 +34,13 @@ function cleanFood(o){
   if(o.hist&&typeof o.hist==='object')for(const d in o.hist)if(isDate(d))r.hist[d]=V(o.hist[d],50000).slice(0,5).map(x=>x||0);
   return r;
 }
-const isDate=d=>typeof d==='string'&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d);
+const isDate=d=>typeof d==='string'&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d)&&new Date(d+'T12:00:00Z').getUTCDate()===+d.slice(8);
 const okKg=v=>+v>=30&&+v<=250,okH=v=>+v>=120&&+v<=230;
 const setN=v=>{const n=Math.round(+v);return n>=1?Math.min(20,n):(n<1&&v!==''&&v!=null?1:3)};
 function clean(o){const has=id=>typeof id==='string'&&E.some(e=>e.id===id),A=x=>Array.isArray(x)?x:[],notes={};
 if(o&&o.notes&&typeof o.notes==='object'){for(const k in o.notes){if(has(k)&&typeof o.notes[k]==='string'&&o.notes[k].trim())notes[k]=o.notes[k].trim().slice(0,220)}}
 // Strenge Prüfung: nur echte Datumswerte, eindeutige Zahlen-IDs und einfache Plan-IDs (K7)
-const T1=(v,n)=>String(v==null?'':v).slice(0,n),num=(v,lo,hi)=>Math.max(lo,Math.min(hi,+v||0));
+const T1=(v,n)=>(typeof v==='string'||Number.isFinite(v)?String(v):'').slice(0,n),num=(v,lo,hi)=>Math.max(lo,Math.min(hi,+v||0));
 const used=new Set();let nx=Date.now()-1e6;
 const nid=(v,d)=>{let n=typeof v==='number'?v:(/^\d{1,16}$/.test(v)?+v:NaN);if(!Number.isFinite(n)||used.has(n)){n=new Date(d+'T12:00:00').getTime()||nx;while(used.has(n))n++}used.add(n);return n};
 const idMap={},pids=new Set();
@@ -48,16 +48,26 @@ const cus=A(o.cus).filter(p=>p&&Array.isArray(p.days)).map(p=>{
   const old=T1(p.id,200);let id=/^[\w-]{1,60}$/.test(old)?old:'';
   if(!id||pids.has(id)){do{id='c'+(nx++)}while(pids.has(id))}
   pids.add(id);if(!(old in idMap))idMap[old]=id;
-  const days=p.days.filter(d=>d&&Array.isArray(d.ex)).map(d=>({t:T1(d.t||'Tag',120),n:T1(d.n,600),ex:d.ex.filter(r=>Array.isArray(r)&&has(r[0])).map(r=>[r[0],setN(r[1]),T1(r[2],40),...(r[3]||r[4]?[T1(r[3],200),/^[A-Z][12]$/.test(r[4])?r[4]:'']:[])])})).filter(d=>d.ex.length);
-  return {id,n:T1(p.n||'Eigener Plan',160),goal:T1(p.goal,60),lv:[1,2,3].includes(+p.lv)?+p.lv:1,m:T1(p.m,60),d:T1(p.d,900),...(/^[\w-]{1,60}$/.test(p.from||'')?{from:p.from}:{}),days};
+  const days=p.days.filter(d=>d&&Array.isArray(d.ex)).map(d=>({t:T1(d.t,120)||'Tag',n:T1(d.n,600),ex:d.ex.filter(r=>Array.isArray(r)&&has(r[0])).map(r=>[r[0],setN(r[1]),T1(r[2],40),...(r[3]||r[4]?[T1(r[3],200),/^[A-Z][12]$/.test(r[4])?r[4]:'']:[])])})).filter(d=>d.ex.length);
+  return {id,n:T1(p.n,160)||'Eigener Plan',goal:T1(p.goal,60),lv:[1,2,3].includes(+p.lv)?+p.lv:1,m:T1(p.m,60),d:T1(p.d,900),...(/^[\w-]{1,60}$/.test(p.from||'')?{from:p.from}:{}),days};
 }).filter(p=>p.days.length);
 const mapId=x=>idMap[x]||x;
 const readiness=A(o.readiness).filter(x=>x&&isDate(x.date)).map(x=>({date:x.date,sleep:Math.max(1,Math.min(5,+x.sleep||3)),joints:Math.max(1,Math.min(5,+x.joints||4)),rhr:x.rhr&&isFinite(+x.rhr)&&+x.rhr>=30&&+x.rhr<=140?Math.round(+x.rhr):0})).slice(-60);
 const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),grf:Object.fromEntries(Object.entries(o.grf&&typeof o.grf==='object'&&!Array.isArray(o.grf)?o.grf:{}).filter(([k,v])=>has(k)&&/^[a-z]{2,10}$/.test(v))),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
 log:A(o.log).filter(e=>e&&isDate(e.date)&&Array.isArray(e.ss)).map(e=>({id:nid(e.id,e.date),date:e.date,pn:T1(e.pn,200),dn:T1(e.dn,200),ss:e.ss.filter(x=>x&&has(x.ex)).map(x=>({ex:x.ex,w:num(x.w,0,2000),r:num(x.r,0,9999),...(x.rir!=null&&x.rir!==''&&isFinite(+x.rir)?{rir:num(x.rir,0,10)}:{}),...(x.tp==='D'||x.tp==='R'?{tp:x.tp}:{})})),...(e.sRPE!=null&&isFinite(+e.sRPE)?{sRPE:num(e.sRPE,0,10)}:{}),...(e.durMin!=null&&isFinite(+e.durMin)?{durMin:num(e.durMin,0,1440)}:{}),...(e.mode?{mode:e.mode==='nwos'?'nwos':'classic'}:{}),...(e.deload?{deload:true}:{}),...(e.mesoW?{mesoW:num(e.mesoW,1,6)}:{}),...(e.warmup?{warmup:true}:{}),...(typeof e.pid==='string'&&Number.isInteger(e.di)?{pid:mapId(T1(e.pid,200)),di:num(e.di,0,50)}:{})})),
-body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:+b.kg})),
+body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:Math.round(+b.kg*100)/100})),
 cus,
 nw:cleanNw(o.nw)};r.nw.activePlanId=mapId(r.nw.activePlanId);return r}
+// Laufendes Training: beschädigte Angaben ergänzen, damit die App immer startet
+function cleanAct(s){
+  if(!s||typeof s!=='object'||!Array.isArray(s.ex))return null;
+  const t=(v,n=200)=>(typeof v==='string'||Number.isFinite(v)?String(v):'').slice(0,n),wert=v=>{const x=t(v,12);return x!==''&&+x.replace(',','.')>=0?x:''},O=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const e=s.ex.filter(x=>O(x)&&E.some(y=>y.id===x.id)&&Array.isArray(x.s)).map(x=>({...x,t:t(x.t,40),note:t(x.note),ss:/^[A-Z][12]$/.test(x.ss)?x.ss:'',s:x.s.filter(O).slice(0,40).map(z=>({...z,w:wert(z.w),r:wert(z.r),rir:wert(z.rir),d:z.d?1:0,tp:z.tp==='D'||z.tp==='R'?z.tp:undefined}))}));
+  if(!e.length)return null;
+  const jetzt=Date.now(),w=O(s.wu)&&Array.isArray(s.wu.items)?s.wu.items.filter(x=>O(x)&&E.some(y=>y.id===x.id)).map(x=>({...x,phase:t(x.phase,2),sets:Math.max(1,Math.min(9,+x.sets||1)),reps:t(x.reps,40),why:t(x.why,300)})):[];
+  return {...s,pn:t(s.pn)||'Training',dn:t(s.dn),goal:['hypertrophie','kraft','power','ausdauer'].includes(s.goal)?s.goal:'hypertrophie',mode:s.mode==='nwos'?'nwos':'classic',rest:+s.rest>0&&+s.rest<=900?+s.rest:0,startedAt:+s.startedAt>0&&+s.startedAt<=jetzt?+s.startedAt:jetzt,sRPE:Math.max(1,Math.min(10,+s.sRPE||7)),mesoWeek:Math.max(1,Math.min(6,+s.mesoWeek||1)),
+    ani:null,swp:null,wu:w.length?{...s.wu,label:t(s.wu.label)||'Aufwärmen',mins:t(s.wu.mins,40),ani:null,items:w}:null,ex:e};
+}
 let S={fav:[],favE:[],grf:{},cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
 // Laden: Unlesbare Daten werden gesichert statt überschrieben (S7)
 let loadErrRaw=null,saveBlocked=false,saveErr=false,lastRaw='';

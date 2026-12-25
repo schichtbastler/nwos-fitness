@@ -400,10 +400,14 @@ const LANG_NORMAL_EXTRA=[
   [/\bJunk Volume\b/g,'unnötige Extra-Sätze']
 ];
 
+const langMerk=new Map();
 function langText(str){
   if(!str||typeof str!=='string')return str;
   const norm=isNormalLang(),noAb=isNoAbbr();
   if(!norm&&!noAb)return str;
+  // Gleiche Texte kommen oft vor, zum Beispiel im Verlauf. Das Ergebnis wird gemerkt.
+  const key=(norm?1:0)+str,alt=langMerk.get(key);
+  if(alt!==undefined)return alt;
   let out=str;
   for(const [rx,nRep,fRep] of LANG_RULES){
     out=out.replace(rx,norm?nRep:fRep);
@@ -417,13 +421,15 @@ function langText(str){
   out=out.replace(/\b([A-ZÄÖÜa-zäöüß-]{3,})\s*\(\1\)/gi,'$1');
   out=out.replace(/\bvolle Bewegungsumfang\b/g,'voller Bewegungsumfang');
   out=out.replace(/\bSatzgrenze pro Einheit-Konflikte\b/g,'Konflikte bei der Satzgrenze pro Einheit');
+  if(langMerk.size>4000)langMerk.clear();
+  langMerk.set(key,out);
   return out;
 }
 
+// Kilo-Angaben immer mit deutschem Komma: 62,5 kg statt 62.5 kg
+const kommaKg=s=>s.includes('.')?s.replace(/(^|[^\d.])(\d+)\.(\d{1,2})(?=(?:\s*(?:bis|–|-)\s*[\d.,]+)?\s?kg(?![a-zäöü]))/gi,'$1$2,$3'):s;
 function applyLangDom(root){
   if(!root)return;
-  const norm=isNormalLang(),noAb=isNoAbbr();
-  if(!norm&&!noAb)return;
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];
   let n;
@@ -434,7 +440,7 @@ function applyLangDom(root){
     if(n.nodeValue&&n.nodeValue.trim())nodes.push(n);
   }
   for(const tn of nodes){
-    const nv=langText(tn.nodeValue);
+    const nv=kommaKg(langText(tn.nodeValue));
     if(nv!==tn.nodeValue)tn.nodeValue=nv;
   }
   // Also transform placeholders & tooltips safely (without altering user-typed values!)

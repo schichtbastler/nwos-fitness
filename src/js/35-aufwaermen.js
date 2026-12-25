@@ -68,7 +68,7 @@ function buildOptimalWarmup(day,plan){
         {id:'hampelmann',sets:1,reps:'60 Sek.',phase:'R',why:'Puls & Muskeltemperatur erhöhen'},
         {id:'armkreisen',sets:1,reps:'10',phase:'M',why:'Schultergelenk dynamisch durchbewegen'},
         {id:'thoraxrot',sets:1,reps:'8 / Seite',phase:'M',why:'Brustwirbelsäule mobilisieren'},
-        {id:'wandengel',sets:1,reps:'10',phase:'A',why:'Skapulakontrolle & aufrechte Haltung aktivieren'},
+        {id:'wandengel',sets:1,reps:'10',phase:'A',why:'Schulterblätter & oberen Rücken aktivieren'},
         {id:'bandaussen',sets:1,reps:'12 / Seite',phase:'A',why:'Rotatorenmanschette gezielt vorbereiten'}
       ];
     }
