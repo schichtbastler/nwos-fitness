@@ -1,8 +1,9 @@
-const CACHE_NAME = 'fitness-planer-v31.1.1-fb383b25';
+const CACHE_NAME = 'fitness-planer-v31.6.0-9f3d53cf';
 const CORE_ASSETS = [
   './',
   './index.html',
   './three.min.js',
+  './lebensmittel.json',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
