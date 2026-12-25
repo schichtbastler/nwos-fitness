@@ -5,7 +5,6 @@ Oben steht, was zuerst drankommt. Erledigtes wandert nach `AENDERUNGEN.md`.
 ## Jetzt
 
 - [ ] Heute und Training auf dem eigenen Handy testen und Rückmeldungen hier eintragen
-- [ ] Projekt auf GitHub einrichten (`doku/GITHUB.md`)
 
 ## Danach
 

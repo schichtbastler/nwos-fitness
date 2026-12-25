@@ -22,6 +22,7 @@ Die Animation kann typische Fehler zeigen (`src/js/16b-typische-fehler.js`). Jed
 
 ## Quellen
 
+- Allgemeine Trainingsempfehlungen (Sätze, Gewicht, Häufigkeit): American College of Sports Medicine 2026, https://acsm.org/resistance-training-guidelines-update-2026/
 - Reverse Butterfly, Griff mit Handflächen zueinander: Schoenfeld u. a. 2013, https://pubmed.ncbi.nlm.nih.gov/23302754/
 - Bewegungsweg und Dehnung unter Last: Androulakis Korakakis u. a. 2023, https://doi.org/10.3390/jfmk9010009, und Kassiano u. a. 2023, https://pubmed.ncbi.nlm.nih.gov/36662126/
 - Griffe beim Rudern (`src/js/14a-griffauswahl.js`): Enger Griff und Ellbogen am Körper eher breiter Rückenmuskel, abgespreizte Ellbogen eher oberer Rücken und hintere Schulter, dort auch weniger Kraft: Vasconcelos u. a. 2023, https://doi.org/10.47206/ijsc.v3i1.190, und Padovan u. a. 2025, https://air.unimi.it/handle/2434/1189176. Gemessen wurde die Muskelaktivität, nicht der Muskelaufbau. Deshalb steht in der App „eher“.
