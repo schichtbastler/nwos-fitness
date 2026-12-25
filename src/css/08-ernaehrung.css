@@ -1,0 +1,35 @@
+/* ---- Ernährungstagebuch, gilt in beiden Modi ---- */
+:root{--r-knopf:8px;--r-flaeche:12px}
+:root:not([data-mode="nwos"]){--accent-bg:var(--sub);--accent-ink:var(--blue)}
+.fd h2{font-size:17px;margin:0}.fd .t-h1{overflow-wrap:break-word;hyphens:auto}
+.fd .t-ico svg.t-ch{width:22px;height:22px}.fd .t-ico:disabled{opacity:.3}
+.fd-date{display:flex;align-items:center;justify-content:space-between;margin:-8px -11px 10px;font-size:16px}
+.fd-hero{padding:20px}
+.fd-big{font-size:44px;line-height:1.1;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.fd-big small{font-size:16px;font-weight:500;letter-spacing:0}
+.fd-bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--blue) 20%,transparent);overflow:hidden;margin-top:8px}.fd-bar i{display:block;height:100%;background:var(--blue)}
+.fd-mak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:20px}.fd-mak span{display:block;font-size:14px}.fd-mak b{font-size:19px;font-variant-numeric:tabular-nums}.fd-mak small{font-size:13px;font-weight:400}.fd-mak .fd-bar{height:4px;margin-top:5px}
+.fd-meal{margin-top:24px}.fd-mh{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.fd-mh h2{flex:1}.fd-mh span{color:var(--mut);font-size:15px}.fd-mh .t-ico{color:var(--accent-ink);margin-right:-11px}
+.fd-n{flex:1;min-width:0;overflow-wrap:break-word;text-align:left}.fd-n small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.fd .t-val{white-space:nowrap}
+.fd-link{display:block;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:var(--accent-ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.fd-more{margin-top:28px}.fd-wide{width:100%;margin-top:14px;min-height:48px}
+.fd-note{font-size:14px;color:var(--mut);margin:12px 0;line-height:1.45}
+.fd-info{background:var(--sub);border-radius:var(--r-flaeche);padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.45}
+.fd-h{margin:26px 0 4px!important}
+.fd-in{width:100%;min-height:52px;font-size:17px;border-radius:var(--r-knopf);padding:10px 14px;border:1px solid var(--line);background:var(--sub);color:var(--ink)}
+.fd-lbl{display:block;font-size:14px;color:var(--mut);margin:16px 0 6px}
+.fd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
+.fd-err{color:#B42318;font-weight:600;font-size:15px;margin:14px 0 0}.fd-err:empty{display:none}[data-theme="dark"] .fd-err{color:#FF9A90}
+.fd-act{margin-top:22px}.fd-act .b{flex:1;min-height:48px}
+.fd-tt{display:flex;align-items:flex-start;gap:8px}.fd-tt h1{flex:1;min-width:0;font-size:26px}.fd-star.on{color:var(--blue)}.fd-star.on svg{fill:currentColor}
+.fd .fd-tile input{width:100%;border:0;background:none;color:var(--ink);font-size:56px;line-height:1;height:78px;padding:0;text-align:center;font-weight:750;letter-spacing:-.04em}
+.fd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fd-chips button{min-height:44px;padding:0 14px;border:0;border-radius:var(--r-knopf);background:var(--sub);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fd-out{margin-top:20px}.fd-out b{font-size:24px}.fd-out div{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;border-top:1px solid var(--line)}.fd-out b+div{margin-top:8px}
+.fd-zut{padding:0;cursor:default}.fd-zut .fd-n{min-height:60px;border:0;background:none;color:var(--ink);font:inherit;padding:8px 0;cursor:pointer}.fd-zut .t-ico{color:var(--mut);margin-right:-11px}
+.fd-st{min-height:50px;cursor:default}.fd-st b{color:var(--ink)}
+.fd-chart{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px;margin-top:16px}.fd-col{display:flex;align-items:flex-end}.fd-col i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 0 0}.fd-col i.now{opacity:.45}
+.fd-ziel{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);z-index:1}.fd-ziel span{position:absolute;right:0;bottom:4px;font-size:12px;background:var(--bg);color:var(--mut);padding:0 4px}
+.fd-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-top:1px solid var(--line)}.fd-days button{min-height:52px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.fd-days span{display:block;font-size:13px;color:var(--mut)}.fd-days b{font-size:12.5px;font-variant-numeric:tabular-nums}.fd-days button:disabled{opacity:.5}
+@media (max-width:350px){.fd-days b{font-size:11px}}
+.fd-meal .t-row+.t-row{border-top:1px solid var(--line)}
+.fd-act .b{flex:1 1 auto;padding-left:10px;padding-right:10px;white-space:nowrap}

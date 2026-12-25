@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fitness Planer 31.6.0
+  Fitness Planer 31.7.0
   KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
   mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
   Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
@@ -707,6 +707,24 @@ body.in-tr .autoreg-up,body.in-tr .autoreg-dn{border:0;border-radius:var(--r-fla
 .fo-no{color:var(--mut)}.fo-yes{font-weight:600}.fo-yes span{color:var(--accent-ink)}.fo li .fo-why{margin:0;font-size:14.5px}
 .fo-tip{background:var(--sub);border-radius:var(--r-flaeche);padding:14px 16px;margin:8px 0 0;font-size:15px;line-height:1.45}
 .tr-desc{margin:14px 0}
+/* ---- Übersicht über alle Übungen, gilt in beiden Modi ---- */
+.ux-t{margin-top:14px!important}
+.ux-g{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.ux-g::-webkit-scrollbar{display:none}
+.ux-g button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-knopf);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.ux-g button small{font-size:13px;font-weight:400;color:var(--mut)}
+.ux-g button.on{background:var(--accent-bg);border-color:var(--accent-ink);color:var(--accent-ink);font-weight:600}.ux-g button.on small{color:inherit}
+.ux-h{font-size:17px;display:flex;align-items:baseline;gap:8px}.ux-h small{font-size:14px;font-weight:400;color:var(--mut)}
+.t-row.ux-r{min-height:84px;content-visibility:auto;contain-intrinsic-size:auto 84px}
+.t-list>.ux-r+.ux-r{border-top:1px solid var(--line)}
+.ux-b{flex:none;width:72px;height:72px;border-radius:var(--r-knopf);background:var(--sub);overflow:hidden;display:block}
+.ux-b svg{display:block;width:100%;height:100%;margin:0;max-width:none}.ux-b.mus svg{padding:4px;box-sizing:border-box}
+.ux-b path{fill:none;stroke-linecap:round}
+.ux-b .vo{stroke:var(--ink)}.ux-b .hi{stroke:var(--mut);opacity:.75}.ux-b .ru{stroke:var(--blue)}.ux-b .ko{fill:var(--ink)}.ux-b .bo{stroke:var(--line)}
+.ux-b path.g{stroke:#D98A00}.ux-b circle.g{fill:#D98A00}
+.ux-s{color:#F5A400;font-size:18px}
+.ux-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.ux-n{display:inline-flex;align-items:center;font-size:15px;color:var(--mut);white-space:nowrap;margin-right:-11px}
+.ux-n .t-ico svg{width:22px;height:22px}
 </style></head><body>
 <header><div class="hd-top"><div class="hd-brand"><span id="hdTitle">Fitness Planer</span><span class="hd-badge" id="hdBadge">Smart</span></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn norm" id="langBtn" data-a="langTog" aria-label="Sprach-Level wechseln" title="Zwischen normaler Sprache und Fachsprache wechseln">Normal</button><button class="th-btn" data-a="goGloss" aria-label="Begriffs-Bibliothek öffnen" title="Begriffs-Bibliothek (Glossar)"><svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button><button class="th-btn" id="thBtn" data-a="theme" aria-label="Design wechseln" title="Hell / Dunkel wechseln"><svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header><nav></nav><div id="sysNote" role="alert"></div><main></main><div id="toast" role="status" aria-live="polite"></div>
 <div id="glossModal" class="gl-ov" role="dialog" aria-modal="true" aria-label="Begriffserklärung"></div>
@@ -716,7 +734,7 @@ body.in-tr .autoreg-up,body.in-tr .autoreg-dn{border:0;border-radius:var(--r-fla
 <div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
 <script>
 // Wird beim Bauen aus package.json eingesetzt
-const APP_VERSION='31.6.0';
+const APP_VERSION='31.7.0';
 const MN={schulter:'Schultern',brust:'Brust',bizeps:'Bizeps',trizeps:'Trizeps',unterarm:'Unterarme',bauch:'Bauch',ruecken:'Oberer Rücken',lat:'Latissimus',uruecken:'Unterer Rücken',gesaess:'Gesäß',quad:'Oberschenkel vorn',beuger:'Oberschenkel hinten',waden:'Waden',nacken:'Nacken',hueftbeuger:'Hüftbeuger',adduktor:'Adduktoren'};
 const M=[['schulter',20,30,7,6,'fb'],['brust',9,38,9,7,'f'],['bizeps',25,46,4.5,9,'f'],['trizeps',25,46,4.5,9,'b'],['unterarm',28,64,4,9,'fb'],['bauch',6,60,6,11,'f'],['ruecken',8,34,9,8,'b'],['lat',13,48,6,10,'b'],['uruecken',4,64,4,6,'b'],['gesaess',8,80,9,7,'b'],['quad',9,94,7,14,'f'],['beuger',9,94,7,14,'b'],['waden',9,116,5,9,'fb'],['nacken',0,21,5,4,'fb'],['hueftbeuger',8,74,5,5,'f'],['adduktor',4,90,3.5,9,'f']];
 const TIPS={
@@ -1435,7 +1453,7 @@ function execResetPart(k){
     Object.assign(S.nw,{goal:d.goal,exp:d.exp,days:d.days,equip:d.equip,express:d.express,dup:d.dup,hybridKm:d.hybridKm,breath:d.breath,guard:d.guard,volMode:d.volMode,focus:d.focus,wakeLock:d.wakeLock,autoWarmup:d.autoWarmup,langLevel:d.langLevel,noAbbr:d.noAbbr,plates:d.plates});
     pause=60;appMode='nwos';
     fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:'',pq:''};
-    nwPlanF={goal:'',days:'',equip:'',q:''};nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:''};
+    nwPlanF={goal:'',days:'',equip:'',q:''};nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''};
     try{localStorage.removeItem('fp2_mode');localStorage.removeItem('fp2_pause');localStorage.removeItem('fp2_theme')}catch(x){}
     save();saveAct();syncWakeLock();render();
     toast('Einstellungen zurückgesetzt',()=>{Object.assign(S.nw,snap.nw);pause=snap.pause;appMode=snap.appMode;applyTheme(snap.theme);try{localStorage.setItem('fp2_mode',appMode);localStorage.setItem('fp2_pause',String(pause))}catch(x){}save();saveAct();syncWakeLock()});
@@ -1452,9 +1470,9 @@ function factoryResetApp(){
   nwCalc={w:80,r:8,rir:2,ex:'bank'};
   fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:'',pq:''};
   nwPlanF={goal:'',days:'',equip:'',q:''};
-  nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:''};
+  nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''};
   dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false};
-  fltOpen={nwPlan:false,nwEx:false,clPlan:false,clEx:false};
+  fltOpen={nwPlan:false,nwEx:false,clPlan:false};
   sessFocusIdx=0;sessShowAll=false;pause=60;
   ['fp2','fp2_act','fp2_bk','fp2_mode','fp2_pause','fp2_theme',...defektKeys()].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
   loadErrRaw=null;saveBlocked=false;saveErr=false;lastRaw='';nutrTmp={};mesoRepSel=null;showNotice();
@@ -1477,9 +1495,9 @@ function closeDlg(confirmed){
   if(typeof cb==='function')cb();
   syncHist();
 }
-let appMode='nwos',mainTab='today',planSub='plans',progSub='log',moreSub='settings',nwT='nw_dash',nwPlanTab='lib',nwPlanDet=null,nwPlanF={goal:'',days:'',equip:'',q:''},nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:''},nwGenPlan=null,nwCalc={w:80,r:8,rir:2,ex:'bank'},nwSimDeload=false,nwOpenWu={},nwRampDone={},nwAddOpen=false,nwAddQ='',pltOpen=null,noteOpen={},wlActive=false,chkDraft={sleep:4,joints:4,rhr:''},chkOpen=false,postSummary=null,mesoRepOpen=false,nwRelEx='',pwaSwState='checking',cockpitDay='',rmrCmpOpen=false,nwInfoTab='train',fibSort='port',glQ='',glCat='all',glLetter='',glFocusId='',glModal='',obOpen=false,obStep=1,obDraft=null;
+let appMode='nwos',mainTab='today',planSub='plans',progSub='log',moreSub='settings',nwT='nw_dash',nwPlanTab='lib',nwPlanDet=null,nwPlanF={goal:'',days:'',equip:'',q:''},nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''},nwGenPlan=null,nwCalc={w:80,r:8,rir:2,ex:'bank'},nwSimDeload=false,nwOpenWu={},nwRampDone={},nwAddOpen=false,nwAddQ='',pltOpen=null,noteOpen={},wlActive=false,chkDraft={sleep:4,joints:4,rhr:''},chkOpen=false,postSummary=null,mesoRepOpen=false,nwRelEx='',pwaSwState='checking',cockpitDay='',rmrCmpOpen=false,nwInfoTab='train',fibSort='port',glQ='',glCat='all',glLetter='',glFocusId='',glModal='',obOpen=false,obStep=1,obDraft=null;
 let dashSub=false,dayPick=false,trMenu=false,trEdit=false,trMore=false,trFin=false;
-let dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false},fltOpen={nwPlan:false,nwEx:false,clPlan:false,clEx:false},sessFocusIdx=0,sessShowAll=false;
+let dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false},fltOpen={nwPlan:false,nwEx:false,clPlan:false},sessFocusIdx=0,sessShowAll=false;
 try{const sm=localStorage.getItem('fp2_mode');if(sm==='nwos'||sm==='classic')appMode=sm}catch(x){}
 if(S2)mainTab='tr';
 function applyModeUi(){
@@ -1593,7 +1611,7 @@ function vTodayClassic(){
   <div class="kpi-grid"><div class="kpi"><div class="v">${wk}</div><div class="k">Diese Woche</div></div><div class="kpi"><div class="v">${st}</div><div class="k">Wochen-Serie</div></div><div class="kpi"><div class="v">${S.log.length}</div><div class="k">Trainings gesamt</div></div></div>
   <div class="c" style="margin-top:10px">
     <div class="r sp" style="margin:0"><h3>Schnellzugriff</h3><button class="b s" data-a="obOpen">Geführte Einleitung</button></div>
-    <div class="r"><button class="b s" data-a="navTab" data-i="prog">Verlauf &amp; Auswertung</button><button class="b s" data-a="navTab" data-i="more">Einstellungen &amp; Modus</button></div>
+    <div class="r"><button class="b s" data-a="exAll">Alle Übungen</button><button class="b s" data-a="navTab" data-i="prog">Verlauf &amp; Auswertung</button><button class="b s" data-a="navTab" data-i="more">Einstellungen &amp; Modus</button></div>
   </div>`;
 }
 function vPlanHub(){
@@ -1608,7 +1626,7 @@ function vPlanHub(){
     <button type="button" class="${planSub==='grips'?'on':''}" data-a="planSub" data-i="grips">Griffe (3D)</button>
   </div>`;
   if(planSub==='grips')return topSw+vGrips();
-  if(planSub==='ex')return topSw+(appMode==='nwos'?vNwEx():vEx());
+  if(planSub==='ex')return topSw+vUebungen();
   return topSw+(appMode==='nwos'?vNwPlan():vPlans());
 }
 function vProgHub(){
@@ -1778,11 +1796,97 @@ return `<div class="r sp" style="margin:0 0 8px"><h2 style="margin:0">${fq.arch?
 ${fltOpen.clPlan?`<div class="flt-panel"><div class="r" style="margin-top:0"><select data-f="flv"><option value="">Alle Level</option>${[1,2,3].map(i=>`<option value="${i}" ${fq.lv==i?'selected':''}>${LV[i]}</option>`).join('')}</select><select data-f="fart"><option value="">Alle Arten</option>${['Maschinen','Frei','Gemischt'].map(a=>`<option ${fq.art===a?'selected':''}>${a}</option>`).join('')}</select><select data-f="fm"><option value="">Alle Methoden</option>${Object.keys(METH).map(a=>`<option ${fq.m===a?'selected':''}>${a}</option>`).join('')}</select></div><div class="r"><label><input type="checkbox" data-f="ffav" ${fq.fav?'checked':''}> Favoriten</label><label><input type="checkbox" data-f="farch" ${fq.arch?'checked':''}> Archiv</label><button class="b s" data-a="wz">Assistent</button><button class="b s" data-a="cat">Katalog</button>${fCnt?'<button class="b s" data-a="fltReset" data-i="clPlan">Zurücksetzen</button>':''}</div></div>`:''}`+(l.map(card).join('')||'<p class="m">Keine Pläne gefunden.</p>')+'<p class="m">Allgemeine Orientierung, keine medizinische Beratung.</p>'}
 function vPlanDet(id){const p=all().find(x=>x.id===id);return `<button class="b s" data-a="back">‹ Zurück</button><h2>${X(p.n)}</h2><p class="m">${LV[p.lv]} · ${X(p.goal||'')}${p.m?' · '+X(p.m):''}</p>${p.m?`<p class="m"><b>${X(p.m)}:</b> ${X(METH[p.m]||'')}</p>`:''}${p.d?`<p>${X(p.d)}</p>`:''}<div class="c"><h3>Equipment für diesen Plan</h3>${eqChips(eqPlan(p))}</div>${warmupToggleCard(p.days[0],p,false)}`+p.days.map((d,i)=>`<div class="c"><h3>${X(d.t)}</h3>${d.n?`<p class="m" style="margin:2px 0 6px">${X(d.n)}</p>`:''}${warmupDayPreview(d,p)}<table><tr><th>Übung</th><th>Sätze</th><th>Wdh.</th><th>Stufe</th></tr>${d.ex.map(r=>`<tr><td><a href="#" data-a="exo" data-i="${r[0]}">${ex(r[0]).n}</a></td><td>${X(r[1])}</td><td>${X(r[2])}</td><td title="${LV[ex(r[0]).lv]}" aria-label="${LV[ex(r[0]).lv]}">${'●'.repeat(ex(r[0]).lv)}${'○'.repeat(3-ex(r[0]).lv)}</td></tr>`).join('')}</table><div class="r"><button class="b p" data-a="start" data-i="${p.id}" data-j="${i}">Training starten</button></div></div>`).join('')}
 function vEdit(){return `<h2>${D.isNew?'Neuer Plan':'Plan bearbeiten'}</h2><div class="c"><div class="r"><input data-f="n" value="${X(D.n)}" placeholder="Planname"><select data-f="lv">${[1,2,3].map(i=>`<option value="${i}" ${D.lv==i?'selected':''}>${LV[i]}</option>`).join('')}</select><input data-f="goal" value="${X(D.goal)}" placeholder="Ziel"></div><div class="r"><input type="search" data-f="esq" value="${X(esq)}" placeholder="Übung suchen…" style="flex:1;min-width:0"></div></div>`+D.days.map((d,i)=>`<div class="c"><div class="r sp"><input data-f="t" data-i="${i}" value="${X(d.t)}" aria-label="Name des Tages"><button class="b s" data-a="rd" data-i="${i}">Tag löschen</button></div>${d.ex.map((r,j)=>`<div class="r"><select data-f="x0" data-i="${i}" data-j="${j}">${exOpts(r[0])}</select><input class="n" type="number" min="1" max="20" step="1" inputmode="numeric" data-f="x1" data-i="${i}" data-j="${j}" value="${X(r[1])}" aria-label="Sätze" placeholder="Sätze"><input class="n" data-f="x2" data-i="${i}" data-j="${j}" value="${X(r[2])}" aria-label="Wiederholungen" placeholder="Wdh."><button class="b s" data-a="rx" data-i="${i}" data-j="${j}" aria-label="Entfernen">×</button></div>`).join('')}<div class="r"><button class="b s" data-a="ax" data-i="${i}">+ Übung</button></div></div>`).join('')+`<div class="r"><button class="b" data-a="ad">+ Trainingstag</button></div><div class="r"><button class="b p" data-a="sv">Speichern</button><button class="b" data-a="back">Abbrechen</button></div>`}
-function vEx(){if(sub&&sub.e)return vExDet(sub.e);const q=fq.q.toLowerCase(),l=E.filter(e=>(!fq.g||e.g===fq.g)&&(!fq.eq||eqHas(e.id,fq.eq))&&(!fq.fe||S.favE.includes(e.id))&&e.n.toLowerCase().includes(q)).sort((a,b)=>a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
-const fCnt=(fq.g?1:0)+(fq.eq?1:0)+(fq.fe?1:0);
-return `<div class="flt-bar"><input type="search" data-f="fq" value="${X(fq.q)}" placeholder="Übung suchen…"><button type="button" class="b flt-btn ${fCnt||fltOpen.clEx?'active':''}" data-a="fltTog" data-i="clEx">${FLT_SVG}Filter${fCnt?` (${fCnt})`:''}</button></div>
-${fltOpen.clEx?`<div class="flt-panel"><div class="r" style="margin-top:0"><select data-f="fg"><option value="">Alle Gruppen</option>${[...new Set(E.map(e=>e.g))].map(g=>`<option ${fq.g===g?'selected':''}>${g}</option>`).join('')}</select><select data-f="feq"><option value="">Alles Equipment</option>${eqAll().map(g=>`<option ${fq.eq===g?'selected':''}>${g}</option>`).join('')}</select><label><input type="checkbox" data-f="ffe" ${fq.fe?'checked':''}> Favoriten</label>${fCnt?'<button class="b s" data-a="fltReset" data-i="clEx">Zurücksetzen</button>':''}</div></div>`:''}
-<p class="m" style="margin:0 0 8px">${l.length} Übungen gefunden</p>`+l.map(e=>`<div class="c"><div class="r sp" style="margin:0"><a href="#" data-a="exo" data-i="${e.id}"><b>${e.n}</b></a><button class="star ${S.favE.includes(e.id)?'on':''}" data-a="favE" data-i="${e.id}" aria-label="Favorit">★</button></div><span class="tag">${e.g}</span><span class="tag">${e.eq}</span><span class="tag">${LV[e.lv]}</span></div>`).join('')}
+// Übersicht über alle Übungen: Suche, Gruppen, Filter und ein kleines Bild je Übung (beide Modi)
+const UX_G=['Brust','Rücken','Schultern','Arme','Beine','Bauch','Ganzkörper','Ausdauer','Dehnen'];
+const uxNorm=s=>String(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,'');
+// Hier sagt das Ende der Bewegung mehr als die Ausgangslage
+const UX_ENDE=new Set('vup situp butterflysit superman supermandiag bauchlagearme hipthrust hueft minibruecke khhueft lhhipbridge frogpump ballbruecke negcrunch kobra'.split(' '));
+const UX_T={},UX_B={};let uxLast='';
+function uxText(e){
+  if(!UX_T[e.id])UX_T[e.id]=uxNorm([e.n,e.g,e.eq,(KG[e.id]||{}).reg,...[...e.p,...e.s].map(m=>MN[m])].join(' '));
+  return UX_T[e.id];
+}
+// Trefferliste in der Reihenfolge der Anzeige, ohne Gruppe für die Zahlen an den Knöpfen
+function uxList(ohneGruppe){
+  const f=nwExF,q=uxNorm(f.q).split(' ').filter(Boolean);
+  return E.filter(e=>{
+    const k=KG[e.id]||{w:{},tags:[]};
+    if(!ohneGruppe&&f.g&&(f.g==='fav'?!S.favE.includes(e.id):e.g!==f.g))return false;
+    if(f.eq&&!eqHas(e.id,f.eq))return false;
+    if(f.pat&&k.pat!==f.pat||f.m&&!k.w[f.m]||f.safe&&!k.tags.includes(f.safe)||f.lat&&k.lat!==f.lat||f.rom&&k.rom!==f.rom)return false;
+    const t=uxText(e);return q.every(w=>t.includes(w));
+  }).sort((a,b)=>UX_G.indexOf(a.g)-UX_G.indexOf(b.g)||a.n.localeCompare(b.n,'de'));
+}
+// Kleines Bild aus derselben Berechnung wie die 3D-Figur. Gezeigt wird das Ende, das sich stärker vom Stehen unterscheidet.
+function uxBild(id){
+  if(UX_B[id])return UX_B[id];
+  const e=ex(id);
+  if(!ANI[id])return UX_B[id]=`<span class="ux-b mus">${mapSvg(e.p,e.s)}</span>`;
+  const P=patOf(id),G=gripOf(id),alt=[aniWT,aniCAB,aniMU];aniWT=G.wt;aniCAB=cabOf(id);aniMU=e;
+  const steh={hd:[0,117,0],pel:[0,64,0],kl:[0,33,-8],kr:[0,33,8],zl:[0,2,-8],zr:[0,2,8],wl:[2,62,-15],wr:[2,62,15]},
+    weit=J=>Object.keys(steh).reduce((s,k)=>s+Math.hypot(...J[k].map((v,i)=>v-steh[k][i])),0);
+  const A=j3(P,0,G,id,0,0),B=j3(P,1,G,id,0,1),J=UX_ENDE.has(id)||weit(A)<=weit(B)+4?B:A;[aniWT,aniCAB,aniMU]=alt;
+  const vorn=P.v==='f',q=a=>vorn?[a[2]*.95+a[0]*.34,-a[1]+a[0]*.12]:[a[0]+a[2]*.34,-a[1]+a[2]*.14],p=k=>q(J[k]);
+  const pts=['hd','pel','wl','wr','el','er','kl','kr','zl','zr'].map(p),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1]),x0=Math.min(...xs)-13,x1=Math.max(...xs)+13,y0=Math.min(...ys)-13,y1=Math.max(6,Math.max(...ys)+6),
+    s=Math.max(x1-x0,y1-y0,104),z=n=>n.toFixed(1),l=(a,b,c,w)=>`<path d="M${z(a[0])} ${z(a[1])}L${z(b[0])} ${z(b[1])}" class="${c}" stroke-width="${w}"/>`,o=(a,r,c)=>`<circle cx="${z(a[0])}" cy="${z(a[1])}" r="${r}" class="${c}"/>`;
+  const seite=(k,c)=>l(p('h'+k),p('k'+k),c,10)+l(p('k'+k),p('z'+k),c,8.5)+l(p('s'+k),p('e'+k),c,7.5)+l(p('e'+k),p('w'+k),c,6.5);
+  // Gewicht dort, wo es auch die 3D-Figur hält
+  const wt=J.sack?'sack':V3_OHNE.has(id)||NOH.has(P.k)&&!V3[id]?'':G.wt,eine=J.g==='r'||V3_RECHTS.has(id)||wt==='db1',mitte=J.sack||(Array.isArray(J.g)?J.g:eine?J.wr:v3m(J.wl,J.wr,.5));
+  const g=wt==='bb'||wt==='sz'?l(q(v3a(mitte,[0,0,-34])),q(v3a(mitte,[0,0,34])),'g',3)+o(q(v3a(mitte,[0,0,-34])),9,'g')+o(q(v3a(mitte,[0,0,34])),11,'g')
+    :wt==='db'&&!eine?['l','r'].map(k=>l(v3a(p('w'+k),[-6,0]),v3a(p('w'+k),[6,0]),'g',9)).join(''):wt==='db'||wt==='db1'?l(v3a(q(mitte),[-6,0]),v3a(q(mitte),[6,0]),'g',9)
+    :wt==='kb'?(V3_ZWEI.has(id)?[J.wl,J.wr]:[mitte]).map(m=>o(v3a(q(m),[0,8]),8,'g')).join(''):wt==='ball'?o(q(mitte),9,'g'):wt==='sack'?o(q(mitte),11,'g'):'';
+  const bild=`<span class="ux-b"><svg viewBox="${z((x0+x1-s)/2)} ${z(y1-s)} ${z(s)} ${z(s)}" aria-hidden="true">${l([(x0+x1-s)/2,2],[(x0+x1+s)/2,2],'bo',2)}${seite('l','hi')}${l(p('pel'),p('nk'),'ru',17)}${l(p('sl'),p('sr'),'ru',9)}${o(p('hd'),9.5,'ko')}${seite('r','vo')}${g}</svg></span>`;
+  return UX_B[id]=bild;
+}
+const uxRow=e=>`<button type="button" class="t-row ux-r" data-a="exo" data-i="${e.id}">${uxBild(e.id)}<span class="fd-n">${X(e.n)}<small>${X([...new Set([MN[e.p[0]],e.eq])].filter(Boolean).join(' · '))}</small></span><span class="t-val">${S.favE.includes(e.id)?'<span class="ux-s" aria-label="Favorit">★</span>':''}${CH_R}</span></button>`;
+function uxResults(){
+  const l=uxList(),f=nwExF;
+  if(!l.length)return `<p class="fd-note">${f.g==='fav'&&!S.favE.length?'Du hast noch keine Favoriten. Tippe bei einer Übung auf den Stern.':'Keine Übung gefunden. Prüfe die Schreibweise oder setze die Filter zurück.'}</p>${f.g||f.q||uxFilterZahl()?'<button type="button" class="b" data-a="fltReset" data-i="nwEx">Alle Übungen zeigen</button>':''}`;
+  return UX_G.map(g=>{const a=l.filter(e=>e.g===g);return a.length?`<h2 class="fd-h ux-h">${g}<small>${a.length}</small></h2><div class="t-list">${a.map(uxRow).join('')}</div>`:''}).join('');
+}
+const uxFilterZahl=()=>['eq','m','pat','safe','rom','lat'].filter(k=>nwExF[k]).length;
+function uxChips(){
+  const l=uxList(true),n=g=>g==='fav'?l.filter(e=>S.favE.includes(e.id)).length:g?l.filter(e=>e.g===g).length:l.length;
+  return [['','Alle'],['fav','Favoriten'],...UX_G.map(g=>[g,g])].map(([k,t])=>`<button type="button" class="${(nwExF.g||'')===k?'on':''}" data-a="uxG" data-i="${k}" aria-pressed="${(nwExF.g||'')===k}">${t} <small>${n(k)}</small></button>`).join('');
+}
+function vUebungen(){
+  const f=nwExF,c=uxFilterZahl(),sel=(k,erst,a)=>`<select data-f="nwx_${k}" aria-label="${erst}"><option value="">${erst}</option>${a.map(([v,t])=>`<option value="${X(v)}" ${f[k]===v?'selected':''}>${X(t)}</option>`).join('')}</select>`;
+  return `<h1 class="t-h1 ux-t">Alle Übungen</h1>
+  <div class="flt-bar">
+    <input type="search" data-f="nwx_q" value="${X(f.q)}" placeholder="Übung, Muskel oder Gerät" aria-label="Übung suchen" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="b flt-btn ${c||fltOpen.nwEx?'active':''}" data-a="fltTog" data-i="nwEx" aria-expanded="${!!fltOpen.nwEx}">${FLT_SVG}Filter${c?` (${c})`:''}</button>
+  </div>
+  ${fltOpen.nwEx?`<div class="flt-panel"><div class="r" style="margin-top:0">
+    ${sel('eq','Alle Geräte',eqAll().map(g=>[g,g]))}
+    ${sel('m','Alle Muskeln',Object.entries(MN))}
+    ${sel('pat','Alle Bewegungen',Object.entries(NW_PAT_NAMES))}
+    ${sel('safe','Gelenke: egal',[['knee_safe','Knieschonend'],['no_axial_load','Kein Druck auf die Wirbelsäule'],['shoulder_friendly_under_45deg','Schulterschonend'],['flexion_intolerant_safe','Ohne Rundrücken']])}
+    ${sel('rom','Schwerpunkt: egal',[['gedehnt','In der Dehnung schwer'],['mitte','In der Mitte schwer'],['verkuerzt','Am Ende schwer']])}
+    ${sel('lat','Ein- und beidseitig',[['bilateral','Beidseitig'],['unilateral','Einseitig']])}
+    ${c?'<button type="button" class="b s" data-a="fltReset" data-i="nwEx">Zurücksetzen</button>':''}
+  </div></div>`:''}
+  <div class="ux-g" id="uxChips" role="group" aria-label="Körperbereich">${uxChips()}</div>
+  <div id="uxRes">${uxResults()}</div>`;
+}
+// Beim Tippen nur Liste und Zahlen erneuern, das Suchfeld behält Tastatur und Schreibmarke
+function uxFill(){
+  const r=document.getElementById('uxRes'),c=document.getElementById('uxChips');if(!r||!c)return;
+  const x=c.scrollLeft;r.innerHTML=uxResults();c.innerHTML=uxChips();c.scrollLeft=x;applyLangDom(r);
+}
+// Blättern von Übung zu Übung in der Reihenfolge der Liste
+const uxOffen=()=>mainTab==='plan'&&planSub==='ex'&&!!(sub&&sub.e)&&!sub.p&&!nwPlanDet&&!wz&&!cat&&!D;
+function uxNav(id){
+  if(!uxOffen())return '';
+  const l=uxList(),i=l.findIndex(e=>e.id===id);if(i<0||l.length<2)return '';
+  const b=(d,t,ico)=>`<button type="button" class="t-ico" data-a="uxNav" data-i="${l[(i+d+l.length)%l.length].id}" aria-label="${t}">${ico}</button>`;
+  return `<span class="ux-n">${b(-1,'Vorherige Übung',CH_L)}<span>${i+1} von ${l.length}</span>${b(1,'Nächste Übung',CH_R)}</span>`;
+}
+// Nach dem Zurückgehen steht die Liste wieder bei der zuletzt angesehenen Übung
+function uxZurueck(y){
+  window.scrollTo(0,y||0);
+  const r=uxLast&&document.querySelector(`.ux-r[data-i="${uxLast}"]`);if(!r)return;
+  const k=r.getBoundingClientRect();if(k.top<70||k.bottom>innerHeight-80)r.scrollIntoView({block:'center'});
+}
 
 // =============================================================================
 // OPTION 1 GYM TOOLS: PLATE CALCULATOR, LIVE RIR AUTOREG, SETUP NOTES, WAKELOCK
@@ -1886,7 +1990,7 @@ function setTypeBtn(i,j,tp){
   return `<button class="stp-btn tp-${k}" data-a="setType" data-i="${i}" data-j="${j}" title="Satztyp wechseln: Arbeitssatz / Drop-Set / Rest-Pause (${STP_META[k].name})">${lbl}</button>`;
 }
 
-function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<button class="b s" data-a="back">‹ Zurück</button><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(e.p,e.s)}<div class="c"><p class="m" style="margin:0 0 4px">Hauptmuskel (blau · 1,0 Satz)</p>${nm(e.p)}<p class="m" style="margin:10px 0 4px">Unterstützend (hellblau · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div><div class="c"><h3>Übungsausführung</h3>${descBox(id,`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div>${altBox(e)}`}
+function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<div class="ux-kopf"><button type="button" class="t-back" data-a="back">${CH_L}${uxOffen()?'Alle Übungen':'Zurück'}</button>${uxNav(id)}</div><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Übungsausführung</h3>${descBox(id,`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div><div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(e.p,e.s)}<div class="c"><p class="m" style="margin:0 0 4px">Hauptmuskel (blau · 1,0 Satz)</p>${nm(e.p)}<p class="m" style="margin:10px 0 4px">Unterstützend (hellblau · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div>${altBox(e)}`}
 function exOpts(sel){const q=esq.toLowerCase();return [...new Set(E.map(e=>e.g))].map(g=>{const l=E.filter(e=>e.g===g&&(e.id===sel||e.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n,'de'));return l.length?`<optgroup label="${g}">${l.map(e=>`<option value="${e.id}" ${e.id===sel?'selected':''}>${e.n}</option>`).join('')}</optgroup>`:''}).join('')}
 function wkStart(d){const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return m}
 // Eine gemeinsame Regel für beide Modi: Maximalgewicht nur aus Sätzen bis 10 Wiederholungen (K11)
@@ -8392,6 +8496,7 @@ function vNwDash(){
     <button type="button" class="t-row" data-a="chkTog" aria-expanded="${!!chkOpen}"><span>Tages-Check</span><span class="t-val">${chkV}${CH_R}</span></button>
     ${chkOpen||(td&&(rdy.triggers.length||td.joints<=2))?`<div class="t-in">${nwCheckinCard()}</div>`:''}
     <button type="button" class="t-row" data-a="fd" data-i="open"><span>Ernährung</span><span class="t-val">${fdHomeText(dayObj&&dayObj.kcal)}${CH_R}</span></button>
+    <button type="button" class="t-row" data-a="exAll"><span>Alle Übungen</span><span class="t-val">${E.length}${CH_R}</span></button>
     <button type="button" class="t-row" data-a="dashSub" data-i="1"><span>Planung und Auswertung</span><span class="t-val">${hints?`${hints} ${hints===1?'Hinweis':'Hinweise'}`:''}${CH_R}</span></button>
   </div>`;
 }
@@ -8763,43 +8868,6 @@ function vNwTr(){
     ${trEdit?'':`<div data-live="pl${i}">${plateCalcBox(i,e.id)}</div>`}
   </div>`:''}
   <div class="tr-bar"><div class="tr-next">${nx?`Danach: ${X(ex(nx.id).n)}`:'Das ist die letzte Übung'}</div>${open?`<button type="button" class="t-go" data-a="done" data-i="${i}" data-j="${sj}">${s.tp==='D'||s.tp==='R'?setN2(s,sj):`Satz ${sj+1}`} fertig</button>`:nx?`<button type="button" class="t-go" data-a="sessFocus" data-i="${S2.ex.indexOf(nx)}">Weiter</button>`:`<button type="button" class="t-go" data-a="trFin" data-i="1">Training beenden</button>`}</div>`;
-}
-
-// =============================================================================
-// NWOS TAB 4: 7-BEWEGUNGSMUSTER KNOWLEDGE GRAPH
-// =============================================================================
-function vNwEx(){
-  const f=nwExF,q=(f.q||'').toLowerCase();
-  const list=E.filter(e=>{
-    const k=KG[e.id];if(!k)return false;
-    if(f.pat&&k.pat!==f.pat)return false;
-    if(f.m&&!k.w[f.m])return false;
-    if(f.safe&&!k.tags.includes(f.safe))return false;
-    if(f.lat&&k.lat!==f.lat)return false;
-    if(f.rom&&k.rom!==f.rom)return false;
-    if(q&&!e.n.toLowerCase().includes(q)&&!(k.reg||'').toLowerCase().includes(q))return false;
-    return true;
-  }).sort((a,b)=>a.n.localeCompare(b.n,'de'));
-
-  const fCnt=(f.pat?1:0)+(f.m?1:0)+(f.safe?1:0)+(f.rom?1:0)+(f.lat?1:0);
-  return `<div class="flt-bar">
-    <input type="search" data-f="nwx_q" value="${X(f.q)}" placeholder="Übung oder Muskel suchen…">
-    <button type="button" class="b flt-btn ${fCnt||fltOpen.nwEx?'active':''}" data-a="fltTog" data-i="nwEx">${FLT_SVG}Filter${fCnt?` (${fCnt})`:''}</button>
-  </div>
-  ${fltOpen.nwEx?`<div class="flt-panel"><div class="r" style="margin-top:0">
-    <select data-f="nwx_pat"><option value="">Alle 7 Muster</option>${Object.entries(NW_PAT_NAMES).map(([k,v])=>`<option value="${k}" ${f.pat===k?'selected':''}>${v}</option>`).join('')}</select>
-    <select data-f="nwx_m"><option value="">Alle Muskeln</option>${Object.entries(MN).map(([k,v])=>`<option value="${k}" ${f.m===k?'selected':''}>${v}</option>`).join('')}</select>
-    <select data-f="nwx_safe"><option value="">Alle Gelenk-Filter</option><option value="knee_safe" ${f.safe==='knee_safe'?'selected':''}>Knieschonend</option><option value="no_axial_load" ${f.safe==='no_axial_load'?'selected':''}>Keine axiale Last</option><option value="shoulder_friendly_under_45deg" ${f.safe==='shoulder_friendly_under_45deg'?'selected':''}>Schulter &lt;45°</option><option value="flexion_intolerant_safe" ${f.safe==='flexion_intolerant_safe'?'selected':''}>Flexionssicher</option></select>
-    <select data-f="nwx_rom"><option value="">Alle Dehn-Profile</option><option value="gedehnt" ${f.rom==='gedehnt'?'selected':''}>Gedehnt (Stretch-Fokus)</option><option value="mitte" ${f.rom==='mitte'?'selected':''}>Mitte</option><option value="verkuerzt" ${f.rom==='verkuerzt'?'selected':''}>Verkürzt</option></select>
-    <select data-f="nwx_lat"><option value="">Bi-/Unilateral</option><option value="bilateral" ${f.lat==='bilateral'?'selected':''}>Bilateral</option><option value="unilateral" ${f.lat==='unilateral'?'selected':''}>Unilateral</option></select>
-    ${fCnt?'<button class="b s" data-a="fltReset" data-i="nwEx">Zurücksetzen</button>':''}
-  </div></div>`:''}
-  <p class="m" style="margin:0 0 8px">${list.length} Übungen gefunden</p>
-  ${list.slice(0,80).map(e=>{
-    const k=KG[e.id];
-    const fw=Object.entries(k.w).slice(0,4).map(([m,wt])=>`<span class="tag">${MN[m]||m} ${String(wt).replace('.',',')}×</span>`).join('');
-    return `<div class="c"><div class="r sp" style="margin:0"><a href="#" data-a="exo" data-i="${e.id}"><b>${X(e.n)}</b></a><span class="nw-pill">${NW_PAT_NAMES[k.pat]}</span></div><div class="m" style="font-size:12px;margin:3px 0">${X(k.reg)} · ${e.eq} · ${k.lat}</div><div>${fw}</div></div>`;
-  }).join('')}${list.length>80?`<p class="m">Es werden die ersten 80 Treffer angezeigt – nutze die Filter zum Eingrenzen.</p>`:''}`;
 }
 
 // =============================================================================
@@ -10703,9 +10771,8 @@ case 'dashTog':{dashOpen[i]=!dashOpen[i];break}
 case 'fltTog':{fltOpen[i]=!fltOpen[i];break}
 case 'fltReset':{
   if(i==='clPlan'){fq.lv='';fq.art='';fq.m='';fq.fav=false;fq.arch=false;fq.pq=''}
-  else if(i==='clEx'){fq.g='';fq.eq='';fq.fe=false;fq.q=''}
   else if(i==='nwPlan'){nwPlanF={goal:'',days:'',equip:'',q:''}}
-  else if(i==='nwEx'){nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:''}}
+  else if(i==='nwEx'){nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''}}
   toast('Filter zurückgesetzt');break;
 }
 case 'sessMode':{sessShowAll=(i==='all');trMenu=false;trEdit=false;trMore=false;if(sessShowAll)trFin=false;window.scrollTo(0,0);break}
@@ -10877,14 +10944,25 @@ case 'tab':{
   break;
 }
 case 'open':sub={p:i};mainTab='plan';planSub='plans';break;
-case 'exo':sub={e:i,from:mainTab,p:sub&&sub.p};break;
+case 'exo':{
+  if(mainTab==='plan'&&planSub==='ex')uxLast=i;
+  sub={e:i,from:mainTab,p:sub&&sub.p,y:sub&&sub.e?sub.y:window.scrollY};render();window.scrollTo(0,0);return;
+}
+case 'uxNav':{if(sub&&sub.e){sub.e=i;uxLast=i;render();window.scrollTo(0,0)}return}
+case 'uxG':{nwExF.g=i;render();const c=document.querySelector('#uxChips .on');if(c)c.scrollIntoView({block:'nearest',inline:'center'});return}
+case 'exAll':{mainTab='plan';planSub='ex';sub=null;nwPlanDet=null;wz=null;cat=false;dashSub=false;uxLast='';render();window.scrollTo(0,0);return}
 case 'back':{
   if(D){
     if(draftDirty()){askDraft(()=>{D=null;render()});return}
     D=null;break;
   }
   const sv=sub;sub=null;
-  if(sv&&sv.e&&sv.from){mainTab=sv.from;if(sv.p)sub={p:sv.p}}
+  if(sv&&sv.e&&sv.from){
+    mainTab=sv.from;if(sv.p)sub={p:sv.p};
+    render();
+    if(mainTab==='plan'&&planSub==='ex'&&!sub){uxZurueck(sv.y);requestAnimationFrame(()=>{if(!sub)uxZurueck(sv.y)})}else window.scrollTo(0,sv.y||0);
+    return;
+  }
   break;
 }
 case 'nwAutoApply':{
@@ -11287,9 +11365,9 @@ case 'nutrConsent':{grantConsent();save();toast('Angaben gespeichert');break}
 case 'expCsv':expCsv();return}
 render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;e.preventDefault();act(t.dataset.a,t.dataset.i,+t.dataset.j)});
-const RF=['flv','ffav','fq','fpq','fg','ffe','feq','farch','esq','fart','fm','statEx','logq','nw_goal','nw_exp','nw_days','nw_equip','nw_focus','nw_exp_m','nw_dup','nw_deload','nw_mauto','auto_wu','no_abbr','ob_wu','ob_nutr','ob_sex','ob_age','ob_h','ob_kg','ob_consent','foster_rpe','nw_km','nw_volm','nw_breath','nw_consent','nw_srpe','nw_dur','nwx_q','nwx_pat','nwx_m','nwx_safe','nwx_rom','nwx_lat','nwp_q','nwp_goal','gl_q','nwp_days','nwp_equip','nw_addq','plt_w','nw_relex','nutr_sex','nutr_age','nutr_h','nutr_kg','nutr_bf','nutr_act','nutr_goal','nutr_pg','nutr_meals','nutr_cyc','nutr_td','nutr_sp','nutr_diet','nutr_rmr','nwc_w','nwc_r','nwc_rir','log_srpe','log_dur'];
+const RF=['flv','ffav','fpq','farch','esq','fart','fm','statEx','logq','nw_goal','nw_exp','nw_days','nw_equip','nw_focus','nw_exp_m','nw_dup','nw_deload','nw_mauto','auto_wu','no_abbr','ob_wu','ob_nutr','ob_sex','ob_age','ob_h','ob_kg','ob_consent','foster_rpe','nw_km','nw_volm','nw_breath','nw_consent','nw_srpe','nw_dur','nwx_q','nwx_pat','nwx_m','nwx_safe','nwx_rom','nwx_lat','nwx_eq','nwp_q','nwp_goal','gl_q','nwp_days','nwp_equip','nw_addq','plt_w','nw_relex','nutr_sex','nutr_age','nutr_h','nutr_kg','nutr_bf','nutr_act','nutr_goal','nutr_pg','nutr_meals','nutr_cyc','nutr_td','nutr_sp','nutr_diet','nutr_rmr','nwc_w','nwc_r','nwc_rir','log_srpe','log_dur'];
 document.addEventListener('change',e=>{const t=e.target,f=t.dataset.f;if(!f)return;const i=t.dataset.i,j=t.dataset.j,v=t.type==='checkbox'?t.checked:t.value;
-if(f==='flv')fq.lv=v;else if(f==='fpq')fq.pq=v;else if(f==='ffav')fq.fav=v;else if(f==='fq')fq.q=v;else if(f==='fg')fq.g=v;else if(f==='ffe')fq.fe=v;else if(f==='feq')fq.eq=v;else if(f==='fart')fq.art=v;else if(f==='fm')fq.m=v;else if(f==='farch')fq.arch=v;else if(f==='esq')esq=v;else if(f==='statEx')statEx=v;else if(f==='logq')logq=v;
+if(f==='flv')fq.lv=v;else if(f==='fpq')fq.pq=v;else if(f==='ffav')fq.fav=v;else if(f==='fart')fq.art=v;else if(f==='fm')fq.m=v;else if(f==='farch')fq.arch=v;else if(f==='esq')esq=v;else if(f==='statEx')statEx=v;else if(f==='logq')logq=v;
 else if(f==='nw_goal'){S.nw.goal=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_exp'){S.nw.exp=v;nwGenPlan=nwGeneratePlan();save()}
 else if(f==='nw_days'){S.nw.days=+v;nwGenPlan=nwGeneratePlan();save()}
@@ -11335,7 +11413,7 @@ else if(f==='nw_srpe'&&S2){S2.sRPE=+v;saveAct()}
 else if(f==='nw_dur'&&S2){S2.durMin=Math.max(5,Math.min(240,+v||45));S2.durManual=true;saveAct()}
 else if(f==='nw_wu'){nwOpenWu[i]=v;return}
 else if(f==='nw_ramp'){nwRampDone[i]=v;return}
-else if(f==='nwx_q')nwExF.q=v;else if(f==='nwx_pat')nwExF.pat=v;else if(f==='nwx_m')nwExF.m=v;else if(f==='nwx_safe')nwExF.safe=v;else if(f==='nwx_rom')nwExF.rom=v;else if(f==='nwx_lat')nwExF.lat=v;
+else if(f==='nwx_q')nwExF.q=v;else if(f==='nwx_pat')nwExF.pat=v;else if(f==='nwx_m')nwExF.m=v;else if(f==='nwx_safe')nwExF.safe=v;else if(f==='nwx_rom')nwExF.rom=v;else if(f==='nwx_lat')nwExF.lat=v;else if(f==='nwx_eq')nwExF.eq=v;
 else if(f==='nw_relex')nwRelEx=v;
 else if(f==='nutr_sex'){setNutr('sex',v);save()}
 else if(f==='nutr_age'){setNutr('age',Math.max(14,Math.min(95,Math.round(+v||25))));save()}
@@ -11368,7 +11446,8 @@ else if(f==='nutr_age'||f==='nutr_h'||f==='nutr_kg'||f==='nutr_bf'||f==='nutr_pg
   save();
   const out=document.getElementById('nutrOut');
   if(out){out.innerHTML=nutrOutHtml(calcNutrition());applyLangDom(out);wrapTables(out)}
-}else if(f==='logq'||f==='nwx_q'||f==='nwp_q'||f==='nw_addq'||f==='gl_q'){if(f==='logq')logq=t.value;else if(f==='nwx_q')nwExF.q=t.value;else if(f==='nwp_q')nwPlanF.q=t.value;else if(f==='gl_q'){glQ=t.value;glFocusId=''}else nwAddQ=t.value;const pos=t.selectionStart;render();const el=document.querySelector('[data-f="'+f+'"]');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
+}else if(f==='nwx_q'){nwExF.q=t.value;uxFill()
+}else if(f==='logq'||f==='nwp_q'||f==='nw_addq'||f==='gl_q'){if(f==='logq')logq=t.value;else if(f==='nwp_q')nwPlanF.q=t.value;else if(f==='gl_q'){glQ=t.value;glFocusId=''}else nwAddQ=t.value;const pos=t.selectionStart;render();const el=document.querySelector('[data-f="'+f+'"]');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(x){}}}});
 let wakeLock=null;
 async function syncWakeLock(){
   const want=!!(S2&&S.nw&&S.nw.wakeLock&&document.visibilityState==='visible');

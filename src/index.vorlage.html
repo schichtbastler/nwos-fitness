@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!--
+  Fitness Planer {{VERSION}}
+  KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
+  mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
+  Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
+-->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0F1B2D"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fitness Planer"><title>Fitness Planer</title>
+<style>
+{{CSS}}
+</style></head><body>
+<header><div class="hd-top"><div class="hd-brand"><span id="hdTitle">Fitness Planer</span><span class="hd-badge" id="hdBadge">Smart</span></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn norm" id="langBtn" data-a="langTog" aria-label="Sprach-Level wechseln" title="Zwischen normaler Sprache und Fachsprache wechseln">Normal</button><button class="th-btn" data-a="goGloss" aria-label="Begriffs-Bibliothek öffnen" title="Begriffs-Bibliothek (Glossar)"><svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button><button class="th-btn" id="thBtn" data-a="theme" aria-label="Design wechseln" title="Hell / Dunkel wechseln"><svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header><nav></nav><div id="sysNote" role="alert"></div><main></main><div id="toast" role="status" aria-live="polite"></div>
+<div id="glossModal" class="gl-ov" role="dialog" aria-modal="true" aria-label="Begriffserklärung"></div>
+<div id="onbModal" class="ob-ov" role="dialog" aria-modal="true" aria-label="Geführte Einleitung"></div>
+<div id="dlgModal" class="dlg-ov" role="dialog" aria-modal="true" aria-label="Bestätigung"></div>
+<div id="gripModal" class="grip-ov" role="dialog" aria-modal="true" aria-label="3D-Griffansicht"></div>
+<div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
+<script>
+{{JS}}
+</script>
+<script>
+{{OFFLINE}}
+</script></body></html>

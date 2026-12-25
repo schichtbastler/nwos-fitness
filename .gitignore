@@ -1,0 +1,18 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Persönliche Daten und Schlüssel niemals hochladen
+*backup*.json
+*rohdaten*.txt
+*wochen-metriken*.csv
+*.csv
+*.jks
+*.keystore
+.env
+MAENGEL*
+
+# Original-Downloads der Lebensmittel-Datenbank
+BLS_*.zip
+BLS_*.xlsx

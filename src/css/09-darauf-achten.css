@@ -1,0 +1,34 @@
+/* ---- Übungsbeschreibung mit zwei Ansichten ---- */
+.fo-seg{display:flex;gap:4px;padding:4px;margin:4px 0 14px;background:var(--sub);border-radius:var(--r-knopf)}
+.fo-seg button{flex:1;min-height:44px;padding:4px 8px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fo-seg button.on{background:var(--bg);color:var(--accent-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.fo-z{font-size:18px;line-height:1.4;font-weight:650;margin:0 0 6px}
+.fo-set{font-size:15px;line-height:1.45;margin:8px 0;color:var(--mut)}
+.fo ol{list-style:none;margin:0;padding:0;counter-reset:fo}
+.fo li{position:relative;counter-increment:fo;padding:16px 0 16px 40px;border-top:1px solid var(--line)}
+.fo li::before{content:counter(fo);position:absolute;left:0;top:16px;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent-ink);font-weight:700;font-size:14px;line-height:26px;text-align:center}
+.fo li.top{background:var(--accent-bg);border-radius:var(--r-flaeche);border-top:0;padding:16px 14px 16px 52px;margin:2px 0 4px}.fo li.top::before{left:14px;background:var(--accent-ink);color:var(--accent-bg)}.fo li.top+li{border-top:0}
+.fo-top{display:block;font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:2px}
+.fo h4{font-size:17px;line-height:26px;margin:0 0 6px}
+.fo li p{margin:0 0 6px;font-size:15.5px;line-height:1.45}.fo li p span{display:block;font-size:13px;font-weight:700}
+.fo-no{color:var(--mut)}.fo-yes{font-weight:600}.fo-yes span{color:var(--accent-ink)}.fo li .fo-why{margin:0;font-size:14.5px}
+.fo-tip{background:var(--sub);border-radius:var(--r-flaeche);padding:14px 16px;margin:8px 0 0;font-size:15px;line-height:1.45}
+.tr-desc{margin:14px 0}
+/* ---- Übersicht über alle Übungen, gilt in beiden Modi ---- */
+.ux-t{margin-top:14px!important}
+.ux-g{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.ux-g::-webkit-scrollbar{display:none}
+.ux-g button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-knopf);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.ux-g button small{font-size:13px;font-weight:400;color:var(--mut)}
+.ux-g button.on{background:var(--accent-bg);border-color:var(--accent-ink);color:var(--accent-ink);font-weight:600}.ux-g button.on small{color:inherit}
+.ux-h{font-size:17px;display:flex;align-items:baseline;gap:8px}.ux-h small{font-size:14px;font-weight:400;color:var(--mut)}
+.t-row.ux-r{min-height:84px;content-visibility:auto;contain-intrinsic-size:auto 84px}
+.t-list>.ux-r+.ux-r{border-top:1px solid var(--line)}
+.ux-b{flex:none;width:72px;height:72px;border-radius:var(--r-knopf);background:var(--sub);overflow:hidden;display:block}
+.ux-b svg{display:block;width:100%;height:100%;margin:0;max-width:none}.ux-b.mus svg{padding:4px;box-sizing:border-box}
+.ux-b path{fill:none;stroke-linecap:round}
+.ux-b .vo{stroke:var(--ink)}.ux-b .hi{stroke:var(--mut);opacity:.75}.ux-b .ru{stroke:var(--blue)}.ux-b .ko{fill:var(--ink)}.ux-b .bo{stroke:var(--line)}
+.ux-b path.g{stroke:#D98A00}.ux-b circle.g{fill:#D98A00}
+.ux-s{color:#F5A400;font-size:18px}
+.ux-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.ux-n{display:inline-flex;align-items:center;font-size:15px;color:var(--mut);white-space:nowrap;margin-right:-11px}
+.ux-n .t-ico svg{width:22px;height:22px}

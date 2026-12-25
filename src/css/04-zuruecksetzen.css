@@ -1,0 +1,21 @@
+/* === v24 FACTORY RESET === */
+.c.danger-zone{border-color:rgba(220,38,38,.42)}
+.b.danger:disabled{opacity:.42;cursor:not-allowed}
+.b.danger-out{border-color:#DC2626;color:#DC2626;background:var(--card)}
+:root[data-theme="dark"] .b.danger-out{border-color:#EF4444;color:#FCA5A5}
+.dlg-chk{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:9px 10px;border-radius:9px;background:var(--sub);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.dlg-chk input{margin-top:2px;flex-shrink:0}
+
+
+/* === v25 SELECTIVE RESET ROWS === */
+.rst-list{margin-top:8px;border-top:1px solid var(--line)}
+.rst-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.rst-row:last-child{border-bottom:0;padding-bottom:2px}
+.rst-info{min-width:0}
+.rst-info b{display:block;font-size:14px;line-height:1.25}
+.rst-info span{display:block;font-size:12px;color:var(--mut);margin-top:1px;overflow-wrap:break-word}
+.rst-row .b.s{flex-shrink:0;min-height:32px;padding:4px 10px;font-size:12.5px}
+.rst-row .b.s:disabled{opacity:.42;cursor:not-allowed;border-color:var(--line);color:var(--mut)}
+.rst-sep{margin:12px 0;border:0;border-top:1px dashed var(--line)}
+
+

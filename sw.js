@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fitness-planer-v31.6.0-9f3d53cf';
+const CACHE_NAME = 'fitness-planer-v31.7.0-d55f48b4';
 const CORE_ASSETS = [
   './',
   './index.html',

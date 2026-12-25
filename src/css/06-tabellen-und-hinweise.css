@@ -1,0 +1,40 @@
+/* === v31 === */
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-x.wide table{max-width:none}
+.tbl-x.wide tr>:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
+#sysNote{position:sticky;top:calc(50px + env(safe-area-inset-top));z-index:5;max-width:640px;margin:0 auto}
+.sys-n{margin:10px 14px;padding:11px 13px;border-radius:12px;background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5;font-size:14px}
+/* === v28 MOBILE OVERFLOW & MESO-GRID FIX === */
+html,body{overflow-x:clip;max-width:100%}
+header{width:100%}
+main{width:100%;max-width:640px}
+.c,.acc,.flt-panel,.wu-opt,.nw-safe,.nw-warn,.nw-ok,.post-card,.foster-ban{max-width:100%;overflow-wrap:break-word}
+
+/* 6-Wochen-Block: 3x2 Grid auf Mobilgeraeten, 6x1 ab 540px, niemals Overflow! */
+.meso-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+@media (min-width:540px){.meso-steps{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}}
+.meso-st{min-width:0;padding:7px 5px;line-height:1.25;overflow-wrap:break-word;hyphens:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.meso-st b{font-size:12.5px}
+.meso-st span{font-size:11px;line-height:1.2}
+
+/* Alle uebrigen Grids mit minmax(0,1fr) absichern */
+.chk-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ob-days{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ob-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nutr-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nutr-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cyc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nutr-ext{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lang-seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mode-sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chk-scale>*,.ob-days>*,.ob-grid2>*,.nutr-grid3>*,.nutr-grid2>*,.cyc-grid>*,.nutr-ext>*,.lang-seg>*,.mode-sw>*{min-width:0}
+@media (max-width:420px){
+  .ob-grid2,.nutr-ext,.cyc-grid{grid-template-columns:minmax(0,1fr)}
+  .nutr-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Tabellen & inline Titel+Info-Button sauber umbrechen */
+table,.nw-tbl{max-width:100%;overflow-wrap:break-word}
+.nowrap-end{white-space:nowrap}
+
+

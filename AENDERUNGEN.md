@@ -1,0 +1,77 @@
+# Änderungen
+
+Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
+
+## 31.7.0 (25.12.2026)
+
+- Neue Übersicht „Alle Übungen“, erreichbar über Heute und über Pläne, in beiden Modi
+- Alle 341 Übungen mit kleinem Bild, geordnet nach Körperbereich (vorher brach die Liste nach 80 ab)
+- Suche nach Name, Muskel und Gerät, dazu Favoriten und Filter nach Gerät
+- In der Einzelansicht von Übung zu Übung blättern, beim Zurückgehen bleibt die Stelle in der Liste erhalten
+- Die Beschreibung steht jetzt direkt unter der Animation
+
+## 31.6.0 (25.12.2026)
+
+- Alle animierten Übungen mit ihrer Beschreibung verglichen, 146 Bewegungen neu aufgebaut
+- Fehlende Geräte ergänzt: Bänke, Maschinen, Gymnastikball, Schlingentrainer, Wand, Stufe, Kasten, Sandbag, Miniband, Schlitten
+- Einarmige Übungen halten das Gewicht in der richtigen Hand, Übungen mit zwei Kettlebells zeigen zwei
+- Die Kamera hält Kopf, Hände und Hantel im Bild
+- Neue Tests für Gliedmaßen, Boden und Darstellung aller neuen Bewegungen
+
+## 31.5.0 (25.12.2026)
+
+- Übungsbeschreibungen mit zwei Ansichten: „Schritt für Schritt“ wie bisher und neu „Darauf achten“
+- „Darauf achten“ zeigt für jede Übung Ziel, vier Punkte mit „Oft so“ und „Besser“, den häufigsten Fehler und einen Extra-Tipp
+- Reverse Butterfly: Die Animation öffnet die Arme jetzt richtig zur Seite, Griffangabe berichtigt
+- Beschreibung jetzt auch im Training unter „Ausführung“
+
+## 31.4.0 (24.12.2026)
+
+- Lebensmittel-Datenbank enthalten: alle 7.140 Einträge des Bundeslebensmittelschlüssels 4.0
+- Suche versteht Alltagswörter, Mehrzahl und zusammen oder getrennt geschriebene Namen
+
+## 31.3.0 (24.12.2026)
+
+- Ernährungstagebuch: Lebensmittel suchen, Menge eintragen, Tagessumme gegen das eigene Ziel
+- Favoriten, zuletzt Gegessenes, eigene Lebensmittel
+- Eigene Gerichte aus Zutaten, portionsweise eintragen
+- Mahlzeit oder ganzen Tag von gestern übernehmen
+- Wochenübersicht mit Durchschnitt
+- Einleseprogramm für den Bundeslebensmittelschlüssel (Daten noch nicht enthalten)
+
+## 31.2.0 (24.12.2026)
+
+- Neue Bewegungen für alle Aufwärmübungen: Hampelmann, Katzenbuckel, Ausfallschritt mit Rotation, Brustwirbelsäulen-Rotation, Armkreisen, Schulterkreisen, Beinpendeln
+- 3D-Figur natürlicher: größere Hände, kräftigerer Hals, breiterer Kiefer, einheitlicher Hautton
+- Wall Angel zeigt die Arme jetzt seitlich an der Wand
+- Bird Dog streckt einen Arm und das gegenüberliegende Bein, im Wechsel
+
+## 31.1.1 (24.12.2026)
+
+- Knopf „Jetzt zurücksetzen“ war kaum zu erkennen und ist jetzt deutlich rot
+- Blasse grüne und graue Schrift im hellen Design dunkler
+- Ecken weniger rund: Knöpfe 8 Pixel, Flächen 12 Pixel
+- Neuer Test misst auf den Seiten des geführten Modus, ob Schrift gut lesbar ist
+
+## 31.1.0 (24.12.2026)
+
+- KI-Vermerk und Versionsnummer in der App unter „Mehr“
+- Code auf einzelne Dateien verteilt, Verhalten unverändert
+- Automatische Tests, automatisches Bauen und Veröffentlichen
+
+## 31 (24.12.2026)
+
+- Heute und Training in neuem, ruhigem Design
+- Im Training steht immer eine Übung im Mittelpunkt
+
+## 30
+
+- 20 Punkte aus der wissenschaftlichen Recherche umgesetzt
+
+## 29
+
+- Mängel aus der Prüfung von v28 behoben
+
+## Bis 28
+
+- Frühere Versionen, siehe Archiv in Google Drive

@@ -1,0 +1,109 @@
+/* === v22 UX/UI OVERHAUL === */
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+body.has-tm{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+header{padding:9px 14px;padding-top:calc(9px + env(safe-area-inset-top));gap:0}
+nav{grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{font-size:11.5px;min-height:54px;gap:3px}
+.hd-badge.cl{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.22)}
+
+/* Sleek single-line rest timer with progress bar */
+#tm{left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));padding:8px 12px 9px;border-radius:12px;gap:8px;flex-wrap:nowrap;overflow:hidden}
+#tm .tm-bar{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.14)}
+#tm .tm-fill{height:100%;background:var(--accent,#0EA5A4);transition:width .25s linear;width:0%}
+#tm .tm-left{display:flex;align-items:baseline;gap:7px;min-width:0}
+#tm b{font-size:20px;font-variant-numeric:tabular-nums;line-height:1}
+#tm .tm-lbl{font-size:12px;color:#9fb0c6;font-weight:600}
+#tm .tm-act{display:flex;gap:5px;align-items:center;flex-shrink:0}
+#tm .b.s{padding:4px 8px;min-height:30px;font-size:12.5px}
+
+/* Toast with optional Undo action */
+#toast{display:flex;align-items:center;gap:10px;bottom:calc(72px + env(safe-area-inset-bottom));padding:9px 14px}
+body.has-tm #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
+#toast.has-undo{pointer-events:auto}
+.toast-undo{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.toast-undo:hover{background:rgba(255,255,255,.26)}
+
+/* Collapsible accordion cards (Cockpit & Details) */
+.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.acc-hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.acc-hd:hover{background:var(--sub)}
+.acc-t{font-size:15px;font-weight:700;line-height:1.25}
+.acc-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.acc-r{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.acc-chev{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-bd{padding:0 14px 13px;border-top:1px solid var(--line)}
+
+/* Collapsible filter bar */
+.flt-bar{display:flex;gap:7px;align-items:center;margin-bottom:10px}
+.flt-bar input[type="search"]{flex:1;min-width:0;min-height:40px}
+.flt-btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:40px;padding:0 12px;font-size:13.5px}
+.flt-btn.active{border-color:var(--accent,var(--blue));background:var(--accent-bg,var(--tag-bg));color:var(--accent-ink,var(--tag-ink))}
+.flt-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+
+/* Focus-Mode workout cards */
+.ex-col{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color .15s}
+.ex-col.active{border-color:var(--accent,var(--blue));box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.ex-col.all-done{border-color:var(--ok-line);background:var(--card)}
+.ex-col-hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ex-col-hd:hover{background:var(--sub)}
+.ex-st{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;border:1.5px solid var(--line);color:var(--mut);background:var(--sub)}
+.ex-col.active .ex-st{border-color:var(--accent,var(--blue));background:var(--accent-bg,var(--tag-bg));color:var(--accent-ink,var(--tag-ink))}
+.ex-col.all-done .ex-st{border-color:var(--ok);background:var(--ok);color:#fff}
+.ex-col-bd{padding:0 13px 13px;border-top:1px solid var(--line)}
+
+/* Compact tool strip inside active exercise */
+.tool-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;padding:5px;background:var(--sub);border:1px solid var(--line);border-radius:9px}
+.tbtn{flex:1;min-width:68px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-height:32px;cursor:pointer;text-align:center;white-space:nowrap}
+.tbtn:hover{border-color:var(--accent,var(--blue))}
+.tbtn.on{border-color:var(--accent,var(--blue));background:var(--accent-bg,var(--tag-bg));color:var(--accent-ink,var(--tag-ink))}
+
+/* Set table column headers & one-hand quick stepper */
+.shead{display:flex;gap:8px;align-items:center;padding:6px 8px 2px;margin-top:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.shead .sh-s{min-width:44px}
+.shead .sh-w{width:86px;text-align:center}
+.shead .sh-r{width:86px;text-align:center}
+.shead .sh-rir{width:64px;text-align:center}
+.shead .sh-d{margin-left:auto;min-width:44px;text-align:center}
+.qstep{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--sub);border:1px solid var(--line);border-radius:9px;padding:6px 9px;margin-top:8px;font-size:12px}
+.qstep-g{display:inline-flex;align-items:center;gap:4px}
+.qstep-b{font:inherit;font-size:12.5px;font-weight:700;min-height:30px;padding:2px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.qstep-b:hover{border-color:var(--accent,var(--blue))}
+
+/* Focus/All pill & 5-subtab strip */
+.seg-pill{display:inline-flex;background:var(--sub);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg-pill button{font:inherit;font-size:12px;font-weight:600;background:none;border:0;color:var(--mut);padding:4px 9px;border-radius:6px;cursor:pointer}
+.seg-pill button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.subtabs5{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:var(--sub);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
+.subtabs5 button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;font-weight:600;padding:7px 2px;border-radius:7px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subtabs5 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
+/* Custom in-app confirm dialog */
+.dlg-ov{position:fixed;inset:0;z-index:40;background:rgba(9,14,22,.6);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg-ov.open{display:flex}
+.dlg-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:100%;max-width:410px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.dlg-box h3{margin:0 0 6px;font-size:17px}
+.dlg-box p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.dlg-act{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.b.danger{background:#DC2626;border-color:#DC2626;color:#fff}
+
+@media (max-width:420px){
+  .shead .sh-w,.shead .sh-r{width:76px}
+  .shead .sh-rir{width:54px}
+}
+
+@media (max-width:420px){.ob-grid2{grid-template-columns:1fr}}
+
+
+@media (max-width:420px){.nutr-ext{grid-template-columns:1fr}}
+
+@media (max-width:420px){.cyc-grid{grid-template-columns:1fr}}
+
+@media (max-width:420px){.nutr-grid3{grid-template-columns:1fr 1fr}.macro-box .v{font-size:14.5px}}
+
+@media (max-width:420px){.stp-btn{min-width:36px;font-size:11px;padding:3px 4px}.plt-btn{min-width:28px;padding:0 3px;font-size:12px}}
+
+@media (max-width:420px){input.rir{width:54px;padding:6px 2px}.nw-grid2{grid-template-columns:1fr}.mbtn{font-size:12px;padding:6px 6px}}
+
+@media (max-width:420px){input.n{width:76px;padding:7px 4px}.kpi .v{font-size:16px}nav button{font-size:10px}}
+
