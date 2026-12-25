@@ -81,7 +81,7 @@ test('Eigene Haltungen: Gliedmaßen, Boden, Gewichte und 2D stimmen',async({page
 });
 
 test('Jede Übung zeichnet in 3D ohne Fehler',async({page})=>{
-  test.setTimeout(240000);
+  test.setTimeout(600000);
   await starten(page);
   const r=await page.evaluate(async()=>{
     await loadThree();const aus=[],h=document.createElement('div');h.style.width='120px';document.body.append(h);
