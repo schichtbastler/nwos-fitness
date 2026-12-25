@@ -23,6 +23,11 @@ function wrapTables(root){
     if(t.offsetWidth>w.clientWidth+1){w.classList.add('wide');w.tabIndex=0}
   });
 }
+// Hinweis auf eine neue Version, nie während eines Trainings oder beim Bearbeiten
+function updHinweis(){
+  if(!updNeu||updWeg===updNeu||S2||D||wz||fdDraft)return '';
+  return `<div class="upd-ban" role="status"><span><b>Neue Version ${X(updNeu)} ist da</b><small>Deine Daten bleiben erhalten.</small></span><div><button type="button" class="b" data-a="updSpaeter">Später</button><button type="button" class="b p" data-a="updLaden">Jetzt laden</button></div></div>`;
+}
 function render(){
   clearTimeout(rTimer);clearTimeout(liveTimer);
   applyModeUi();
@@ -30,7 +35,7 @@ function render(){
   if(nw&&mainTab==='tr'&&!S2)mainTab='today';
   const inTr=nw&&mainTab==='tr'&&!!S2&&!(sub&&sub.e);
   document.body.classList.toggle('in-tr',inTr);
-  const bkN=bkNotice(),topBanners=(nw?'':bkN)+(nw&&(mainTab!=='today'||dashSub||fdNav.length)?'':postSummaryCard())+(inTr?'':fosterPromptBanner());
+  const bkN=bkNotice(),topBanners=updHinweis()+(nw?'':bkN)+(nw&&(mainTab!=='today'||dashSub||fdNav.length)?'':postSummaryCard())+(inTr?'':fosterPromptBanner());
   const tabs=nw?MAIN_TABS.filter(([k])=>k!=='tr'||S2):MAIN_TABS;
   $('nav').style.gridTemplateColumns=`repeat(${tabs.length},1fr)`;
   $('nav').innerHTML=tabs.map(([k,n])=>`<button data-a="navTab" data-i="${k}" class="${mainTab===k?'on':''}" aria-label="${n}">${NAV_ICO[k]}<span>${n}</span>${k==='tr'&&S2?'<span class="dot" title="Training aktiv"></span>':''}</button>`).join('');

@@ -1,4 +1,5 @@
 let appMode='nwos',mainTab='today',planSub='plans',progSub='log',moreSub='settings',nwT='nw_dash',nwPlanTab='lib',nwPlanDet=null,nwPlanF={goal:'',days:'',equip:'',q:''},nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''},nwGenPlan=null,nwCalc={w:80,r:8,rir:2,ex:'bank'},nwSimDeload=false,nwOpenWu={},nwRampDone={},nwAddOpen=false,nwAddQ='',pltOpen=null,noteOpen={},wlActive=false,chkDraft={sleep:4,joints:4,rhr:''},chkOpen=false,postSummary=null,mesoRepOpen=false,nwRelEx='',pwaSwState='checking',cockpitDay='',rmrCmpOpen=false,nwInfoTab='train',fibSort='port',glQ='',glCat='all',glLetter='',glFocusId='',glModal='',obOpen=false,obStep=1,obDraft=null;
+let updNeu='',updWeg='',updLetzt=0; // bereitliegende Version, weggetippte Version, letzte Suche
 let dashSub=false,dayPick=false,trMenu=false,trEdit=false,trMore=false,trFin=false;
 let dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false},fltOpen={nwPlan:false,nwEx:false,clPlan:false},sessFocusIdx=0,sessShowAll=false;
 try{const sm=localStorage.getItem('fp2_mode');if(sm==='nwos'||sm==='classic')appMode=sm}catch(x){}

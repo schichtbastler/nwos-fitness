@@ -50,7 +50,7 @@ presse:'Die Rückenlehne so einstellen, dass die Knie unten etwa 90 Grad beugen.
 pullover:'Das Kabel oben einstellen, Stange oder Seil verwenden und leicht vorgebeugt mit leicht gebeugten Armen stehen.',
 pushdownrev:'Das Kabel oben einstellen, die Stange im Untergriff mit den Handflächen nach oben greifen und die Ellbogen am Körper halten.',
 revfly:'Die Sitzhöhe so einstellen, dass die Griffe auf Schulterhöhe liegen. Die Brust liegt am Polster.',
-rudergeraet:'Die Füße fest in die Schlaufen stellen und den Dämpfer auf eine mittlere Stufe einstellen.',
+rudergeraet:'Die Füße fest in die Schlaufen stellen und den Dämpfer auf eine mittlere Stufe stellen, meist 3 bis 5. Das Band liegt über der breitesten Stelle des Fußes.',
 ruderm:'Die Sitzhöhe so einstellen, dass die Griffe auf Brusthöhe liegen. Das Brustpolster liegt eng am Oberkörper.',
 rudern:'Die Füße gegen die Platte stellen, die Knie leicht beugen und den Griff mit gestreckten Armen greifen.',
 rueckenmasch:'Den Drehpunkt der Maschine auf Höhe der Hüfte einstellen und die Beine fest unter dem Polster fixieren.',

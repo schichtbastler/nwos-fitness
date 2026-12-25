@@ -32,3 +32,14 @@
 .ux-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
 .ux-n{display:inline-flex;align-items:center;font-size:15px;color:var(--mut);white-space:nowrap;margin-right:-11px}
 .ux-n .t-ico svg{width:22px;height:22px}
+/* ---- Griff wählen, in der Karte mit der Animation ---- */
+.gw{margin:0 0 12px}.gw-l{display:flex;flex-wrap:wrap;gap:8px}
+.gw-l button{flex:1 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-knopf);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.gw-l button.on{background:var(--accent-bg);border-color:var(--accent-ink);color:var(--accent-ink);font-weight:600}
+.gw-h{margin:12px 0 4px;font-size:15px;line-height:1.45;color:var(--ink)}
+.gw-l button.on.f{background:var(--warn-bg);border-color:var(--warn-line);color:var(--ink)}
+.gw-h.f{background:var(--warn-bg);border-radius:var(--r-knopf);padding:10px 12px}
+/* ---- Typische Fehler unter der Animation ---- */
+.fe-w{margin:14px 0 4px}.fe-t{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.ani-w{position:relative}.ani-w.f #ani{outline:3px solid #D98A00;outline-offset:-1px;border-radius:10px}
+.ani-f{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:6px;background:#D98A00;color:#141414;font-size:15px;font-weight:700;pointer-events:none}

@@ -721,7 +721,7 @@ function make3D(host,P,view,G,id){
     }
   }
   const lineM=new T.LineBasicMaterial({color:0x8e9aab});
-  if((P.p==='h'||P.p==='f')&&!aniCAB&&!V3G[id])for(const k of 'lr'){
+  if((P.p==='h'||P.p==='f')&&!aniCAB&&!V3G[id]&&!V3Z[id])for(const k of 'lr'){
     const geo=new T.BufferGeometry().setFromPoints([V([0,0,0]),V([0,1,0])]),ln=new T.Line(geo,lineM);sc.add(ln);
     dyn.push(()=>{const w=Jn['w'+k],t=P.p==='h'?[w[0],175,w[2]]:[w[0]+50,w[1],w[2]];geo.setFromPoints([V(w),V(t)])});
   }
@@ -1011,6 +1011,7 @@ function make3D(host,P,view,G,id){
     else if(C.att==='sz'){const fr=[-1,-.62,-.3,.3,.62,1],of=[0,1.8,-1.8,-1.8,1.8,0],pt=i=>()=>{const u=un(R(),W()),h=Math.hypot(R()[0]-W()[0],R()[1]-W()[1],R()[2]-W()[2])/2+14,m=m3();return [m[0]+u[0]*fr[i]*h,m[1]+u[1]*fr[i]*h+of[i],m[2]+u[2]*fr[i]*h]};for(let i=0;i<5;i++)rod(1.35,steel,pt(i),pt(i+1));bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='lat'){rod(1.35,steel,()=>ext(W(),R(),8),()=>ext(R(),W(),8));for(const s of[0,1]){const A=()=>s?ext(R(),W(),8):ext(W(),R(),8);rod(1.35,steel,A,()=>{const d=dv(m3()),u=un(s?R():W(),s?W():R());return ad(ad(A(),d,-11),u,5)})}bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='v'){const ap=apex(16);rod(1.1,steel,W,ap);rod(1.1,steel,R,ap);for(const f of[W,R])rod(1.6,iron,()=>ad(f(),[1,0,0],-5),()=>ad(f(),[1,0,0],5));bl(2.4,iron,ap);cable(ap,pm)}
+    else if(C.att==='par'){const ap=apex(13);rod(1.35,steel,()=>ad(W(),dv(m3()),8),()=>ad(R(),dv(m3()),8));for(const f of[W,R]){rod(1.5,iron,()=>ad(f(),[0,1,0],-5),()=>ad(f(),[0,1,0],5));for(const y of[-5,5])rod(.9,steel,()=>ad(f(),[0,1,0],y),()=>ad(f(),dv(m3()),8))}bl(2.2,iron,()=>ad(m3(),dv(m3()),8));rod(1,steel,()=>ad(m3(),dv(m3()),8),ap);cable(ap,pm)}
     else if(C.att==='rope'){const ap=apex(10);rod(1.2,ropm,ap,()=>ext(W(),R(),3));rod(1.2,ropm,ap,()=>ext(R(),W(),3));bl(2.6,iron,()=>ext(W(),R(),3));bl(2.6,iron,()=>ext(R(),W(),3));bl(2.1,iron,ap);cable(ap,pm)}
     else if(C.att==='cuff'){const ring=sh(new T.Mesh(new T.TorusGeometry(4.4,1.2,10,22),iron));sc.add(ring);dyn.push(()=>{ring.position.copy(V(Jn.zr));ring.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),V(Jn.zr).sub(V(Jn.kr)).normalize())});bl(2.0,steel,()=>Jn.zr);cable(()=>Jn.zr,pm)}
     else{const lat=Math.abs(pm[2]-m0[2])>Math.abs(C.dx);(C.one?[R]:[W,R]).forEach((f,i)=>{const pp=C.sides&&!C.one?pls[i]:pm,ax=lat?[1,0,0]:[0,0,1],ap=()=>ad(f(),dv(f()),5);rod(1.4,iron,()=>ad(f(),ax,-5),()=>ad(f(),ax,5));rod(.95,steel,f,ap);bl(2.1,steel,ap);cable(ap,pp)})}
@@ -1267,7 +1268,7 @@ function make3D(host,P,view,G,id){
   const tx=(Math.min(...xs)+Math.max(...xs))/2+(P.k==='lpress'?12:(P.k==='lat'?14:0));
   const hochArm=P.k==='jack'||P.k==='wang'; // Hände über dem Kopf brauchen mehr Platz im Bild
   const ty=hochArm?80:Math.max(42,Math.min(92,(Math.min(...ys)+Math.max(...ys))/2+(P.k==='lat'?8:0)));
-  let az=view==='3dl'?0:view==='3df'?90:V3_BLICK[id]?V3_BLICK[id]:(P.v==='f'?64:P.k==='pend'?22:P.k==='trot'||P.k==='lrot'?28:(P.k==='lpress'?18:34));
+  let az=view==='3dl'?0:view==='3df'?90:(fehlerAktiv(id)||{}).az?fehlerAktiv(id).az:V3_BLICK[id]?V3_BLICK[id]:(P.v==='f'?64:P.k==='pend'?22:P.k==='trot'||P.k==='lrot'?28:(P.k==='lpress'?18:34));
   let el=view==='3ds'?(P.k==='lpress'?12:16):9;
   let dist=P.k==='lpress'?325:(P.k==='lat'?335:hochArm?352:P.k==='bird'?300:P.b==='quad'?270:308);
   let tAz=az,tEl=el,tDist=dist,lastT=0;
@@ -1281,7 +1282,7 @@ function make3D(host,P,view,G,id){
   };
   // Abstand so wählen, dass Kopf, Hände und Füße im Bild bleiben
   {
-    const pts=[0,.25,.5,.75,1].flatMap(q=>[0,1].flatMap(rp=>{const j=j3(P,q,G,id,rp,0);const frei=aniWT&&!J0.sack&&!V3_OHNE.has(id)?13:11,m=Array.isArray(j.g)?j.g:j.wl.map((v,i)=>(v+j.wr[i])/2);if(aniWT==='bb'&&(!NOH.has(P.k)||V3[id])&&!V3_OHNE.has(id))for(const z of[-50,50])j['s'+z]=[m[0],m[1],z];return [['hd',10],['wl',frei],['wr',frei],...(j.s50?[['s50',12],['s-50',12]]:[]),['zl',8],['zr',8],['pel',9]].flatMap(([n,r])=>[-1,1].flatMap(a=>[new T.Vector3(j[n][0]+a*r,j[n][1],j[n][2]),new T.Vector3(j[n][0],Math.max(0,j[n][1]+a*r),j[n][2])]))}));
+    const pts=(V3_RAHMEN[id]||[]).map(V).concat([0,.25,.5,.75,1].flatMap(q=>[0,1].flatMap(rp=>{const j=j3(P,q,G,id,rp,0);const frei=aniWT&&!J0.sack&&!V3_OHNE.has(id)?13:11,m=Array.isArray(j.g)?j.g:j.wl.map((v,i)=>(v+j.wr[i])/2);if(aniWT==='bb'&&(!NOH.has(P.k)||V3[id])&&!V3_OHNE.has(id))for(const z of[-50,50])j['s'+z]=[m[0],m[1],z];return [['hd',10],['wl',frei],['wr',frei],...(j.s50?[['s50',12],['s-50',12]]:[]),['zl',8],['zr',8],['pel',9]].flatMap(([n,r])=>[-1,1].flatMap(a=>[new T.Vector3(j[n][0]+a*r,j[n][1],j[n][2]),new T.Vector3(j[n][0],Math.max(0,j[n][1]+a*r),j[n][2])]))})));
     const weg=()=>{const p=new T.Vector3();cam.updateMatrixWorld();cam.updateProjectionMatrix();return Math.max(...pts.map(v=>{p.copy(v).project(cam);return Math.max(Math.abs(p.x),Math.abs(p.y))}))};
     cp(0);for(let i=0;i<14&&weg()>.96;i++){dist=tDist=dist*1.035;cp(0)}
   }
@@ -1354,6 +1355,7 @@ else if(h('rumpfdrehung'))c={...c,dz:-66,dx:0,att:'bar0'};
 else if(h('außenrotation'))c={...c,py:96,dx:0,dz:-60,one:true};
 else if(h('face pull'))c={...c,py:128,dx:74};
 else if(h('rudern'))c={...c,py:48,dx:78};
+const gv=griffVon(id);if(gv&&gv.att)c.att=gv.att;
 if(c.one&&['lat','bar','sz','rope'].includes(c.att))c.att='handle';return c}
 const MACH=new Set(['Maschine','Kabelzug','Multipresse','Laufband','Ergometer','Crosstrainer','Stepper','Liegeergometer','Indoorbike','Rudergerät']);
 function artOf(p){const q=p.days.flatMap(d=>d.ex.map(r=>ex(r[0])).filter(Boolean).map(e=>e.eq)),k=q.filter(e=>MACH.has(e)).length;return !q.length?'':k===q.length?'Maschinen':k===0?'Frei':'Gemischt'}

@@ -151,7 +151,8 @@ function j3Mob(P,e,rep,ph){
 }
 
 // Biomechanical 3D Skeleton & Kinematics Solver (v7: Real Machine & Cable Alignment)
-function j3(P,e,G,id,rep=0,ph=0){
+// Richtige Bewegung. Aufgerufen wird j3 aus 16b, das bei Bedarf einen typischen Fehler einbaut.
+function j3Richtig(P,e,G,id,rep=0,ph=0){
   if(V3[id]){ // eigene Haltung für diese Übung, siehe 16a
     const o=V3[id](e,rep,ph,G),g=(G&&G.k)||'';
     if(o.wristRollL==null)o.wristRollL=g==='U'?Math.PI:g==='N'?Math.PI/2:0;
@@ -219,8 +220,8 @@ function j3(P,e,G,id,rep=0,ph=0){
     const kl=[pel[0]+30.5,35.5,-8.6],kr=[pel[0]+30.5,35.5,8.6];
     const zl=[pel[0]+31.5,2.4,-8.6],zr=[pel[0]+31.5,2.4,8.6];
     const wide=gw>=30||id==='latzug';
-    const narrow=gw<=16||id==='latzugeng'||id==='latuntergriff';
-    const wz=wide?21.0:narrow?9.2:14.5;
+    const narrow=gw<=16||id==='latzugeng';
+    const wz=wide?22.5:narrow?9.2:14.5;
     const isOne=ONE_ARM_EX.has(id);
     // Smooth vertical pull from overhead stretch (y=118) down to upper chest (y=80)
     const wx=4.5+3.5*e,wy=118.0-37.5*e;
@@ -259,15 +260,17 @@ function j3(P,e,G,id,rep=0,ph=0){
       zl=[pel[0]+54.0,16.0,-9.0];zr=[pel[0]+54.0,16.0,9.0];
       fm='rowfoot';
     }
-    const wz=id==='seilrudern'?7.5+5.5*e:isMach?13.5:8.2;
-    const wy=id==='seilrudern'?nk[1]-6:pel[1]+17;
-    const wx=nk[0]+41.5-30.5*e;
+    const gk=(G&&G.gk)||'',breit=gk==='breit',unter=gk==='unter',seil=id==='seilrudern';
+    const wz=seil?7.5+5.5*e:breit?27:unter?13:gk==='mittel'||isMach?14.5:8.2;
+    const wy=seil?nk[1]-6:pel[1]+(breit?24:unter?14:17);
+    const wx=nk[0]+Math.min(41.5,Math.sqrt(43.4*43.4-(wz-SW)**2-(nk[1]-wy)**2))*(1-e)+(breit?14:11)*e;
     const wl=[wx,wy,-wz],wr=[wx,wy,wz];
-    const el=solveIK2(sl,wl,UA,FA,[sl[0]-20,sl[1]-14,-wz-10]);
-    const er=solveIK2(sr,wr,UA,FA,[sr[0]-20,sr[1]-14,wz+10]);
+    const po=breit?[-14,-2,34]:[-20,-14,10],roll=G&&G.k==='U'?Math.PI:G&&G.k==='O'?0:Math.PI/2;
+    const el=solveIK2(sl,wl,UA,FA,[sl[0]+po[0],sl[1]+po[1],-wz-po[2]]);
+    const er=solveIK2(sr,wr,UA,FA,[sr[0]+po[0],sr[1]+po[1],wz+po[2]]);
     const dx=nk[0]-pel[0],dy=nk[1]-pel[1],len=Math.hypot(dx,dy)||1;
     const sp=[(pel[0]+nk[0])/2+(dy/len)*1.4,(pel[1]+nk[1])/2-(dx/len)*1.4,0];
-    return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode:fm,e,stZ:8.8,twist:0,spineFlex:-0.14*e,scapRet:e*.95,wristRollL:Math.PI/2,wristRollR:-Math.PI/2,headNod:0,headTurn:0};
+    return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode:fm,e,stZ:8.8,twist:0,spineFlex:-0.14*e,scapRet:e*.95,wristRollL:roll,wristRollR:roll===Math.PI/2?-roll:roll,headNod:0,headTurn:0};
   }
 
   // D) BEINSTRECKER (lext) & BEINBEUGER (lcurl) — Exact knee-pivot machine kinematics!
@@ -376,14 +379,14 @@ function j3(P,e,G,id,rep=0,ph=0){
   }else if(k==='pull'||k==='hlr'||k==='hang'||k==='scap'||k==='arow'){
     const wide=gw>=30||id==='klimmbreit',sehr=id==='klimmbreit';
     const narrow=gw<=16||id==='klimmeng';
-    wz=sehr?27:wide?19.6:narrow?9.4:14.6;ez=sehr?20+4.6*e:wide?14.8+4.6*e:narrow?10.6+1.6*e:12.8+2.8*e;
+    wz=sehr?28:wide?19.6:narrow?9.4:14.6;ez=sehr?20+4.6*e:wide?14.8+4.6*e:narrow?10.6+1.6*e:12.8+2.8*e;
     scapRet=e*.9;
   }else if(k==='sqb'){
     wz=20.6;ez=17.8;scapRet=0.7;
   }else if(k==='ohp'||k==='ohps'||k==='thr'){
     wz=15.0;ez=14.4-1.6*e;
   }else if(k==='brow'||k==='rr'){
-    wz=13.6;ez=12.4+2.6*e;scapRet=e*.9;
+    const br=G&&G.gk==='breit';wz=br?25:13.6;ez=br?25+9*e:12.4+2.6*e;scapRet=e*.9;
   }else if(k==='fp'){
     wz=5.2+11.4*e;ez=9.5+11.0*e;scapRet=e*1.0;
   }else if(k==='skull'||k==='otri'){
@@ -557,5 +560,16 @@ function j3(P,e,G,id,rep=0,ph=0){
       for(let q=0;q<3;q++)El[q]=m[q];
     });
   }
+  if(id==='klimmbreit'){
+    // Sehr breiter Griff: Der Körper hängt höher, weil die Arme schräg nach außen gehen
+    const l=Math.hypot(wr[0]-sr[0],wr[2]-sr[2]),d=wr[1]-sr[1]-Math.sqrt(43.7*43.7-l*l);
+    if(d>0)new Set([pel,sp,nk,hd,sl,sr,hl,hr,kl,kr,zl,zr]).forEach(p=>{p[1]+=d});
+    [[sl,el,wl,-1],[sr,er,wr,1]].forEach(([S,E,W,q])=>solveIK2(S,W,UA,FA,[S[0]-4,S[1]-6-34*e,S[2]+q*(40-10*e)]).forEach((v,i)=>{E[i]=v}));
+  }
+  if(k==='brow'&&G&&G.gk==='breit')[[sl,el,wl,-1],[sr,er,wr,1]].forEach(([S,E,W,d])=>{
+    // Breiter Griff: Ellbogen wandern nach außen oben, die Stange zum unteren Brustkorb
+    W[0]+=13*e;W[1]+=6*e;const D=W.map((v,i)=>v-S[i]),l=Math.hypot(...D);if(l>43.6)D.forEach((v,i)=>{W[i]=S[i]+v*43.6/l});
+    solveIK2(S,W,UA,FA,[S[0]-8,S[1]+20*e-4,S[2]+d*(26+20*e)]).forEach((v,i)=>{E[i]=v});
+  });
   return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode,e,stZ,twist,spineFlex,scapRet,wristRollL,wristRollR,headNod,headTurn};
 }

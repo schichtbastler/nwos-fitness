@@ -199,10 +199,11 @@ case 'tab':{
 }
 case 'open':sub={p:i};mainTab='plan';planSub='plans';break;
 case 'exo':{
+  fehlerBild={};
   if(mainTab==='plan'&&planSub==='ex')uxLast=i;
   sub={e:i,from:mainTab,p:sub&&sub.p,y:sub&&sub.e?sub.y:window.scrollY};render();window.scrollTo(0,0);return;
 }
-case 'uxNav':{if(sub&&sub.e){sub.e=i;uxLast=i;render();window.scrollTo(0,0)}return}
+case 'uxNav':{fehlerBild={};if(sub&&sub.e){sub.e=i;uxLast=i;render();window.scrollTo(0,0)}return}
 case 'uxG':{nwExF.g=i;render();const c=document.querySelector('#uxChips .on');if(c)c.scrollIntoView({block:'nearest',inline:'center'});return}
 case 'exAll':{mainTab='plan';planSub='ex';sub=null;nwPlanDet=null;wz=null;cat=false;dashSub=false;uxLast='';render();window.scrollTo(0,0);return}
 case 'back':{
@@ -296,7 +297,7 @@ case 'favE':tg(S.favE,i);save();break;
 case 'arch':tg(S.arch,i);save();break;
 case 'wz':wz={s:1,lv:0,n:0,a:''};break;
 case 'cat':cat=!cat;break;
-case 'ani':if(S2.wu)S2.wu.ani=null;S2.ani=S2.ani===+i?null:+i;break;
+case 'ani':fehlerBild={};if(S2.wu)S2.wu.ani=null;S2.ani=S2.ani===+i?null:+i;break;
 case 'wuDone':{
   if(!S2||!S2.wu||!S2.wu.items[+i])return;
   const it=S2.wu.items[+i];it.d=it.d?0:1;
@@ -473,6 +474,14 @@ case 'fibSort':{fibSort=['port','100g','si'].includes(i)?i:'port';break}
 case 'goNutrGuide':{mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;break}
 case 'nutrDayTog':{cockpitDay=nutrTodayIsTrain()?'rest':'train';break}
 case 'fd':{if(foodAct(i))return;break}
+case 'fehlerW':{const [id,k]=i.split(':');fehlerBild=k&&FE[k]?{id,k}:{};break}
+case 'griffW':{
+  const v=GRIFF_FAM.flat().find(v=>v.ex+':'+(v.k||'')===i);if(!v)return;
+  fehlerBild={};
+  if(v.k){S.grf={...S.grf,[v.ex]:v.k};save()}
+  if(sub&&sub.e&&sub.e!==v.ex){sub.e=v.ex;if(uxOffen())uxLast=v.ex}
+  break;
+}
 case 'descMode':S.nw.descMode=i==='focus'?'focus':'steps';save();break;
 case 'goNutr':{
   fdNav=[];
@@ -482,12 +491,14 @@ case 'goNutr':{
   return;
 }
 case 'nwRelPick':{nwRelEx=i;break}
-case 'pwaSync':{
-  if(!('serviceWorker' in navigator)){toast('Service Worker wird von diesem Browser nicht unterstützt');return}
-  if(location.protocol==='file:'){pwaSwState='file';toast('Bei direktem Datei-Öffnen (file://) ist kein Service Worker aktiv — nutze GitHub Pages oder lokalen Server.');break}
-  navigator.serviceWorker.getRegistration().then(reg=>{
-    if(reg){reg.update().then(()=>{pwaSwState='active';render();toast('Offline-Cache geprüft & aktuell!')}).catch(()=>toast('Offline — lokaler Cache aktiv'))}
-    else{navigator.serviceWorker.register('./sw.js').then(()=>{pwaSwState='active';render();toast('Offline-Service-Worker aktiviert!')}).catch(()=>{pwaSwState='file';render();toast('sw.js nicht gefunden (stelle sicher, dass sw.js im selben Ordner liegt)')})}
+case 'updLaden':{location.reload();return}
+case 'updSpaeter':{updWeg=updNeu;break}
+case 'updCheck':{
+  updWeg='';toast('Suche nach einer neuen Version …');
+  updSuchen(true).then(r=>{
+    render();
+    toast(r==='neu'?(S2?`Version ${updNeu} ist da. Du kannst sie nach dem Training laden.`:`Version ${updNeu} ist da. Tippe oben auf „Jetzt laden“.`):r==='aktuell'?'Du hast die neueste Version':r==='aus'?'Die Suche geht nur in der installierten App oder im Browser über das Internet':'Keine Verbindung. Versuch es später noch einmal.');
+    if(r==='neu'&&!S2)window.scrollTo(0,0);
   });
   return;
 }

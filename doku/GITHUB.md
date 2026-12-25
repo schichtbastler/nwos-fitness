@@ -17,13 +17,13 @@ Mit einem kostenlosen GitHub-Konto braucht Pages ein öffentliches Repository. D
 
 ## Danach bei jeder Änderung
 
-Datei ändern und speichern. GitHub prüft die App und veröffentlicht sie nur, wenn alle Tests bestehen. Das Handy lädt die neue Version beim nächsten Öffnen mit Internet.
+Datei ändern und speichern. GitHub prüft die App und veröffentlicht sie nur, wenn alle Tests bestehen. Die App sucht beim Öffnen und beim Zurückkehren nach einer neuen Version und zeigt dann „Neue Version ist da“. Das klappt nur, wenn die Versionsnummer gestiegen ist.
 
 ## Wenn etwas nicht klappt
 
 - **Rotes Kreuz unter „Actions“:** Ein Test ist fehlgeschlagen. Die alte Version bleibt online. Den Fehlertext an Claude oder Gemini geben.
 - **Fehler bei „veroeffentlichen“:** Meist ist Schritt 4 noch nicht erledigt. Danach den Ablauf öffnen und „Re-run jobs“ drücken.
-- **Alte Version auf dem Handy:** App ganz schließen und zweimal öffnen.
+- **Alte Version auf dem Handy:** unter „Mehr“ auf „Nach neuer Version suchen“ tippen. Bei Version 31.7 und älter: App ganz schließen und zweimal öffnen.
 
 ## Nie hochladen
 

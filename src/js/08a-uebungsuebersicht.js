@@ -24,7 +24,7 @@ function uxBild(id){
   if(UX_B[id])return UX_B[id];
   const e=ex(id);
   if(!ANI[id])return UX_B[id]=`<span class="ux-b mus">${mapSvg(e.p,e.s)}</span>`;
-  const P=patOf(id),G=gripOf(id),alt=[aniWT,aniCAB,aniMU];aniWT=G.wt;aniCAB=cabOf(id);aniMU=e;
+  const P=patOf(id),G=gripOf(id),alt=[aniWT,aniCAB,aniMU];fehlerBild={};aniWT=G.wt;aniCAB=cabOf(id);aniMU=e;
   const steh={hd:[0,117,0],pel:[0,64,0],kl:[0,33,-8],kr:[0,33,8],zl:[0,2,-8],zr:[0,2,8],wl:[2,62,-15],wr:[2,62,15]},
     weit=J=>Object.keys(steh).reduce((s,k)=>s+Math.hypot(...J[k].map((v,i)=>v-steh[k][i])),0);
   const A=j3(P,0,G,id,0,0),B=j3(P,1,G,id,0,1),J=UX_ENDE.has(id)||weit(A)<=weit(B)+4?B:A;[aniWT,aniCAB,aniMU]=alt;

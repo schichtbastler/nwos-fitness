@@ -107,6 +107,7 @@ function vMoreSettings(){
   <div class="c" id="kiVermerk" data-nolang="1">
     <h3>Über diese App</h3>
     <p class="m" style="margin:4px 0 0;font-size:13px">Version ${APP_VERSION}</p>
+    <div class="r"><button type="button" class="b s" data-a="updCheck">Nach neuer Version suchen</button></div>
     <p class="m" style="margin:8px 0 0;font-size:13px"><b>KI-Vermerk:</b> Der Programmcode dieser App wurde mit künstlicher Intelligenz erstellt, und zwar mit Gemini (Google) und Claude (Anthropic). Idee, Vorgaben und Auswahl stammen vom Projektinhaber.</p>
     <p class="m" style="margin:8px 0 0;font-size:13px">Auch Texte und Trainingsinhalte sind mit KI entstanden und können Fehler enthalten. Google und Anthropic sind nicht Anbieter dieser App.</p>
     <p class="m" style="margin:8px 0 0;font-size:13px">Die 3D-Darstellung nutzt Three.js (MIT-Lizenz).</p>

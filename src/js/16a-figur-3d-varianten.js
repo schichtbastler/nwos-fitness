@@ -1,7 +1,7 @@
 // Eigene Haltungen für einzelne Übungen. Steht eine Übung in V3, ersetzt sie das allgemeine Muster aus 16.
 // e: 0 = Anfang, 1 = Ende der ersten Phase. rep: Wiederholung (für Seitenwechsel).
 // Maße: x nach vorn, y nach oben, z zur rechten Seite. Rumpf 41, Oberschenkel 31, Unterschenkel 31, Oberarm 23, Unterarm 21.
-const {V3,V3_WT,V3_BLICK,patOf,drawV3,v3a,v3m,v3n}=(()=>{
+const {V3,V3_WT,V3_BLICK,V3_RAHMEN,patOf,drawV3,v3a,v3m,v3n}=(()=>{
 const V3={},V3_SW=11.8,V3_HW=6.9,V3_R=Math.PI/180;
 const v3n=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},v3x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
   v3a=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),v3m=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),v3w=t=>t*t*(3-2*t);
@@ -119,12 +119,28 @@ const haenge=(e,q)=>{const K=K3(e),a=K.mix(q.a0,q.a1)*V3_R,up=[-Math.cos(a),Math
   K.beide((s,d)=>{K.bein(s,[F[0],F[1],d*8],[1,.3,0]);K.fuss(s,(90-q.a0)*V3_R*.75,.1)});return K};
 const SA=[26,186],zumSeil=(K,s,d,t,ziel,pol)=>K.arm(s,schlinge(K,s,[SA[0],SA[1],d*7],t,ziel),pol);
 V3.ruderschlinge=e=>{const K=haenge(e,{fx:46,a0:36,a1:52});K.beide((s,d)=>{const S=K.o['s'+s];zumSeil(K,s,d,e,v3a(v3a(S,K.f,14),K.up,-9),v3a(v3a([0,0,d*.5],K.f,-1),K.up,-.6))});K.o.gd=Math.PI/2;K.o.scapRet=e;return K.o};
+V3.bandrudern=(e,rep,ph,G)=>{const gk=(G&&G.gk)||'eng',K=hocke(K3(e),.24,{w:12,v:14}),b=gk==='breit',u=gk==='unter';K.beide((s,d)=>{const S=K.o['s'+s],z=b?26:u?14:11,y=b?-19:u?-29:-25;K.arm(s,[S[0]+(Math.sqrt(43.2*43.2-(z-V3_SW)**2-y*y))*(1-e)+(b?13:7)*e,S[1]+y,d*z],b?[-.3,.1,d*1.6]:[-1,-.4,d*.35])});K.o.scapRet=e;return K.o};
+// Rücken nach unten unter einer tiefen Stange, die Brust geht zur Stange
+V3.australian=e=>{const K=haenge(e,{fx:62,a0:14.5,a1:31.5});K.beide((s,d)=>K.arm(s,[-31,72.5,d*17],v3a(v3a([0,0,d*.8],K.f,-1),K.up,-.5)));K.o.scapRet=e;return K.o};
 V3.slingfacepull=e=>{const K=haenge(e,{fx:46,a0:44,a1:60});K.beide((s,d)=>{const S=K.o['s'+s];zumSeil(K,s,d,e,v3a(v3a(v3a(S,K.f,13),K.up,11),[0,0,d],2),[0,.1,d])});K.o.scapRet=e;return K.o};
 V3.slingcurlarm=e=>{const K=haenge(e,{fx:46,a0:42,a1:58});K.beide((s,d)=>{const S=K.o['s'+s],u=v3n([SA[0]-S[0],SA[1]-S[1],0]);const w=K.mix(2,128)*V3_R,E=v3a(S,v3n(v3m(u,K.f,.35*e)),23),f=v3a(u.map(x=>x*Math.cos(w)),v3x(u,[0,0,1]).map(x=>-x),Math.sin(w));K.o['e'+s]=E;K.o['w'+s]=v3a(E,v3n(f),21)});K.o.wristRollL=K.o.wristRollR=Math.PI;return K.o};
 V3.slingtrizeps=e=>{const K=K3(e),a=K.mix(47,62)*V3_R,up=[Math.cos(a),Math.sin(a),0],F=[-46,zehHoehe(.6)];K.rumpf([F[0]+61.8*up[0],F[1]+61.8*up[1],0],{up});K.beide((s,d)=>{K.bein(s,[F[0],F[1],d*8],[1,0,0]);K.fuss(s,-.6,.05);
   const S=K.o['s'+s],E=v3a(S,v3n(v3a(v3a([0,0,d*.05],K.f,1),K.up,K.mix(.42,.05))),23);K.o['e'+s]=E;K.o['w'+s]=v3a(E,v3n(v3a(v3a([0,0,-d*.1],K.f,K.mix(-.15,1)),K.up,K.mix(1,.05))),21)});return K.o};
 V3.schulterblattzug=e=>{const K=K3(e),y=150;K.rumpf([K.mix(0,-2),K.mix(70,74.5),0],{v:K.mix(0,-5),kopf:K.mix(0,-8)});K.beide((s,d)=>{const S=K.o['s'+s]=[K.mix(0,-3.6),K.mix(116.5,114.5),d*V3_SW];K.arm(s,[0,y+8,d*16],[-1,0,d*.4]);K.o['w'+s][1]=K.o['w'+s][1];K.beinD(s,[.12,-1,0],[-.5,-.86,0]);K.fuss(s,-1.2,0)});K.o.scapRet=e;return K.o};
 V3.aufrechtrudern=e=>{const K=stehen(K3(e),{});K.beide((s,d)=>{K.arm(s,[K.mix(9,10.5),K.mix(62.5,91),d*11],[.1,.7*e,d])});return K.o};
+
+// Rudergerät: Beine, Oberkörper und Arme laufen nacheinander. gk zeigt auf Wunsch typische Fehler.
+V3.rudergeraet=(e,rep,ph,G)=>{const m=(G&&G.gk)||'richtig',K=K3(e),zurueck=ph>=2;
+  let B=v3k(e,[[0,0],[.6,1],[1,1]]),L=v3k(e,[[0,0],[.35,0],[.85,1],[1,1]]),A=v3k(e,[[0,0],[.62,0],[1,1]]),v0=27,v1=-17,rund=.15;
+  if(m==='arme'){A=v3k(e,[[0,0],[.4,1],[1,1]]);B=v3k(e,[[0,0],[.25,0],[.9,1],[1,1]]);L=v3k(e,[[0,0],[.1,0],[.6,1],[1,1]])}
+  if(m==='sitz'){B=v3k(e,[[0,0],[.42,1],[1,1]]);L=v3k(e,[[0,0],[.4,-.5],[.85,1],[1,1]]);A=v3k(e,[[0,0],[.7,0],[1,1]]);rund=.9*(1-L)}
+  if(m==='lehne'){v1=-48;L=v3k(e,[[0,0],[.3,0],[.95,1],[1,1]]);rund=.6*L}
+  if(m==='knie'&&zurueck){B=v3k(e,[[0,0],[.35,0],[1,1]]);A=v3k(e,[[0,0],[.3,1],[1,1]]);L=v3k(e,[[0,0],[.5,1],[1,1]])}
+  K.rumpf([15.5-34.5*B,27,0],{v:v0+(v1-v0)*L,kopf:-(v0+(v1-v0)*L)*.45,rund});
+  K.beide((s,d)=>{K.bein(s,[40,15,d*8],[.3,1,d*.12]);K.fuss(s,.78-.28*(1-B),.05);
+    const S=K.o['s'+s],y=50,ueber=m==='knie'&&zurueck?11*Math.sin(Math.PI*Math.min(1,Math.max(0,(1-B)*1.1)))*A:0,g=[S[0]+Math.sqrt(43.3*43.3-(S[1]-y)**2-4),y,d*10],z=m==='lehne'?[K.o.nk[0]+15,K.o.nk[1]-6,d*10]:v3a(v3a(K.o.nk,K.f,14.5),K.up,-18).map((x,i)=>i===2?d*10:x);
+    K.arm(s,v3a(v3m(g,z,A),[0,ueber,0]),[-.7,-.75,d*.5])});
+  K.o.scapRet=A;return K.o};
 
 // ---------- Schultern und Arme ----------
 const kurzArm=(K,s)=>{const d=sr(s),S=K.o['s'+s];K.arm(s,[S[0]+2,S[1]-42.5,S[2]+d*3],[-1,0,d*.3])};
@@ -284,7 +300,9 @@ V3.khseitbeuge=e=>{const K=stehen(K3(e),{});const p=K.o.pel;K.rumpf(p,{s:K.mix(0
 V3.schlitten=(e,rep)=>{const K=K3(e),a=33*V3_R;K.rumpf([-18,48,0],{up:[Math.cos(a),Math.sin(a),0],kopf:-12});K.beide((s,d)=>{const t=s==='r'?e:1-e,l=5*Math.sin(Math.PI*e)*(s==='r'?1:0);K.bein(s,[-66+40*t,zehHoehe(.85)+l*(s==='r'?1:0),d*8],[1,-.35,0]);K.fuss(s,-.85,0);K.arm(s,[56,64,d*15],[-.3,-1,d*.3])});return K.o};
 
 // ---------- Beschriftung, Tempo und Ablauf, wo das Grundmuster nicht passt ----------
+PAT.ergo={...PAT.row,k:'ergo',sc:0};ANI.rudergeraet='ergo';
 const V3_ABLAUF={
+  rudergeraet:{t:[.9,.12,1.9,.12],l:['Durchziehen','Vorrollen'],c:null,tx:'Der Zug ist kräftig, der Weg nach vorn dauert etwa doppelt so lange. '},
   brustpresse:{l:['Zurück','Drücken']},schraegmasch:{l:['Zurück','Drücken']},ballseitstuetz:{t:[.5,20,.5,0]},
   copenhagen:{t:[1,15,1,.5],l:['Hüfte heben','Senken'],c:null},seitstuetzhub:{t:[1.2,.4,1.6,.3],l:['Heben','Senken'],c:0},stuetzhueft:{t:[1.2,.1,1.2,.1],l:['Rechts','Links'],c:null},
   bodysaw:{t:[1.5,.3,1.5,.3],l:['Zurück','Vor'],c:1},reverseplank:{t:[1,15,1,.5],l:['Hüfte heben','Absenken'],c:null},krebsgang:{t:[.7,.1,.7,.1],l:['Schritt','Schritt'],c:null},
@@ -301,13 +319,14 @@ const V3_ABLAUF={
 const V3_PAT={};
 Object.keys(V3_ABLAUF).forEach(id=>{const {b_,...q}=V3_ABLAUF[id],alt=PAT[ANI[id]];if(alt)V3_PAT[id]={...alt,...(b_?{k:b_,b:PAT[b_].b,p:PAT[b_].p,v:undefined}:{}),...q}});
 const V3_WT={ballbank:'db',multipresse:'bb',multibank:'bb'}; // Gewicht, das nicht im Gerätenamen steckt
-const V3_BLICK={clamshell:24,seitbeinheben:20}; // Kamerawinkel
+const V3_RAHMEN={rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
+const V3_BLICK={rudergeraet:50,clamshell:24,seitbeinheben:20}; // Kamerawinkel
 const patOf=id=>V3_PAT[id]||PAT[ANI[id]];
 // Einfache 2D-Zeichnung aus denselben Haltungen (Seitenansicht, leicht von vorn)
 function drawV3(id,e,P,G){
-  const J=V3[id](e,0,0,G),q=a=>[100+a[0]*.94+a[2]*.36,150-a[1]*.92+a[2]*.16],m=[J.pel,J.nk,J.hd,J.wl,J.wr,J.zl,J.zr].map(q),xs=m.map(p=>p[0]),ver=100-(Math.min(...xs)+Math.max(...xs))/2,p=k=>{const a=q(J[k]);return [a[0]+ver,a[1]]};
+  const J=j3(P,e,G,id,0,0),q=a=>[100+a[0]*.94+a[2]*.36,150-a[1]*.92+a[2]*.16],m=[J.pel,J.nk,J.hd,J.wl,J.wr,J.zl,J.zr].map(q),xs=m.map(p=>p[0]),ver=100-(Math.min(...xs)+Math.max(...xs))/2,p=k=>{const a=q(J[k]);return [a[0]+ver,a[1]]};
   const hint='#8493A8',vorn='#0F1B2D',bein=(s,c)=>LN(p('h'+s),p('k'+s),c,9)+LN(p('k'+s),p('z'+s),c,8),arm=(s,c)=>LN(p('s'+s),p('e'+s),c,7)+LN(p('e'+s),p('w'+s),c,6);
   return `<svg viewBox="0 -8 200 170" class="mm" role="img" aria-label="Bewegungsanimation">${LN([10,154],[190,154],'#CBD3DD',3)}${arm('l',hint)+bein('l',hint)}${LN(p('pel'),p('nk'),'#1E78FF',15)+LN(p('sl'),p('sr'),'#1E78FF',8)}${CI(p('hd'),9.5,vorn)}${bein('r',vorn)+arm('r',vorn)}</svg>`;
 }
-return {V3,V3_WT,V3_BLICK,patOf,drawV3,v3a,v3m,v3n};
+return {V3,V3_WT,V3_BLICK,V3_RAHMEN,patOf,drawV3,v3a,v3m,v3n};
 })();

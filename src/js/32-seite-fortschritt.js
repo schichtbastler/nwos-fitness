@@ -115,7 +115,7 @@ function pwaStatusCard(){
     <p class="m" style="margin:4px 0 6px;font-size:12.5px">Für 100 % Offline-Betrieb im Keller-Gym (inkl. 3D-Engine ohne Netz) nutze das PWA-Bündel (<code>index.html</code> + <code>sw.js</code> + <code>three.min.js</code> + <code>manifest.json</code>) auf GitHub Pages oder einem lokalen Server.</p>
     <div><span class="tag">Service Worker: ${swTxt}</span><span class="tag">3D-Engine: ${threeTxt}</span><span class="tag">Speicher: lokal (localStorage)</span></div>
     <div class="r">
-      <button class="b s" data-a="pwaSync">Offline-Cache prüfen</button>
+      <button class="b s" data-a="updCheck">Nach neuer Version suchen</button>
       ${S.log.length?'<button class="b s p" data-a="expWkCsv">Wochen-CSV (NWOS)</button>':''}
     </div>
   </div>`;

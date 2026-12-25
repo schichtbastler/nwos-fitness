@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fitness Planer 31.7.0
+  Fitness Planer 31.9.0
   KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
   mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
   Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
@@ -323,6 +323,7 @@ body.has-tm #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
 .acc-bd{padding:0 14px 13px;border-top:1px solid var(--line)}
 
 /* Collapsible filter bar */
+.upd-ban{background:var(--sub);border-radius:12px;padding:14px 16px;margin:4px 0 16px;font-size:16px}.upd-ban small{display:block;font-size:14px;color:var(--mut);margin-top:2px}.upd-ban div{display:flex;gap:8px;margin-top:12px}.upd-ban .b{flex:1;min-height:44px}
 .flt-bar{display:flex;gap:7px;align-items:center;margin-bottom:10px}
 .flt-bar input[type="search"]{flex:1;min-width:0;min-height:40px}
 .flt-btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:40px;padding:0 12px;font-size:13.5px}
@@ -725,6 +726,17 @@ body.in-tr .autoreg-up,body.in-tr .autoreg-dn{border:0;border-radius:var(--r-fla
 .ux-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
 .ux-n{display:inline-flex;align-items:center;font-size:15px;color:var(--mut);white-space:nowrap;margin-right:-11px}
 .ux-n .t-ico svg{width:22px;height:22px}
+/* ---- Griff wählen, in der Karte mit der Animation ---- */
+.gw{margin:0 0 12px}.gw-l{display:flex;flex-wrap:wrap;gap:8px}
+.gw-l button{flex:1 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-knopf);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.gw-l button.on{background:var(--accent-bg);border-color:var(--accent-ink);color:var(--accent-ink);font-weight:600}
+.gw-h{margin:12px 0 4px;font-size:15px;line-height:1.45;color:var(--ink)}
+.gw-l button.on.f{background:var(--warn-bg);border-color:var(--warn-line);color:var(--ink)}
+.gw-h.f{background:var(--warn-bg);border-radius:var(--r-knopf);padding:10px 12px}
+/* ---- Typische Fehler unter der Animation ---- */
+.fe-w{margin:14px 0 4px}.fe-t{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.ani-w{position:relative}.ani-w.f #ani{outline:3px solid #D98A00;outline-offset:-1px;border-radius:10px}
+.ani-f{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:6px;background:#D98A00;color:#141414;font-size:15px;font-weight:700;pointer-events:none}
 </style></head><body>
 <header><div class="hd-top"><div class="hd-brand"><span id="hdTitle">Fitness Planer</span><span class="hd-badge" id="hdBadge">Smart</span></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn norm" id="langBtn" data-a="langTog" aria-label="Sprach-Level wechseln" title="Zwischen normaler Sprache und Fachsprache wechseln">Normal</button><button class="th-btn" data-a="goGloss" aria-label="Begriffs-Bibliothek öffnen" title="Begriffs-Bibliothek (Glossar)"><svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button><button class="th-btn" id="thBtn" data-a="theme" aria-label="Design wechseln" title="Hell / Dunkel wechseln"><svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header><nav></nav><div id="sysNote" role="alert"></div><main></main><div id="toast" role="status" aria-live="polite"></div>
 <div id="glossModal" class="gl-ov" role="dialog" aria-modal="true" aria-label="Begriffserklärung"></div>
@@ -734,7 +746,7 @@ body.in-tr .autoreg-up,body.in-tr .autoreg-dn{border:0;border-radius:var(--r-fla
 <div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
 <script>
 // Wird beim Bauen aus package.json eingesetzt
-const APP_VERSION='31.7.0';
+const APP_VERSION='31.9.0';
 const MN={schulter:'Schultern',brust:'Brust',bizeps:'Bizeps',trizeps:'Trizeps',unterarm:'Unterarme',bauch:'Bauch',ruecken:'Oberer Rücken',lat:'Latissimus',uruecken:'Unterer Rücken',gesaess:'Gesäß',quad:'Oberschenkel vorn',beuger:'Oberschenkel hinten',waden:'Waden',nacken:'Nacken',hueftbeuger:'Hüftbeuger',adduktor:'Adduktoren'};
 const M=[['schulter',20,30,7,6,'fb'],['brust',9,38,9,7,'f'],['bizeps',25,46,4.5,9,'f'],['trizeps',25,46,4.5,9,'b'],['unterarm',28,64,4,9,'fb'],['bauch',6,60,6,11,'f'],['ruecken',8,34,9,8,'b'],['lat',13,48,6,10,'b'],['uruecken',4,64,4,6,'b'],['gesaess',8,80,9,7,'b'],['quad',9,94,7,14,'f'],['beuger',9,94,7,14,'b'],['waden',9,116,5,9,'fb'],['nacken',0,21,5,4,'fb'],['hueftbeuger',8,74,5,5,'f'],['adduktor',4,90,3.5,9,'f']];
 const TIPS={
@@ -785,7 +797,7 @@ presse:'Die Rückenlehne so einstellen, dass die Knie unten etwa 90 Grad beugen.
 pullover:'Das Kabel oben einstellen, Stange oder Seil verwenden und leicht vorgebeugt mit leicht gebeugten Armen stehen.',
 pushdownrev:'Das Kabel oben einstellen, die Stange im Untergriff mit den Handflächen nach oben greifen und die Ellbogen am Körper halten.',
 revfly:'Die Sitzhöhe so einstellen, dass die Griffe auf Schulterhöhe liegen. Die Brust liegt am Polster.',
-rudergeraet:'Die Füße fest in die Schlaufen stellen und den Dämpfer auf eine mittlere Stufe einstellen.',
+rudergeraet:'Die Füße fest in die Schlaufen stellen und den Dämpfer auf eine mittlere Stufe stellen, meist 3 bis 5. Das Band liegt über der breitesten Stelle des Fußes.',
 ruderm:'Die Sitzhöhe so einstellen, dass die Griffe auf Brusthöhe liegen. Das Brustpolster liegt eng am Oberkörper.',
 rudern:'Die Füße gegen die Platte stellen, die Knie leicht beugen und den Griff mit gestreckten Armen greifen.',
 rueckenmasch:'Den Drehpunkt der Maschine auf Höhe der Hüfte einstellen und die Beine fest unter dem Polster fixieren.',
@@ -1288,12 +1300,12 @@ const cus=A(o.cus).filter(p=>p&&Array.isArray(p.days)).map(p=>{
 }).filter(p=>p.days.length);
 const mapId=x=>idMap[x]||x;
 const readiness=A(o.readiness).filter(x=>x&&isDate(x.date)).map(x=>({date:x.date,sleep:Math.max(1,Math.min(5,+x.sleep||3)),joints:Math.max(1,Math.min(5,+x.joints||4)),rhr:x.rhr&&isFinite(+x.rhr)&&+x.rhr>=30&&+x.rhr<=140?Math.round(+x.rhr):0})).slice(-60);
-const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
+const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),grf:Object.fromEntries(Object.entries(o.grf&&typeof o.grf==='object'&&!Array.isArray(o.grf)?o.grf:{}).filter(([k,v])=>has(k)&&/^[a-z]{2,10}$/.test(v))),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
 log:A(o.log).filter(e=>e&&isDate(e.date)&&Array.isArray(e.ss)).map(e=>({id:nid(e.id,e.date),date:e.date,pn:T1(e.pn,200),dn:T1(e.dn,200),ss:e.ss.filter(x=>x&&has(x.ex)).map(x=>({ex:x.ex,w:num(x.w,0,2000),r:num(x.r,0,9999),...(x.rir!=null&&x.rir!==''&&isFinite(+x.rir)?{rir:num(x.rir,0,10)}:{}),...(x.tp==='D'||x.tp==='R'?{tp:x.tp}:{})})),...(e.sRPE!=null&&isFinite(+e.sRPE)?{sRPE:num(e.sRPE,0,10)}:{}),...(e.durMin!=null&&isFinite(+e.durMin)?{durMin:num(e.durMin,0,1440)}:{}),...(e.mode?{mode:e.mode==='nwos'?'nwos':'classic'}:{}),...(e.deload?{deload:true}:{}),...(e.mesoW?{mesoW:num(e.mesoW,1,6)}:{}),...(e.warmup?{warmup:true}:{}),...(typeof e.pid==='string'&&Number.isInteger(e.di)?{pid:mapId(T1(e.pid,200)),di:num(e.di,0,50)}:{})})),
 body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:+b.kg})),
 cus,
 nw:cleanNw(o.nw)};r.nw.activePlanId=mapId(r.nw.activePlanId);return r}
-let S={fav:[],favE:[],cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
+let S={fav:[],favE:[],grf:{},cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
 // Laden: Unlesbare Daten werden gesichert statt überschrieben (S7)
 let loadErrRaw=null,saveBlocked=false,saveErr=false,lastRaw='';
 const DEFEKT='fp2_defekt_';
@@ -1496,6 +1508,7 @@ function closeDlg(confirmed){
   syncHist();
 }
 let appMode='nwos',mainTab='today',planSub='plans',progSub='log',moreSub='settings',nwT='nw_dash',nwPlanTab='lib',nwPlanDet=null,nwPlanF={goal:'',days:'',equip:'',q:''},nwExF={pat:'',m:'',q:'',safe:'',lat:'',rom:'',g:'',eq:''},nwGenPlan=null,nwCalc={w:80,r:8,rir:2,ex:'bank'},nwSimDeload=false,nwOpenWu={},nwRampDone={},nwAddOpen=false,nwAddQ='',pltOpen=null,noteOpen={},wlActive=false,chkDraft={sleep:4,joints:4,rhr:''},chkOpen=false,postSummary=null,mesoRepOpen=false,nwRelEx='',pwaSwState='checking',cockpitDay='',rmrCmpOpen=false,nwInfoTab='train',fibSort='port',glQ='',glCat='all',glLetter='',glFocusId='',glModal='',obOpen=false,obStep=1,obDraft=null;
+let updNeu='',updWeg='',updLetzt=0; // bereitliegende Version, weggetippte Version, letzte Suche
 let dashSub=false,dayPick=false,trMenu=false,trEdit=false,trMore=false,trFin=false;
 let dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false},fltOpen={nwPlan:false,nwEx:false,clPlan:false},sessFocusIdx=0,sessShowAll=false;
 try{const sm=localStorage.getItem('fp2_mode');if(sm==='nwos'||sm==='classic')appMode=sm}catch(x){}
@@ -1694,6 +1707,7 @@ function vMoreSettings(){
   <div class="c" id="kiVermerk" data-nolang="1">
     <h3>Über diese App</h3>
     <p class="m" style="margin:4px 0 0;font-size:13px">Version ${APP_VERSION}</p>
+    <div class="r"><button type="button" class="b s" data-a="updCheck">Nach neuer Version suchen</button></div>
     <p class="m" style="margin:8px 0 0;font-size:13px"><b>KI-Vermerk:</b> Der Programmcode dieser App wurde mit künstlicher Intelligenz erstellt, und zwar mit Gemini (Google) und Claude (Anthropic). Idee, Vorgaben und Auswahl stammen vom Projektinhaber.</p>
     <p class="m" style="margin:8px 0 0;font-size:13px">Auch Texte und Trainingsinhalte sind mit KI entstanden und können Fehler enthalten. Google und Anthropic sind nicht Anbieter dieser App.</p>
     <p class="m" style="margin:8px 0 0;font-size:13px">Die 3D-Darstellung nutzt Three.js (MIT-Lizenz).</p>
@@ -1754,6 +1768,11 @@ function wrapTables(root){
     if(t.offsetWidth>w.clientWidth+1){w.classList.add('wide');w.tabIndex=0}
   });
 }
+// Hinweis auf eine neue Version, nie während eines Trainings oder beim Bearbeiten
+function updHinweis(){
+  if(!updNeu||updWeg===updNeu||S2||D||wz||fdDraft)return '';
+  return `<div class="upd-ban" role="status"><span><b>Neue Version ${X(updNeu)} ist da</b><small>Deine Daten bleiben erhalten.</small></span><div><button type="button" class="b" data-a="updSpaeter">Später</button><button type="button" class="b p" data-a="updLaden">Jetzt laden</button></div></div>`;
+}
 function render(){
   clearTimeout(rTimer);clearTimeout(liveTimer);
   applyModeUi();
@@ -1761,7 +1780,7 @@ function render(){
   if(nw&&mainTab==='tr'&&!S2)mainTab='today';
   const inTr=nw&&mainTab==='tr'&&!!S2&&!(sub&&sub.e);
   document.body.classList.toggle('in-tr',inTr);
-  const bkN=bkNotice(),topBanners=(nw?'':bkN)+(nw&&(mainTab!=='today'||dashSub||fdNav.length)?'':postSummaryCard())+(inTr?'':fosterPromptBanner());
+  const bkN=bkNotice(),topBanners=updHinweis()+(nw?'':bkN)+(nw&&(mainTab!=='today'||dashSub||fdNav.length)?'':postSummaryCard())+(inTr?'':fosterPromptBanner());
   const tabs=nw?MAIN_TABS.filter(([k])=>k!=='tr'||S2):MAIN_TABS;
   $('nav').style.gridTemplateColumns=`repeat(${tabs.length},1fr)`;
   $('nav').innerHTML=tabs.map(([k,n])=>`<button data-a="navTab" data-i="${k}" class="${mainTab===k?'on':''}" aria-label="${n}">${NAV_ICO[k]}<span>${n}</span>${k==='tr'&&S2?'<span class="dot" title="Training aktiv"></span>':''}</button>`).join('');
@@ -1822,7 +1841,7 @@ function uxBild(id){
   if(UX_B[id])return UX_B[id];
   const e=ex(id);
   if(!ANI[id])return UX_B[id]=`<span class="ux-b mus">${mapSvg(e.p,e.s)}</span>`;
-  const P=patOf(id),G=gripOf(id),alt=[aniWT,aniCAB,aniMU];aniWT=G.wt;aniCAB=cabOf(id);aniMU=e;
+  const P=patOf(id),G=gripOf(id),alt=[aniWT,aniCAB,aniMU];fehlerBild={};aniWT=G.wt;aniCAB=cabOf(id);aniMU=e;
   const steh={hd:[0,117,0],pel:[0,64,0],kl:[0,33,-8],kr:[0,33,8],zl:[0,2,-8],zr:[0,2,8],wl:[2,62,-15],wr:[2,62,15]},
     weit=J=>Object.keys(steh).reduce((s,k)=>s+Math.hypot(...J[k].map((v,i)=>v-steh[k][i])),0);
   const A=j3(P,0,G,id,0,0),B=j3(P,1,G,id,0,1),J=UX_ENDE.has(id)||weit(A)<=weit(B)+4?B:A;[aniWT,aniCAB,aniMU]=alt;
@@ -2289,7 +2308,8 @@ if(w){if(h('diamant'))w='sehr eng (Raute)';else if(h('enges','enger'))w='eng';el
 if(h('sumo'))s='breit, Zehen nach außen';
 const nw=t=>!t?0:/sehr eng/.test(t)?9:/^eng/.test(t)?15:/etwas breiter/.test(t)?32:/^breit/.test(t)?46:24,ns=t=>!t?0:/^hüft/.test(t)?14:/etwas breiter/.test(t)?32:/^breit/.test(t)?40:24;
 {const o=GOV[id];if(o){if(o.g)g=o.g;if(o.w)w=o.w;if(o.s)s=o.s}}
-return {wt:V3_WT[id]||({Kurzhanteln:'db',Kurzhantel:'db1',Langhantel:'bb',Kettlebell:'kb','SZ-Stange':'sz',Medizinball:'ball',Sandbag:'ball'})[e.eq]||'',g,w,s,k:g?(/^Unter/.test(g)?'U':/^Neutral/.test(g)?'N':/^Kreuz/.test(g)?'K':/^Hand/.test(g)?'H':/^Ober/.test(g)?'O':''):'',gw:nw(w),sw:ns(s)}}
+const gv=griffVon(id);if(gv){if(gv.g)g=gv.g;if(gv.w)w=gv.w}
+return {wt:V3_WT[id]||({Kurzhanteln:'db',Kurzhantel:'db1',Langhantel:'bb',Kettlebell:'kb','SZ-Stange':'sz',Medizinball:'ball',Sandbag:'ball'})[e.eq]||'',g,w,s,k:g?(/^Unter/.test(g)?'U':/^Neutral/.test(g)?'N':/^Kreuz/.test(g)?'K':/^Hand/.test(g)?'H':/^Ober/.test(g)?'O':''):'',gw:nw(w),sw:ns(s),gk:gv&&gv.k||''}}
 function setupSvg(G){if(!G.gw&&!G.sw)return '';let g='';
 if(G.gw){g+=LN([40,16],[160,16],'#9AA6B5',3)+LN([76,6],[76,26],'#CBD3DD',2)+LN([124,6],[124,26],'#CBD3DD',2);[-1,1].forEach(d=>{g+=CI([100+d*G.gw,16],7,'#fff','stroke="#1E78FF" stroke-width="2"')+`<text x="${100+d*G.gw}" y="18.5" font-size="7" font-weight="700" text-anchor="middle" fill="#1E78FF">${G.k||''}</text>`});g+=`<text x="4" y="19" font-size="7" fill="#5F6B7A">Griff</text>`}
 if(G.sw){g+=LN([76,38],[76,58],'#CBD3DD',2)+LN([124,38],[124,58],'#CBD3DD',2);[-1,1].forEach(d=>{const x=100+d*G.sw;g+=`<ellipse cx="${x}" cy="48" rx="5" ry="9" fill="#0F1B2D"/>`+LN([x,40],[x+d*7,35],'#1E78FF',2.5)});g+=`<text x="4" y="51" font-size="7" fill="#5F6B7A">Stand</text>`}
@@ -2307,15 +2327,15 @@ if(aniV!=='2d'&&GL3){
 const fr=ts=>{const el=document.getElementById('ani');if(!el){aniRaf=0;return}
 if(aniLast&&!aniP)aniK+=(ts-aniLast)/1000/aniS;aniLast=ts;const c=aniK%tot,rep=Math.floor(aniK/tot);let e,l,r,ph=0;
 const ease2=P.lin?x=>x:easeBio;if(c<T[0]){e=ease2(c/T[0],kd0);l=P.l[0]+(kn[0]?' · '+kn[0]:'');r=T[0]-c;ph=0}else if(c<T[0]+T[1]){e=1;l='Halten';r=T[0]+T[1]-c;ph=1}else if(c<T[0]+T[1]+T[2]){e=1-ease2((c-T[0]-T[1])/T[2],kd2);l=P.l[1]+(kn[1]?' · '+kn[1]:'');r=T[0]+T[1]+T[2]-c;ph=2}else{e=0;l='Halten';r=tot-c;ph=3}
-if(r3)r3.set(e,ts/1000,rep,ph);else el.innerHTML=V3[id]?drawV3(id,e,P,G):(P.v?drawF:draw)(P,e,G);const x=document.getElementById('aniX');if(x)x.innerHTML=axis(P,e,G);const m=document.getElementById('aniM');if(m)m.style.left=(c/tot*100)+'%';
+if(r3)r3.set(e,ts/1000,rep,ph);else el.innerHTML=V3[id]||fehlerAktiv(id)?drawV3(id,e,P,G):(P.v?drawF:draw)(P,e,G);const x=document.getElementById('aniX');if(x)x.innerHTML=axis(P,e,G);const m=document.getElementById('aniM');if(m)m.style.left=(c/tot*100)+'%';
 const al=document.getElementById('aniL'),ar=document.getElementById('aniR');if(al)al.textContent=l;if(ar)ar.textContent=Math.ceil(r)+' s · Wdh. '+(rep+1);
 if(typeof requestAnimationFrame==='function')aniRaf=requestAnimationFrame(fr)};fr(performance.now())}
 function aniBox(id){if(!ANI[id])return '<p class="m">Für diese Übung gibt es noch keine Bewegungsanimation.</p>';const P=patOf(id),T=tempo(P),G=gripOf(id),f=x=>String(x).replace('.',','),
 kd=P.c==null?['','','','']:P.c?['exz','','kon','']:['kon','','exz',''],nm={kon:'konzentrisch',exz:'exzentrisch'},
 seg=T.map((x,i)=>x?`<div style="flex:${x};background:${kd[i]==='kon'?'#1E78FF':kd[i]==='exz'?'#F5A400':'#CBD3DD'}"></div>`:'').join(''),
 chips=[G.g&&'Griff: '+G.g,G.w&&'Griffweite: '+G.w,G.s&&'Stand: '+G.s,!P.mob&&'Körperspannung: Bauch fest, Rücken neutral',P.sc&&'Schulterblätter: zurück und nach unten'].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
-const tx=P.c==null?(P.mob?'Aufwärmübung: gleichmäßig und locker bewegen. ':ZERO(P)?'Halteübung: kein Bewegungsweg, die Spannung gleichmäßig halten. ':'Explosive oder rhythmische Übung: Hier gilt kein langsames Ablassen, die Bewegung ist bewusst zügig, bleibt aber kontrolliert, bei Sprüngen weich landen. ')+`Tempo: ${f(T[0])} s ${P.l[0]}${T[1]?', '+f(T[1])+' s Halten':''}, ${f(T[2])} s ${P.l[1]}.`:`Tempo: ${f(T[0])} s ${P.l[0]} (${nm[kd[0]]}), ${f(T[1])} s Halten, ${f(T[2])} s ${P.l[1]} (${nm[kd[2]]}), ${f(T[3])} s Halten.`;
-return `<div class="c"><div class="r sp" style="margin:0 0 8px"><h3>Bewegung</h3><label class="tog"><span>Bewegungslinien</span><input type="checkbox" data-f="anilin" ${aniLines?'checked':''}><span class="tog-sw"></span></label></div><div id="ani"></div><div class="r sp"><b id="aniL" style="font-size:20px"></b><span class="m" id="aniR"></span></div><div style="position:relative;display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bar-bg);margin-top:6px">${seg}<div id="aniM" style="position:absolute;top:0;width:3px;height:10px;background:var(--ink);left:0"></div></div><p class="m" style="margin:4px 0">${P.c==null?'':'Blau: zügig überwinden (konzentrisch). Orange: langsam ablassen (exzentrisch). Grau: Halten. '}${GL3?'Ziehen zum Drehen, Scrollen oder Zweifinger-Zoom zum Vergrößern. ':''}</p><div class="r"><button class="b s" data-a="anip">${aniP?'Weiter':'Pause'}</button>${GL3?`<button class="b s ${aniSpin?'p':''}" data-a="anispin" title="360°-Drehung umschalten" aria-label="360 Grad Drehung">360°</button><label class="m"><input type="checkbox" data-f="animu" ${aniMUon?'checked':''}> Muskeln</label><label class="m"><input type="checkbox" data-f="anig" ${aniGuides?'checked':''}> Geisterposen</label>`:''}${GL3?`<select data-f="aniv" aria-label="Ansicht">${[['3ds','3D schräg'],['3dl','3D Seite'],['3df','3D vorne'],['2d','2D']].map(([k,t])=>`<option value="${k}" ${aniV===k?'selected':''}>${t}</option>`).join('')}</select>`:''}${GL3?`<select data-f="anist" aria-label="Figur-Stil"><option value="sport" ${aniStyle==='sport'?'selected':''}>Figur: Sport</option><option value="anat" ${aniStyle==='anat'?'selected':''}>Figur: Anatomie</option></select>`:''}<select data-f="anis" aria-label="Tempo"><option value="1.5" ${aniS===1.5?'selected':''}>Langsam</option><option value="1" ${aniS===1?'selected':''}>Normal</option><option value="0.75" ${aniS===0.75?'selected':''}>Schnell</option></select></div><div style="margin-top:6px">${chips}</div><div style="margin-top:6px">${ex(id).p.filter(Boolean).map(k=>`<span class="tag" style="background:#FFE1D9;color:#A12A12">${MN[k]}</span>`).join('')}${ex(id).s.filter(k=>k&&!ex(id).p.includes(k)).map(k=>`<span class="tag" style="background:#FFF1CF;color:#8A5A00">${MN[k]}</span>`).join('')}<span class="m"> Rot: Hauptmuskel, Gelb: Hilfsmuskeln. Je kräftiger die Farbe, desto stärker die Anspannung.</span></div>${setupSvg(G)}${P.gx?'<div id="aniX"></div>':''}${APPROX.has(id)?'<p class="m" style="margin:6px 0 0;color:#A12A12"><b>Hinweis:</b> Für diese Übung zeigt die Animation nur die ungefähre Bewegung. Richte dich nach der Übungsausführung unten.</p>':''}<p class="m" style="margin:6px 0 0">${tx}</p></div>`}
+const tx=P.c==null?(P.tx?P.tx:P.mob?'Aufwärmübung: gleichmäßig und locker bewegen. ':ZERO(P)?'Halteübung: kein Bewegungsweg, die Spannung gleichmäßig halten. ':'Explosive oder rhythmische Übung: Hier gilt kein langsames Ablassen, die Bewegung ist bewusst zügig, bleibt aber kontrolliert, bei Sprüngen weich landen. ')+`Tempo: ${f(T[0])} s ${P.l[0]}${T[1]?', '+f(T[1])+' s Halten':''}, ${f(T[2])} s ${P.l[1]}.`:`Tempo: ${f(T[0])} s ${P.l[0]} (${nm[kd[0]]}), ${f(T[1])} s Halten, ${f(T[2])} s ${P.l[1]} (${nm[kd[2]]}), ${f(T[3])} s Halten.`;
+return `<div class="c"><div class="r sp" style="margin:0 0 8px"><h3>Bewegung</h3><label class="tog"><span>Bewegungslinien</span><input type="checkbox" data-f="anilin" ${aniLines?'checked':''}><span class="tog-sw"></span></label></div>${griffBox(id)}<div class="ani-w${fehlerAktiv(id)?' f':''}"><div id="ani"></div>${fehlerAktiv(id)?'<span class="ani-f">So nicht</span>':''}</div>${fehlerBox(id)}<div class="r sp"><b id="aniL" style="font-size:20px"></b><span class="m" id="aniR"></span></div><div style="position:relative;display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--bar-bg);margin-top:6px">${seg}<div id="aniM" style="position:absolute;top:0;width:3px;height:10px;background:var(--ink);left:0"></div></div><p class="m" style="margin:4px 0">${P.c==null?'':'Blau: zügig überwinden (konzentrisch). Orange: langsam ablassen (exzentrisch). Grau: Halten. '}${GL3?'Ziehen zum Drehen, Scrollen oder Zweifinger-Zoom zum Vergrößern. ':''}</p><div class="r"><button class="b s" data-a="anip">${aniP?'Weiter':'Pause'}</button>${GL3?`<button class="b s ${aniSpin?'p':''}" data-a="anispin" title="360°-Drehung umschalten" aria-label="360 Grad Drehung">360°</button><label class="m"><input type="checkbox" data-f="animu" ${aniMUon?'checked':''}> Muskeln</label><label class="m"><input type="checkbox" data-f="anig" ${aniGuides?'checked':''}> Geisterposen</label>`:''}${GL3?`<select data-f="aniv" aria-label="Ansicht">${[['3ds','3D schräg'],['3dl','3D Seite'],['3df','3D vorne'],['2d','2D']].map(([k,t])=>`<option value="${k}" ${aniV===k?'selected':''}>${t}</option>`).join('')}</select>`:''}${GL3?`<select data-f="anist" aria-label="Figur-Stil"><option value="sport" ${aniStyle==='sport'?'selected':''}>Figur: Sport</option><option value="anat" ${aniStyle==='anat'?'selected':''}>Figur: Anatomie</option></select>`:''}<select data-f="anis" aria-label="Tempo"><option value="1.5" ${aniS===1.5?'selected':''}>Langsam</option><option value="1" ${aniS===1?'selected':''}>Normal</option><option value="0.75" ${aniS===0.75?'selected':''}>Schnell</option></select></div><div style="margin-top:6px">${chips}</div><div style="margin-top:6px">${ex(id).p.filter(Boolean).map(k=>`<span class="tag" style="background:#FFE1D9;color:#A12A12">${MN[k]}</span>`).join('')}${ex(id).s.filter(k=>k&&!ex(id).p.includes(k)).map(k=>`<span class="tag" style="background:#FFF1CF;color:#8A5A00">${MN[k]}</span>`).join('')}<span class="m"> Rot: Hauptmuskel, Gelb: Hilfsmuskeln. Je kräftiger die Farbe, desto stärker die Anspannung.</span></div>${setupSvg(G)}${P.gx?'<div id="aniX"></div>':''}${APPROX.has(id)?'<p class="m" style="margin:6px 0 0;color:#A12A12"><b>Hinweis:</b> Für diese Übung zeigt die Animation nur die ungefähre Bewegung. Richte dich nach der Übungsausführung unten.</p>':''}<p class="m" style="margin:6px 0 0">${tx}</p></div>`}
 const EQL={Klimmzugstange:'Klimmzugstange',Barren:'Barren oder Dip-Station',Schrägbank:'Schrägbank (verstellbar)',Gymnastikball:'Gymnastikball',Schlingentrainer:'Schlingentrainer (Aufhängung)',Sandbag:'Sandbag',Springseil:'Springseil',Medizinball:'Medizinball',Schlitten:'Schlitten mit Gewichtsscheiben','Battle Rope':'Battle Rope mit Befestigung',Kasten:'Stabiler Kasten oder Bank','SZ-Stange':'SZ-Stange mit Scheiben',Bauchroller:'Bauchroller','Foam Roller':'Foam Roller',Koordinationsleiter:'Koordinationsleiter',Treppe:'Treppe',Laufband:'Laufband',Ergometer:'Fahrradergometer',Crosstrainer:'Crosstrainer',Stepper:'Stepper',Liegeergometer:'Liegeergometer',Indoorbike:'Indoorbike',Rudergerät:'Rudergerät',Miniband:'Miniband'};
 const EQC={};function eqOf(id){if(EQC[id])return EQC[id];const e=ex(id),n=e.n.toLowerCase(),q=e.eq,N=[],O=[],a=(L,...x)=>x.forEach(t=>L.includes(t)||L.push(t)),h=(...x)=>x.some(y=>n.includes(y)),
 bench=()=>a(N,h('schrägbank')?'Verstellbare Bank (etwa 30°)':h('negativ')?'Negativbank':'Flachbank');
@@ -2878,6 +2898,44 @@ const eqChips=r=>{
   };
   return r.n.map(mk).join('')+r.o.map(t=>`<span class="tag" style="opacity:.7">${X(t)} (optional)</span>`).join('');
 };
+// Griffvarianten zum Auswählen. Jede Familie listet die Möglichkeiten in einer Reihe.
+// ex: Übung, k: Griff innerhalb dieser Übung, t: Knopf, h: Hinweis, g/w: Griffart und Weite, att: Kabelaufsatz
+// Quellen zu den Hinweisen stehen in doku/UEBUNGSTEXTE.md
+const GW_ENG='Ellbogen nah am Körper. Eher der breite Rückenmuskel.',GW_BREIT='Ellbogen zeigen nach außen, etwas weniger Gewicht nehmen. Eher oberer Rücken und hintere Schulter.',GW_UNTER='Handflächen zeigen nach oben, Ellbogen nah am Körper. Die Handgelenke bleiben gerade.';
+const GRIFF_FAM=[
+  [{ex:'rudern',k:'eng',t:'Eng',h:'V-Griff, Handflächen zueinander. '+GW_ENG,g:'Neutralgriff',w:'eng',att:'v'},
+   {ex:'rudern',k:'mittel',t:'Mittel',h:'Parallelgriff, etwa schulterbreit, Handflächen zueinander. Angenehm für Schultern und Handgelenke.',g:'Neutralgriff',w:'schulterbreit',att:'par'},
+   {ex:'rudern',k:'breit',t:'Breit',h:'Lange Stange, Handflächen nach unten. '+GW_BREIT,g:'Obergriff',w:'breit',att:'lat'},
+   {ex:'rudern',k:'unter',t:'Untergriff',h:'Gerade Stange, etwa schulterbreit. '+GW_UNTER,g:'Untergriff',w:'schulterbreit',att:'bar'},
+   {ex:'seilrudern',t:'Seil',h:'Die Seilenden am Schluss leicht auseinanderziehen.'}],
+  [{ex:'bandrudern',k:'eng',t:'Eng',h:'Handflächen zueinander. '+GW_ENG,g:'Neutralgriff',w:'eng'},
+   {ex:'bandrudern',k:'breit',t:'Breit',h:'Handflächen nach unten. '+GW_BREIT,g:'Obergriff',w:'breit'},
+   {ex:'bandrudern',k:'unter',t:'Untergriff',h:GW_UNTER,g:'Untergriff',w:'schulterbreit'}],
+  [{ex:'ruderm',k:'eng',t:'Eng',h:'Die senkrechten Griffe nehmen, Handflächen zueinander. '+GW_ENG,g:'Neutralgriff',w:'schulterbreit'},
+   {ex:'ruderm',k:'breit',t:'Breit',h:'Die waagerechten Griffe nehmen, Handflächen nach unten. '+GW_BREIT,g:'Obergriff',w:'breit'}],
+  [{ex:'langrudern',k:'normal',t:'Normal',h:'Hände knapp außerhalb der Knie, Handflächen zu dir.',g:'Obergriff',w:'schulterbreit'},
+   {ex:'langrudern',k:'breit',t:'Breit',h:'Stange eher zum unteren Brustkorb ziehen. '+GW_BREIT,g:'Obergriff',w:'breit'},
+   {ex:'lhrudernunter',t:'Untergriff',h:GW_UNTER}],
+  [{ex:'latzug',t:'Breit',h:'Etwas breiter als die Schultern greifen, Handflächen nach vorn.'},
+   {ex:'latzugeng',t:'Eng',h:'Enger Griff, die Ellbogen bleiben vor dem Körper.'},
+   {ex:'latuntergriff',t:'Untergriff',h:'Schulterbreit greifen, Handflächen zu dir.',g:'Untergriff',w:'schulterbreit'},
+   {ex:'einarmkabel',t:'Einarmig',h:'Eine Seite nach der anderen, der Oberkörper bleibt gerade.'}],
+  [{ex:'klimm',t:'Normal',h:'Etwas breiter als die Schultern greifen, Handflächen nach vorn.'},
+   {ex:'klimmbreit',t:'Breit',h:'Deutlich breiter greifen. Der Weg wird kürzer, die Übung meist schwerer.'},
+   {ex:'klimmeng',t:'Untergriff',h:'Schulterbreit greifen, Handflächen zu dir.',g:'Untergriff',w:'schulterbreit'}]
+];
+const griffFam=id=>GRIFF_FAM.find(f=>f.some(v=>v.ex===id));
+// Gezeigte Fehler (siehe 16b) werden nicht gespeichert, beim nächsten Öffnen läuft wieder die richtige Bewegung
+let fehlerBild={};
+// Gewählter Griff einer Übung, sonst der erste der Reihe
+function griffVon(id){const l=(griffFam(id)||[]).filter(v=>v.ex===id);return l.find(v=>v.k&&v.k===(S.grf||{})[id])||l[0]||null}
+// Hinweis zum gewählten Griff, steht unter der Animation
+const griffHinweis=id=>griffBox(id)?`<p class="gw-h">${X(griffVon(id).h)}</p>`:'';
+function griffBox(id){
+  const detail=!!(sub&&sub.e===id),l=(griffFam(id)||[]).filter(v=>detail||v.ex===id); // im Training nur Griffe derselben Übung
+  if(l.length<2)return '';const c=griffVon(id);
+  return `<div class="gw"><div class="gw-l" role="group" aria-label="Griff wählen">${l.map(v=>`<button type="button" class="${v===c?'on':''}" data-a="griffW" data-i="${v.ex}:${v.k||''}" aria-pressed="${v===c}">${v.t}</button>`).join('')}</div></div>`;
+}
 const XT={
 sq:[['Stehe aufrecht, Rumpf anspannen und den Blick geradeaus oder leicht nach unten richten.','Schiebe die Hüfte nach hinten und beuge gleichzeitig die Knie. Die Fersen bleiben am Boden.','Gehe so tief, wie du den Rücken neutral halten kannst, ideal bis die Oberschenkel mindestens waagerecht sind.','Drücke dich über den ganzen Fuß nach oben und strecke Knie und Hüfte gleichzeitig. Oben nicht ins Hohlkreuz fallen.'],'Knie fallen nach innen|Fersen heben ab|Rücken rundet sich in der Tiefe|Oberkörper kippt zu stark nach vorn','Die Fußspitzen zeigen leicht nach außen, die Knie folgen derselben Richtung. Bei Last den Rücken fest anspannen und die Stange sicher auf dem oberen Rücken ablegen.'],
 hg:[['Stelle dich hüftbreit hin, das Gewicht liegt über dem Mittelfuß. Schulterblätter nach hinten und unten, Rücken gerade.','Beuge dich aus der Hüfte: Gesäß nach hinten schieben, Knie nur leicht gebeugt, das Gewicht eng am Körper entlang absenken.','Gehe nur so weit, wie der Rücken gerade bleibt, etwa bis Mitte Unterschenkel oder Knie.','Richte dich mit einem kräftigen Hüftstreck auf und spanne oben das Gesäß an, ohne zu überstrecken.'],'Rundrücken|Gewicht schwingt vom Körper weg|Hohlkreuz am Ende|Hüfte steigt vor den Schultern'],
@@ -2956,7 +3014,7 @@ thr:[['Halte die Gewichte auf Schulterhöhe, die Füße stehen schulterbreit.', 
 cpress:[['Stehe in Schrittstellung, Band oder Griffe liegen auf Brusthöhe.', 'Drücke nach vorn, bis die Arme gestreckt sind, der Rumpf bleibt stabil.', 'Führe kontrolliert zurück.'],'Rumpf dreht auf|Schultern hochgezogen|Zu schwer']});
 XT.sqb=XT.sq;
 Object.assign(XT,{rt:[['Stelle dich seitlich zum Kabelzug, die Füße schulterbreit, beide Hände halten den Griff vor der Brust.', 'Drehe den Oberkörper mit gestreckten Armen vom Gerät weg, die Hüfte bleibt nach vorn ausgerichtet.', 'Drehe langsam zurück, ohne dass das Gewicht dich zieht.'],'Hüfte dreht mit|Arme ziehen statt der Rumpf|Schwung'],bicycle:[['Lege dich auf den Rücken, die Hände liegen locker neben den Schläfen, die Beine sind angehoben.', 'Führe den Ellbogen zum gegenüberliegenden Knie, das andere Bein streckt sich.', 'Wechsle langsam die Seite, der untere Rücken bleibt am Boden.'],'Ziehen am Nacken|Zu schnell|Unterer Rücken hebt ab'],mc:[['Gehe in den hohen Liegestütz, die Hände stehen unter den Schultern, der Körper bildet eine Linie.', 'Ziehe ein Knie Richtung Brust und strecke es wieder.', 'Wechsle die Beine zügig, die Hüfte bleibt tief und ruhig.'],'Hüfte geht hoch|Schultern wandern hinter die Hände|Hohlkreuz'],hab:[['Setze dich mit dem Rücken an die Lehne, die Polster liegen außen an den Knien.', 'Drücke die Beine gegen den Widerstand nach außen.', 'Führe sie langsam zusammen, ohne die Gewichte aufschlagen zu lassen.'],'Oberkörper lehnt sich nach vorn|Schwung|Gewichte schlagen auf'],hadd:[['Setze dich mit dem Rücken an die Lehne, die Polster liegen innen an den Knien.', 'Drücke die Beine gegen den Widerstand zusammen.', 'Öffne sie langsam nur so weit, wie es ohne Ziehen geht.'],'Zu weite Startposition|Schwung|Gesäß rutscht vom Sitz'],sleg:[['Stehe aufrecht und halte dich am Gerät oder an der Wand fest, das Standbein ist leicht gebeugt.', 'Hebe das gestreckte Bein seitlich an, die Fußspitze zeigt nach vorn.', 'Senke es langsam ab, der Oberkörper bleibt aufrecht.'],'Oberkörper kippt zur Seite|Fußspitze dreht nach oben|Schwung'],jsq:[['Stelle dich schulterbreit hin und gehe kontrolliert in die Kniebeuge.', 'Springe explosiv nach oben, die Arme schwingen mit.', 'Lande weich auf dem Vorfuß und gehe direkt in die nächste Kniebeuge.'],'Harte Landung mit gestreckten Knien|Knie fallen nach innen|Rundrücken'],tap:[['Gehe in den hohen Liegestütz, die Füße etwas breiter als hüftbreit.', 'Tippe mit einer Hand an die gegenüberliegende Schulter.', 'Setze die Hand ab und wechsle, die Hüfte bleibt ruhig.'],'Hüfte schaukelt|Hüfte hängt durch|Zu schnell'],flut:[['Lege dich auf den Rücken, die Hände liegen neben dem Gesäß, der untere Rücken ist am Boden.', 'Hebe die gestreckten Beine knapp über den Boden.', 'Bewege sie abwechselnd in kleinen, schnellen Schlägen auf und ab.'],'Hohlkreuz|Beine zu hoch|Atem angehalten'],sb:[['Stehe aufrecht, die Hantel in einer Hand, die andere Hand an der Hüfte.', 'Neige den Oberkörper langsam zur Seite der Hantel.', 'Richte dich mit der gegenüberliegenden Rumpfseite wieder auf.'],'Oberkörper kippt nach vorn|Hüfte schiebt zur Seite|Schwung'],tga:[['Lege dich auf den Rücken, halte das Gewicht mit gestrecktem Arm über der Schulter, das Bein auf derselben Seite ist aufgestellt.', 'Stütze dich auf den Unterarm, dann auf die Hand, hebe die Hüfte und führe das andere Bein unter den Körper.', 'Komme über den Halbkniestand zum Stand, der Blick bleibt beim Gewicht, und gehe in umgekehrter Reihenfolge zurück.'],'Arm knickt ein|Blick vom Gewicht weg|Zu schnell'],snatch:[['Stelle die Kettlebell vor dich und schwinge sie wie beim Swing zwischen die Beine.', 'Strecke die Hüfte explosiv und führe das Gewicht nah am Körper nach oben.', 'Drehe die Hand unter das Gewicht und fange es mit gestrecktem Arm über dem Kopf ab, dann kontrolliert zurückschwingen.'],'Gewicht schlägt auf den Unterarm|Arm zieht statt der Hüfte|Hohlkreuz oben'],clean:[['Stelle dich hüftbreit hin, das Gewicht vor oder zwischen den Füßen, der Rücken ist gerade.', 'Strecke Hüfte und Knie explosiv und ziehe das Gewicht dicht am Körper nach oben.', 'Fange es weich auf der Schulter ab, die Ellbogen zeigen nach vorn, dann kontrolliert absenken.'],'Gewicht schwingt weit vom Körper|Arme ziehen statt der Hüfte|Rundrücken'],rope:[['Stelle dich leicht in die Knie, die Seilenden in den Händen, der Rücken ist gerade.', 'Schlage die Seile abwechselnd oder gleichzeitig kräftig auf und ab.', 'Halte das Tempo gleichmäßig, die Kraft kommt aus Schultern und Rumpf.'],'Rundrücken|Zu aufrecht|Nur aus den Handgelenken'],bcurl:[['Lege dich auf den Rücken, die Fersen auf dem Ball oder in den Schlingen.', 'Hebe die Hüfte an, bis der Körper eine Linie bildet.', 'Ziehe die Fersen zum Gesäß und strecke die Beine wieder, die Hüfte bleibt oben.'],'Hüfte sinkt ab|Ball rollt zur Seite|Zu schnell'],hpull:[['Stelle dich etwas breiter als hüftbreit hin und schwinge die Kettlebell zwischen die Beine.', 'Strecke die Hüfte explosiv und ziehe das Gewicht mit hohem Ellbogen bis auf Brusthöhe.', 'Lasse es kontrolliert zurückschwingen.'],'Arme ziehen statt der Hüfte|Rundrücken|Schultern ziehen hoch'],upd:[['Beginne im Unterarmstütz, die Ellbogen unter den Schultern.', 'Drücke dich nacheinander auf die Hände hoch.', 'Senke dich nacheinander wieder auf die Unterarme, die Hüfte bleibt ruhig.'],'Hüfte schaukelt|Hüfte hängt durch|Immer mit demselben Arm beginnen'],tuck:[['Setze dich auf, die Hände stützen hinter dem Körper, die Beine sind leicht angehoben.', 'Ziehe Knie und Oberkörper gleichzeitig zueinander.', 'Strecke die Beine wieder aus, ohne sie abzulegen.'],'Rundrücken|Schwung|Füße setzen ab'],iw:[['Stehe aufrecht und beuge dich aus der Hüfte nach vorn, bis die Hände am Boden sind.', 'Laufe mit den Händen nach vorn bis in den Liegestütz, der Körper bildet eine Linie.', 'Laufe mit den Füßen in kleinen Schritten zu den Händen und richte dich auf.'],'Hüfte hängt im Stütz durch|Knie stark gebeugt|Zu schnell']});
-const XTI={kabeladd:[['Befestige die Manschette am Knöchel des gerätenahen Beins und halte dich am Gerät fest.', 'Ziehe das Bein vor dem Standbein zur Mitte.', 'Führe es langsam zurück, der Oberkörper bleibt aufrecht.'],'Oberkörper lehnt sich zur Seite|Schwung|Hüfte dreht auf'],kabelabduktion:[['Befestige die Manschette am Knöchel des geräteabgewandten Beins und halte dich am Gerät fest.', 'Hebe das Bein seitlich vom Gerät weg, die Fußspitze zeigt nach vorn.', 'Führe es langsam zurück.'],'Oberkörper kippt zur Seite|Fußspitze dreht nach oben|Schwung']};
+const XTI={rudergeraet:[['Setz dich, stell die Füße fest in die Bänder und greif den Griff locker. Die Arme sind lang, die Schienbeine stehen fast senkrecht, der Oberkörper neigt sich aus der Hüfte leicht nach vorn.','Drück dich mit den Beinen ab. Arme und Rücken bleiben dabei, wie sie sind.','Sind die Beine fast gestreckt, lehnst du den Oberkörper leicht zurück.','Zieh erst jetzt die Arme an, der Griff kommt zum unteren Rand der Brust.','Zurück in umgekehrter Reihenfolge: Arme strecken, Oberkörper nach vorn, dann die Knie beugen und langsam vorrollen.'],'Arme ziehen zu früh|Sitz rollt weg und der Griff bleibt stehen|Rücken rund|Zu weit zurückgelehnt|Knie kommen hoch, bevor die Hände vorbei sind|Nach vorn gehetzt'],kabeladd:[['Befestige die Manschette am Knöchel des gerätenahen Beins und halte dich am Gerät fest.', 'Ziehe das Bein vor dem Standbein zur Mitte.', 'Führe es langsam zurück, der Oberkörper bleibt aufrecht.'],'Oberkörper lehnt sich zur Seite|Schwung|Hüfte dreht auf'],kabelabduktion:[['Befestige die Manschette am Knöchel des geräteabgewandten Beins und halte dich am Gerät fest.', 'Hebe das Bein seitlich vom Gerät weg, die Fußspitze zeigt nach vorn.', 'Führe es langsam zurück.'],'Oberkörper kippt zur Seite|Fußspitze dreht nach oben|Schwung']};
 function execBox(id){const e=ex(id),a=ANI[id]||'',P=patOf(id),t=OHNE_MUSTERTEXT.has(id)?null:XTI[id]||XT[a]||XT[a.replace(/s$/,'')],G=gripOf(id),q=eqOf(id),
 Lst=(arr,tag='ul')=>`<${tag} style="margin:4px 0 6px 18px;padding:0">${arr.map(x=>`<li>${X(x)}</li>`).join('')}</${tag}>`,Hd=x=>`<p class="m" style="margin:8px 0 0"><b>${x}</b></p>`,prep=[];
 if(q.n.length||q.o.length)prep.push('Equipment: '+(q.n.map(x=>x==='Matte'?'Matte (empfohlen)':x).join(', ')||'keins')+(q.o.length?'. Optional: '+q.o.join(', '):''));
@@ -3294,7 +3352,8 @@ function j3Mob(P,e,rep,ph){
 }
 
 // Biomechanical 3D Skeleton & Kinematics Solver (v7: Real Machine & Cable Alignment)
-function j3(P,e,G,id,rep=0,ph=0){
+// Richtige Bewegung. Aufgerufen wird j3 aus 16b, das bei Bedarf einen typischen Fehler einbaut.
+function j3Richtig(P,e,G,id,rep=0,ph=0){
   if(V3[id]){ // eigene Haltung für diese Übung, siehe 16a
     const o=V3[id](e,rep,ph,G),g=(G&&G.k)||'';
     if(o.wristRollL==null)o.wristRollL=g==='U'?Math.PI:g==='N'?Math.PI/2:0;
@@ -3362,8 +3421,8 @@ function j3(P,e,G,id,rep=0,ph=0){
     const kl=[pel[0]+30.5,35.5,-8.6],kr=[pel[0]+30.5,35.5,8.6];
     const zl=[pel[0]+31.5,2.4,-8.6],zr=[pel[0]+31.5,2.4,8.6];
     const wide=gw>=30||id==='latzug';
-    const narrow=gw<=16||id==='latzugeng'||id==='latuntergriff';
-    const wz=wide?21.0:narrow?9.2:14.5;
+    const narrow=gw<=16||id==='latzugeng';
+    const wz=wide?22.5:narrow?9.2:14.5;
     const isOne=ONE_ARM_EX.has(id);
     // Smooth vertical pull from overhead stretch (y=118) down to upper chest (y=80)
     const wx=4.5+3.5*e,wy=118.0-37.5*e;
@@ -3402,15 +3461,17 @@ function j3(P,e,G,id,rep=0,ph=0){
       zl=[pel[0]+54.0,16.0,-9.0];zr=[pel[0]+54.0,16.0,9.0];
       fm='rowfoot';
     }
-    const wz=id==='seilrudern'?7.5+5.5*e:isMach?13.5:8.2;
-    const wy=id==='seilrudern'?nk[1]-6:pel[1]+17;
-    const wx=nk[0]+41.5-30.5*e;
+    const gk=(G&&G.gk)||'',breit=gk==='breit',unter=gk==='unter',seil=id==='seilrudern';
+    const wz=seil?7.5+5.5*e:breit?27:unter?13:gk==='mittel'||isMach?14.5:8.2;
+    const wy=seil?nk[1]-6:pel[1]+(breit?24:unter?14:17);
+    const wx=nk[0]+Math.min(41.5,Math.sqrt(43.4*43.4-(wz-SW)**2-(nk[1]-wy)**2))*(1-e)+(breit?14:11)*e;
     const wl=[wx,wy,-wz],wr=[wx,wy,wz];
-    const el=solveIK2(sl,wl,UA,FA,[sl[0]-20,sl[1]-14,-wz-10]);
-    const er=solveIK2(sr,wr,UA,FA,[sr[0]-20,sr[1]-14,wz+10]);
+    const po=breit?[-14,-2,34]:[-20,-14,10],roll=G&&G.k==='U'?Math.PI:G&&G.k==='O'?0:Math.PI/2;
+    const el=solveIK2(sl,wl,UA,FA,[sl[0]+po[0],sl[1]+po[1],-wz-po[2]]);
+    const er=solveIK2(sr,wr,UA,FA,[sr[0]+po[0],sr[1]+po[1],wz+po[2]]);
     const dx=nk[0]-pel[0],dy=nk[1]-pel[1],len=Math.hypot(dx,dy)||1;
     const sp=[(pel[0]+nk[0])/2+(dy/len)*1.4,(pel[1]+nk[1])/2-(dx/len)*1.4,0];
-    return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode:fm,e,stZ:8.8,twist:0,spineFlex:-0.14*e,scapRet:e*.95,wristRollL:Math.PI/2,wristRollR:-Math.PI/2,headNod:0,headTurn:0};
+    return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode:fm,e,stZ:8.8,twist:0,spineFlex:-0.14*e,scapRet:e*.95,wristRollL:roll,wristRollR:roll===Math.PI/2?-roll:roll,headNod:0,headTurn:0};
   }
 
   // D) BEINSTRECKER (lext) & BEINBEUGER (lcurl) — Exact knee-pivot machine kinematics!
@@ -3519,14 +3580,14 @@ function j3(P,e,G,id,rep=0,ph=0){
   }else if(k==='pull'||k==='hlr'||k==='hang'||k==='scap'||k==='arow'){
     const wide=gw>=30||id==='klimmbreit',sehr=id==='klimmbreit';
     const narrow=gw<=16||id==='klimmeng';
-    wz=sehr?27:wide?19.6:narrow?9.4:14.6;ez=sehr?20+4.6*e:wide?14.8+4.6*e:narrow?10.6+1.6*e:12.8+2.8*e;
+    wz=sehr?28:wide?19.6:narrow?9.4:14.6;ez=sehr?20+4.6*e:wide?14.8+4.6*e:narrow?10.6+1.6*e:12.8+2.8*e;
     scapRet=e*.9;
   }else if(k==='sqb'){
     wz=20.6;ez=17.8;scapRet=0.7;
   }else if(k==='ohp'||k==='ohps'||k==='thr'){
     wz=15.0;ez=14.4-1.6*e;
   }else if(k==='brow'||k==='rr'){
-    wz=13.6;ez=12.4+2.6*e;scapRet=e*.9;
+    const br=G&&G.gk==='breit';wz=br?25:13.6;ez=br?25+9*e:12.4+2.6*e;scapRet=e*.9;
   }else if(k==='fp'){
     wz=5.2+11.4*e;ez=9.5+11.0*e;scapRet=e*1.0;
   }else if(k==='skull'||k==='otri'){
@@ -3700,12 +3761,23 @@ function j3(P,e,G,id,rep=0,ph=0){
       for(let q=0;q<3;q++)El[q]=m[q];
     });
   }
+  if(id==='klimmbreit'){
+    // Sehr breiter Griff: Der Körper hängt höher, weil die Arme schräg nach außen gehen
+    const l=Math.hypot(wr[0]-sr[0],wr[2]-sr[2]),d=wr[1]-sr[1]-Math.sqrt(43.7*43.7-l*l);
+    if(d>0)new Set([pel,sp,nk,hd,sl,sr,hl,hr,kl,kr,zl,zr]).forEach(p=>{p[1]+=d});
+    [[sl,el,wl,-1],[sr,er,wr,1]].forEach(([S,E,W,q])=>solveIK2(S,W,UA,FA,[S[0]-4,S[1]-6-34*e,S[2]+q*(40-10*e)]).forEach((v,i)=>{E[i]=v}));
+  }
+  if(k==='brow'&&G&&G.gk==='breit')[[sl,el,wl,-1],[sr,er,wr,1]].forEach(([S,E,W,d])=>{
+    // Breiter Griff: Ellbogen wandern nach außen oben, die Stange zum unteren Brustkorb
+    W[0]+=13*e;W[1]+=6*e;const D=W.map((v,i)=>v-S[i]),l=Math.hypot(...D);if(l>43.6)D.forEach((v,i)=>{W[i]=S[i]+v*43.6/l});
+    solveIK2(S,W,UA,FA,[S[0]-8,S[1]+20*e-4,S[2]+d*(26+20*e)]).forEach((v,i)=>{E[i]=v});
+  });
   return {hl,hr,kl,kr,zl,zr,pel,sp,nk,hd,sl,sr,el,er,wl,wr,footMode,e,stZ,twist,spineFlex,scapRet,wristRollL,wristRollR,headNod,headTurn};
 }
 // Eigene Haltungen für einzelne Übungen. Steht eine Übung in V3, ersetzt sie das allgemeine Muster aus 16.
 // e: 0 = Anfang, 1 = Ende der ersten Phase. rep: Wiederholung (für Seitenwechsel).
 // Maße: x nach vorn, y nach oben, z zur rechten Seite. Rumpf 41, Oberschenkel 31, Unterschenkel 31, Oberarm 23, Unterarm 21.
-const {V3,V3_WT,V3_BLICK,patOf,drawV3,v3a,v3m,v3n}=(()=>{
+const {V3,V3_WT,V3_BLICK,V3_RAHMEN,patOf,drawV3,v3a,v3m,v3n}=(()=>{
 const V3={},V3_SW=11.8,V3_HW=6.9,V3_R=Math.PI/180;
 const v3n=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)},v3x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
   v3a=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),v3m=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),v3w=t=>t*t*(3-2*t);
@@ -3823,12 +3895,28 @@ const haenge=(e,q)=>{const K=K3(e),a=K.mix(q.a0,q.a1)*V3_R,up=[-Math.cos(a),Math
   K.beide((s,d)=>{K.bein(s,[F[0],F[1],d*8],[1,.3,0]);K.fuss(s,(90-q.a0)*V3_R*.75,.1)});return K};
 const SA=[26,186],zumSeil=(K,s,d,t,ziel,pol)=>K.arm(s,schlinge(K,s,[SA[0],SA[1],d*7],t,ziel),pol);
 V3.ruderschlinge=e=>{const K=haenge(e,{fx:46,a0:36,a1:52});K.beide((s,d)=>{const S=K.o['s'+s];zumSeil(K,s,d,e,v3a(v3a(S,K.f,14),K.up,-9),v3a(v3a([0,0,d*.5],K.f,-1),K.up,-.6))});K.o.gd=Math.PI/2;K.o.scapRet=e;return K.o};
+V3.bandrudern=(e,rep,ph,G)=>{const gk=(G&&G.gk)||'eng',K=hocke(K3(e),.24,{w:12,v:14}),b=gk==='breit',u=gk==='unter';K.beide((s,d)=>{const S=K.o['s'+s],z=b?26:u?14:11,y=b?-19:u?-29:-25;K.arm(s,[S[0]+(Math.sqrt(43.2*43.2-(z-V3_SW)**2-y*y))*(1-e)+(b?13:7)*e,S[1]+y,d*z],b?[-.3,.1,d*1.6]:[-1,-.4,d*.35])});K.o.scapRet=e;return K.o};
+// Rücken nach unten unter einer tiefen Stange, die Brust geht zur Stange
+V3.australian=e=>{const K=haenge(e,{fx:62,a0:14.5,a1:31.5});K.beide((s,d)=>K.arm(s,[-31,72.5,d*17],v3a(v3a([0,0,d*.8],K.f,-1),K.up,-.5)));K.o.scapRet=e;return K.o};
 V3.slingfacepull=e=>{const K=haenge(e,{fx:46,a0:44,a1:60});K.beide((s,d)=>{const S=K.o['s'+s];zumSeil(K,s,d,e,v3a(v3a(v3a(S,K.f,13),K.up,11),[0,0,d],2),[0,.1,d])});K.o.scapRet=e;return K.o};
 V3.slingcurlarm=e=>{const K=haenge(e,{fx:46,a0:42,a1:58});K.beide((s,d)=>{const S=K.o['s'+s],u=v3n([SA[0]-S[0],SA[1]-S[1],0]);const w=K.mix(2,128)*V3_R,E=v3a(S,v3n(v3m(u,K.f,.35*e)),23),f=v3a(u.map(x=>x*Math.cos(w)),v3x(u,[0,0,1]).map(x=>-x),Math.sin(w));K.o['e'+s]=E;K.o['w'+s]=v3a(E,v3n(f),21)});K.o.wristRollL=K.o.wristRollR=Math.PI;return K.o};
 V3.slingtrizeps=e=>{const K=K3(e),a=K.mix(47,62)*V3_R,up=[Math.cos(a),Math.sin(a),0],F=[-46,zehHoehe(.6)];K.rumpf([F[0]+61.8*up[0],F[1]+61.8*up[1],0],{up});K.beide((s,d)=>{K.bein(s,[F[0],F[1],d*8],[1,0,0]);K.fuss(s,-.6,.05);
   const S=K.o['s'+s],E=v3a(S,v3n(v3a(v3a([0,0,d*.05],K.f,1),K.up,K.mix(.42,.05))),23);K.o['e'+s]=E;K.o['w'+s]=v3a(E,v3n(v3a(v3a([0,0,-d*.1],K.f,K.mix(-.15,1)),K.up,K.mix(1,.05))),21)});return K.o};
 V3.schulterblattzug=e=>{const K=K3(e),y=150;K.rumpf([K.mix(0,-2),K.mix(70,74.5),0],{v:K.mix(0,-5),kopf:K.mix(0,-8)});K.beide((s,d)=>{const S=K.o['s'+s]=[K.mix(0,-3.6),K.mix(116.5,114.5),d*V3_SW];K.arm(s,[0,y+8,d*16],[-1,0,d*.4]);K.o['w'+s][1]=K.o['w'+s][1];K.beinD(s,[.12,-1,0],[-.5,-.86,0]);K.fuss(s,-1.2,0)});K.o.scapRet=e;return K.o};
 V3.aufrechtrudern=e=>{const K=stehen(K3(e),{});K.beide((s,d)=>{K.arm(s,[K.mix(9,10.5),K.mix(62.5,91),d*11],[.1,.7*e,d])});return K.o};
+
+// Rudergerät: Beine, Oberkörper und Arme laufen nacheinander. gk zeigt auf Wunsch typische Fehler.
+V3.rudergeraet=(e,rep,ph,G)=>{const m=(G&&G.gk)||'richtig',K=K3(e),zurueck=ph>=2;
+  let B=v3k(e,[[0,0],[.6,1],[1,1]]),L=v3k(e,[[0,0],[.35,0],[.85,1],[1,1]]),A=v3k(e,[[0,0],[.62,0],[1,1]]),v0=27,v1=-17,rund=.15;
+  if(m==='arme'){A=v3k(e,[[0,0],[.4,1],[1,1]]);B=v3k(e,[[0,0],[.25,0],[.9,1],[1,1]]);L=v3k(e,[[0,0],[.1,0],[.6,1],[1,1]])}
+  if(m==='sitz'){B=v3k(e,[[0,0],[.42,1],[1,1]]);L=v3k(e,[[0,0],[.4,-.5],[.85,1],[1,1]]);A=v3k(e,[[0,0],[.7,0],[1,1]]);rund=.9*(1-L)}
+  if(m==='lehne'){v1=-48;L=v3k(e,[[0,0],[.3,0],[.95,1],[1,1]]);rund=.6*L}
+  if(m==='knie'&&zurueck){B=v3k(e,[[0,0],[.35,0],[1,1]]);A=v3k(e,[[0,0],[.3,1],[1,1]]);L=v3k(e,[[0,0],[.5,1],[1,1]])}
+  K.rumpf([15.5-34.5*B,27,0],{v:v0+(v1-v0)*L,kopf:-(v0+(v1-v0)*L)*.45,rund});
+  K.beide((s,d)=>{K.bein(s,[40,15,d*8],[.3,1,d*.12]);K.fuss(s,.78-.28*(1-B),.05);
+    const S=K.o['s'+s],y=50,ueber=m==='knie'&&zurueck?11*Math.sin(Math.PI*Math.min(1,Math.max(0,(1-B)*1.1)))*A:0,g=[S[0]+Math.sqrt(43.3*43.3-(S[1]-y)**2-4),y,d*10],z=m==='lehne'?[K.o.nk[0]+15,K.o.nk[1]-6,d*10]:v3a(v3a(K.o.nk,K.f,14.5),K.up,-18).map((x,i)=>i===2?d*10:x);
+    K.arm(s,v3a(v3m(g,z,A),[0,ueber,0]),[-.7,-.75,d*.5])});
+  K.o.scapRet=A;return K.o};
 
 // ---------- Schultern und Arme ----------
 const kurzArm=(K,s)=>{const d=sr(s),S=K.o['s'+s];K.arm(s,[S[0]+2,S[1]-42.5,S[2]+d*3],[-1,0,d*.3])};
@@ -3988,7 +4076,9 @@ V3.khseitbeuge=e=>{const K=stehen(K3(e),{});const p=K.o.pel;K.rumpf(p,{s:K.mix(0
 V3.schlitten=(e,rep)=>{const K=K3(e),a=33*V3_R;K.rumpf([-18,48,0],{up:[Math.cos(a),Math.sin(a),0],kopf:-12});K.beide((s,d)=>{const t=s==='r'?e:1-e,l=5*Math.sin(Math.PI*e)*(s==='r'?1:0);K.bein(s,[-66+40*t,zehHoehe(.85)+l*(s==='r'?1:0),d*8],[1,-.35,0]);K.fuss(s,-.85,0);K.arm(s,[56,64,d*15],[-.3,-1,d*.3])});return K.o};
 
 // ---------- Beschriftung, Tempo und Ablauf, wo das Grundmuster nicht passt ----------
+PAT.ergo={...PAT.row,k:'ergo',sc:0};ANI.rudergeraet='ergo';
 const V3_ABLAUF={
+  rudergeraet:{t:[.9,.12,1.9,.12],l:['Durchziehen','Vorrollen'],c:null,tx:'Der Zug ist kräftig, der Weg nach vorn dauert etwa doppelt so lange. '},
   brustpresse:{l:['Zurück','Drücken']},schraegmasch:{l:['Zurück','Drücken']},ballseitstuetz:{t:[.5,20,.5,0]},
   copenhagen:{t:[1,15,1,.5],l:['Hüfte heben','Senken'],c:null},seitstuetzhub:{t:[1.2,.4,1.6,.3],l:['Heben','Senken'],c:0},stuetzhueft:{t:[1.2,.1,1.2,.1],l:['Rechts','Links'],c:null},
   bodysaw:{t:[1.5,.3,1.5,.3],l:['Zurück','Vor'],c:1},reverseplank:{t:[1,15,1,.5],l:['Hüfte heben','Absenken'],c:null},krebsgang:{t:[.7,.1,.7,.1],l:['Schritt','Schritt'],c:null},
@@ -4005,16 +4095,163 @@ const V3_ABLAUF={
 const V3_PAT={};
 Object.keys(V3_ABLAUF).forEach(id=>{const {b_,...q}=V3_ABLAUF[id],alt=PAT[ANI[id]];if(alt)V3_PAT[id]={...alt,...(b_?{k:b_,b:PAT[b_].b,p:PAT[b_].p,v:undefined}:{}),...q}});
 const V3_WT={ballbank:'db',multipresse:'bb',multibank:'bb'}; // Gewicht, das nicht im Gerätenamen steckt
-const V3_BLICK={clamshell:24,seitbeinheben:20}; // Kamerawinkel
+const V3_RAHMEN={rudergeraet:[[106,30,8],[-34,8,0]]}; // Punkte am Gerät, die im Bild bleiben sollen
+const V3_BLICK={rudergeraet:50,clamshell:24,seitbeinheben:20}; // Kamerawinkel
 const patOf=id=>V3_PAT[id]||PAT[ANI[id]];
 // Einfache 2D-Zeichnung aus denselben Haltungen (Seitenansicht, leicht von vorn)
 function drawV3(id,e,P,G){
-  const J=V3[id](e,0,0,G),q=a=>[100+a[0]*.94+a[2]*.36,150-a[1]*.92+a[2]*.16],m=[J.pel,J.nk,J.hd,J.wl,J.wr,J.zl,J.zr].map(q),xs=m.map(p=>p[0]),ver=100-(Math.min(...xs)+Math.max(...xs))/2,p=k=>{const a=q(J[k]);return [a[0]+ver,a[1]]};
+  const J=j3(P,e,G,id,0,0),q=a=>[100+a[0]*.94+a[2]*.36,150-a[1]*.92+a[2]*.16],m=[J.pel,J.nk,J.hd,J.wl,J.wr,J.zl,J.zr].map(q),xs=m.map(p=>p[0]),ver=100-(Math.min(...xs)+Math.max(...xs))/2,p=k=>{const a=q(J[k]);return [a[0]+ver,a[1]]};
   const hint='#8493A8',vorn='#0F1B2D',bein=(s,c)=>LN(p('h'+s),p('k'+s),c,9)+LN(p('k'+s),p('z'+s),c,8),arm=(s,c)=>LN(p('s'+s),p('e'+s),c,7)+LN(p('e'+s),p('w'+s),c,6);
   return `<svg viewBox="0 -8 200 170" class="mm" role="img" aria-label="Bewegungsanimation">${LN([10,154],[190,154],'#CBD3DD',3)}${arm('l',hint)+bein('l',hint)}${LN(p('pel'),p('nk'),'#1E78FF',15)+LN(p('sl'),p('sr'),'#1E78FF',8)}${CI(p('hd'),9.5,vorn)}${bein('r',vorn)+arm('r',vorn)}</svg>`;
 }
-return {V3,V3_WT,V3_BLICK,patOf,drawV3,v3a,v3m,v3n};
+return {V3,V3_WT,V3_BLICK,V3_RAHMEN,patOf,drawV3,v3a,v3m,v3n};
 })();
+// Typische Fehler zum Ansehen. Jede Übung zeigt normal die richtige Bewegung.
+// FE beschreibt einen Fehler: t = Knopf, h = Text „So nicht … Besser …“, f = Änderung an der richtigen Haltung, az = Blickwinkel
+// FE_ID ordnet den Übungen ihre Fehler zu. Gezeigte Fehler werden nie gespeichert.
+const fehlerVon=id=>(FE_ID[id]||[]).map(k=>({k,...FE[k]}));
+const fehlerAktiv=id=>fehlerBild.id===id&&FE[fehlerBild.k]?FE[fehlerBild.k]:null;
+// Werkzeug zum Verändern einer Haltung: Gliedmaßen behalten ihre Länge
+function mod3(J){
+  for(const k in J)if(Array.isArray(J[k]))J[k]=J[k].slice();
+  const M={J},S=['l','r'],R=Math.PI/180;
+  const achse=()=>{const up=v3n(v3a(J.nk,J.pel,-1)),sd=v3n(v3a(J.sr,J.sl,-1)),f=v3n([up[1]*sd[2]-up[2]*sd[1],up[2]*sd[0]-up[0]*sd[2],up[0]*sd[1]-up[1]*sd[0]]);return {up,sd,f}};
+  const oben=mit=>['sp','nk','sl','sr','hd',...(mit?['el','er','wl','wr']:[]),...(mit&&Array.isArray(J.g)?['g']:[]),...(mit&&J.sack?['sack']:[])];
+  const dreh=(p,m,w)=>{const c=Math.cos(w*R),s=Math.sin(w*R),x=p[0]-m[0],y=p[1]-m[1];return [m[0]+x*c+y*s,m[1]-x*s+y*c,p[2]]}; // + = nach vorn
+  const ik=(A,Z,alt,l1,l2,pol)=>{const D=v3a(Z,A,-1),l=Math.hypot(...D),m=l1+l2-.15,W=l>m?v3a(A,D,m/l):Z;return [solveIK2(A,W,l1,l2,pol?v3a(v3m(A,W,.5),pol,40):v3a(v3m(A,W,.5),v3n(v3a(alt,v3m(A,Z,.5),-1)),40)),W]};
+  M.achse=achse;
+  M.arm=(s,W,pol)=>{[J['e'+s],J['w'+s]]=ik(J['s'+s],W||J['w'+s],J['e'+s],23,21,pol);return M};
+  M.arme=f=>{S.forEach((s,i)=>f(s,i?1:-1));return M};
+  M.bein=(s,Z,pol)=>{[J['k'+s],J['z'+s]]=ik(J['h'+s],Z||J['z'+s],J['k'+s],31,31,pol);return M};
+  M.beine=f=>{S.forEach((s,i)=>f(s,i?1:-1));return M};
+  // Rundrücken (+) oder Hohlkreuz (−)
+  M.rund=(n,kopf=0)=>{const {f}=achse();J.sp=v3a(J.sp,f,-n);if(kopf)M.kopf(kopf);return M};
+  M.kopf=w=>{const {up,f}=achse(),D=v3a(J.hd,J.nk,-1),l=Math.hypot(...D),a=Math.atan2(D[0]*f[0]+D[1]*f[1]+D[2]*f[2],D[0]*up[0]+D[1]*up[1]+D[2]*up[2])+w*R;J.hd=v3a(J.nk,v3a(up.map(x=>x*Math.cos(a)),f,Math.sin(a)),l);return M};
+  // Becken verschieben, die Füße bleiben stehen
+  M.becken=(dx,dy,mit=true)=>{
+    const mv=y=>{for(const k of ['pel','hl','hr',...oben(mit)]){J[k][0]+=y?0:dx;J[k][1]+=y||dy}};mv(0);
+    for(let i=0;i<40&&S.some(s=>Math.hypot(...v3a(J['z'+s],J['h'+s],-1))>61.8);i++)mv(-.4);
+    S.forEach(s=>M.bein(s));if(!mit)S.forEach(s=>M.arm(s));return M};
+  // Oberkörper um die Hüfte kippen
+  M.kipp=(w,mit=true)=>{for(const k of oben(mit))J[k]=dreh(J[k],J.pel,w);if(!mit)S.forEach(s=>M.arm(s));return M};
+  // Hüfte heben oder senken, Schultern, Hände und Füße bleiben
+  M.huefte=dy=>{const p0=J.pel.slice(),n=J.nk,p=[p0[0],p0[1]+dy,p0[2]],D=v3a(p,n,-1),l=Math.hypot(...D),q=v3a(n,D,41/l),v=v3a(q,p0,-1);J.pel=q;for(const k of ['hl','hr'])J[k]=v3a(J[k],v);if(Array.isArray(J.g))J.g=v3a(J.g,v);J.sp=v3a(J.sp,v,.62);S.forEach(s=>M.bein(s,null));return M};
+  // Schultern Richtung Ohren
+  M.ohren=n=>{const {up}=achse();for(const k of ['sl','sr'])J[k]=v3a(J[k],up,n);J.hd=v3a(J.hd,up,-n*.3);S.forEach(s=>M.arm(s));return M};
+  // Oberarm um die Schulter drehen (+ = nach vorn oben), der Unterarm behält seine Richtung
+  M.oberarm=w=>{S.forEach(s=>{if(w>0&&J['e'+s][1]-J['w'+s][1]>19)return;const E=dreh(J['e'+s],J['s'+s],-w),v=v3a(E,J['e'+s],-1);J['e'+s]=E;J['w'+s]=v3a(J['w'+s],v)});return M};
+  // Schultergürtel um die Längsachse drehen, + = rechte Schulter nach hinten. fest: diese Hand bleibt liegen
+  M.drehen=(w,fest)=>{const {f}=achse(),c=Math.cos(w*R),n=Math.sin(w*R);S.forEach((s,i)=>{const d=i?1:-1,D=v3a(J['s'+s],J.nk,-1),neu=v3a(J.nk,v3a(D.map(x=>x*c),f,-d*n*11.8)),v=v3a(neu,J['s'+s],-1);J['s'+s]=neu;if(fest===s||fest==='beide')M.arm(s);else{J['e'+s]=v3a(J['e'+s],v);J['w'+s]=v3a(J['w'+s],v)}});return M};
+  // Knie nach innen: nur das genannte Bein oder beide
+  M.innen=(t,nur)=>{S.forEach((s,i)=>{if(nur&&nur!==s)return;const d=i?1:-1,m=v3m(J['h'+s],J['z'+s],.5),D=v3a(J['k'+s],m,-1),l=Math.hypot(...D);if(l<2)return;for(let q=1.15*t;q>0;q-=.06){const K=solveIK2(J['h'+s],J['z'+s],31,31,v3a(m,v3n(v3a(v3n(D),[0,0,-d],q)),40));if(K[2]*d>=(nur?-3:3.2)||q<.07){J['k'+s]=K;break}}});return M};
+  // Alles außer den Händen um die Hände pendeln lassen
+  M.pendel=w=>{const m=v3m(J.wl,J.wr,.5);for(const k of ['pel','hl','hr','kl','kr','zl','zr',...oben(false),'el','er'])J[k]=dreh(J[k],m,w);return M};
+  M.vorn=()=>J.zl[0]>J.zr[0]+3||J.zl[1]>J.zr[1]+8?'l':'r';
+  return M;
+}
+const feBogen=e=>Math.sin(Math.PI*Math.min(1,Math.max(0,e)));
+const FE={
+  // Heben und Hüftbeuge
+  rund:{t:'Rücken rund',h:'So nicht: Der Rücken macht einen Buckel. Besser: Brust raus, Rücken lang, die Bewegung kommt aus der Hüfte.',f:(M,e)=>M.rund(15*(.2+.8*e),22*e)},
+  weg:{t:'Zu weit weg',h:'So nicht: Das Gewicht hängt weit vor dem Körper. Besser: dicht an den Beinen entlangführen, das entlastet den unteren Rücken.',f:(M,e)=>M.arme(s=>{const S=M.J['s'+s],W=M.J['w'+s],x=W[0]+15*Math.min(1,e*1.6),dz=W[2]-S[2];M.arm(s,[x,S[1]-Math.sqrt(Math.max(60,43.6*43.6-(x-S[0])**2-dz*dz)),W[2]])})},
+  po:{t:'Po zuerst hoch',h:'So nicht: Beim Anheben schießt der Po hoch und der Rücken macht den Rest. Besser: Hüfte und Schultern heben sich gleichzeitig.',f:(M,e,r,ph)=>{const t=ph>=2?feBogen(Math.min(1,e*1.15)):0;M.becken(-5*t,15*t);M.kipp(30*t);M.arme(s=>{const S=M.J['s'+s];M.arm(s,[Math.max(6,S[0]-2),Math.max(14,S[1]-43),M.J['w'+s][2]])})}},
+  knieviel:{t:'Knie statt Hüfte',h:'So nicht: Daraus wird eine Kniebeuge. Besser: Knie nur leicht beugen und die Hüfte weit nach hinten schieben.',f:(M,e)=>{M.becken(9*e,-17*e);M.kipp(-32*e);M.arme(s=>{const S=M.J['s'+s];M.arm(s,[Math.max(S[0]+4,M.J['k'+s][0]+7*e),S[1]-42.5,M.J['w'+s][2]])})}},
+  // Kniebeugen und Ausfallschritte
+  innen:{t:'Knie nach innen',h:'So nicht: Die Knie kippen zueinander. Besser: Die Knie zeigen in dieselbe Richtung wie die Fußspitzen.',az:66,f:(M,e)=>M.innen(e)},
+  innenp:{t:'Knie nach innen',h:'So nicht: Die Knie kippen zueinander. Besser: Die Knie zeigen in dieselbe Richtung wie die Fußspitzen.',f:(M,e,r,ph)=>M.innen(1.2-e)},
+  innen1:{t:'Knie nach innen',h:'So nicht: Das vordere Knie kippt nach innen. Besser: Es bleibt über dem Fuß.',az:66,f:(M,e)=>M.innen(e,M.vorn())},
+  kippen:{t:'Kippt nach vorn',h:'So nicht: Der Oberkörper klappt nach vorn. Besser: Bauch fest, Brust bleibt oben, das Gewicht liegt auf dem ganzen Fuß.',f:(M,e)=>{M.becken(-5*e,6*e);M.kipp(26*e)}},
+  kippen1:{t:'Kippt nach vorn',h:'So nicht: Der Oberkörper fällt nach vorn. Besser: Bauch fest und möglichst aufrecht bleiben.',f:(M,e)=>M.kipp(32*e)},
+  ferse:{t:'Fersen hoch',h:'So nicht: Die Fersen heben ab. Besser: Der ganze Fuß bleibt am Boden. Klappt das nicht, geh weniger tief oder stell die Fersen leicht erhöht.',f:(M,e)=>{const a=.55*e;M.J.fu={l:{r:-a,g:.2},r:{r:-a,g:.2}};M.beine(s=>{M.J['z'+s][1]=2.4*Math.cos(a)+9*Math.sin(a);M.J['z'+s][0]+=1.5*e});M.becken(9*e,0)}},
+  halb:{t:'Zu wenig tief',h:'So nicht: Nach der halben Strecke ist Schluss. Besser: so tief, wie du es sauber kannst. Unten arbeiten die Muskeln besonders wirksam.',e:e=>e*.45},
+  wandhoch:{t:'Zu hoch',h:'So nicht: Du sitzt nur halb. Besser: Rutsch hinunter, bis die Oberschenkel fast waagerecht sind.',e:e=>e*.45},
+  gesaess:{t:'Po hebt ab',h:'So nicht: Ganz unten rollt der Po vom Polster und der untere Rücken wird rund. Besser: nur so tief, wie der Po liegen bleibt.',f:(M,e)=>{const {up,f}=M.achse(),t=e*e;for(const k of ['pel','hl','hr'])M.J[k]=v3a(v3a(M.J[k],f,8*t),up,3*t);M.beine(s=>M.bein(s))}},
+  hueftknick:{t:'Hüfte knickt',h:'So nicht: Der Po geht nach hinten. Besser: Von den Knien bis zum Kopf bleibt eine gerade Linie.',f:(M,e)=>M.kipp(44*feBogen(e*.85),true)},
+  // Drücken
+  ell90:{t:'Ellbogen zu weit ab',h:'So nicht: Die Ellbogen stehen rechtwinklig ab. Besser: schräg zum Körper führen, etwa in der Mitte zwischen Rippen und Schulterlinie.',f:(M,e)=>M.arme((s,d)=>{const S=M.J['s'+s],W=M.J['w'+s],{up}=M.achse(),t=e,v=(S[0]-W[0])*up[0]+(S[1]-W[1])*up[1];M.arm(s,v3a(v3a(W,up,v*t),[0,0,d*Math.max(0,25-Math.abs(W[2]))*t]),[up[0]*.15,up[1]*.15-.15,d])})},
+  ell90m:{t:'Ellbogen zu hoch',h:'So nicht: Die Ellbogen sind auf Schulterhöhe. Besser: etwas tiefer führen, das ist angenehmer für die Schulter.',f:(M,e)=>M.arme((s,d)=>{const S=M.J['s'+s],W=M.J['w'+s];M.arm(s,[W[0],W[1]+(S[1]+1-W[1])*e,d*(Math.abs(W[2])+4*e)],[-.35,.15+.5*e,d*1.2])})},
+  poHoch:{t:'Po hebt ab',h:'So nicht: Der Po drückt sich von der Bank. Besser: Po, Schultern und Kopf bleiben liegen, die Füße stehen fest.',f:(M,e)=>{M.huefte(11*(.3+.7*e));M.rund(-5)}},
+  haengt:{t:'Hüfte hängt durch',h:'So nicht: Der Bauch sackt ab. Besser: Bauch und Po fest anspannen, der Körper ist eine gerade Linie.',f:M=>{M.huefte(-9);M.rund(-3)}},
+  haengtS:{t:'Hüfte hängt durch',h:'So nicht: Die Hüfte sinkt zum Boden. Besser: hochdrücken, bis der Körper eine gerade Linie ist.',f:M=>M.huefte(-11)},
+  haengtA:{t:'Hüfte hängt durch',h:'So nicht: Der Po hängt nach unten. Besser: Po fest anspannen, der Körper bleibt eine gerade Linie.',f:M=>M.huefte(-10)},
+  poOben:{t:'Po zu hoch',h:'So nicht: Der Po ragt nach oben. Besser: Hüfte senken, bis Schultern, Hüfte und Füße auf einer Linie liegen.',f:M=>M.huefte(17)},
+  ell90p:{t:'Ellbogen zu weit ab',h:'So nicht: Von oben sieht dein Körper aus wie ein T. Besser: Die Ellbogen zeigen schräg nach hinten, wie ein Pfeil.',az:58,f:(M,e)=>M.arme((s,d)=>{const W=M.J['w'+s];M.arm(s,[W[0]-5,W[1],W[2]+d*7],[.05,.25,d*1.5])})},
+  hohlkreuz:{t:'Hohlkreuz',h:'So nicht: Du lehnst dich zurück und drückst aus dem Rücken. Besser: Po und Bauch fest, Rippen unten. Geht das nicht, nimm weniger Gewicht.',f:(M,e)=>{const t=.25+.75*e;M.becken(8*t,0);M.kipp(-19*t);M.rund(-9*t)}},
+  hohlsitz:{t:'Hohlkreuz',h:'So nicht: Der untere Rücken löst sich weit vom Polster. Besser: Bauch fest und den Rücken an der Lehne lassen.',f:(M,e)=>{M.rund(-13*(.25+.75*e));M.kipp(-6*e)}},
+  vorbei:{t:'Bahn nach vorn',h:'So nicht: Das Gewicht wandert vor den Körper. Besser: gerade nach oben, am Ende steht es über Schultern und Füßen.',f:(M,e)=>M.arme(s=>{const S=M.J['s'+s],W=M.J['w'+s],x=W[0]+21*e;if(W[1]<S[1]-20)return;M.arm(s,[x,Math.min(W[1],S[1]+Math.sqrt(Math.max(9,43.6*43.6-(x-S[0])**2-(W[2]-S[2])**2))),W[2]])})},
+  // Ziehen
+  aufrichten:{t:'Mit Schwung',h:'So nicht: Der Oberkörper reißt das Gewicht hoch. Besser: Der Rücken bleibt ruhig in seiner Neigung, nur die Arme ziehen. Sonst weniger Gewicht.',f:(M,e)=>{M.becken(7*e,3*e);M.kipp(-34*e)}},
+  dreht:{t:'Rumpf dreht auf',h:'So nicht: Die Schulter dreht nach oben mit. Besser: Schultern bleiben auf einer Höhe, nur der Arm zieht.',f:(M,e)=>M.drehen(48*e,'l')},
+  wippen:{t:'Mit Schwung',h:'So nicht: Der Oberkörper wippt vor und zurück. Besser: aufrecht bleiben, höchstens leicht mitgehen.',f:(M,e)=>M.kipp(22-52*e)},
+  rundsitz:{t:'Rücken rund',h:'So nicht: Du sinkst in dich zusammen. Besser: groß machen, Brust raus, dann ziehen.',f:M=>M.rund(12,24)},
+  ohren:{t:'Schultern hoch',h:'So nicht: Die Schultern wandern zu den Ohren. Besser: Schultern unten lassen und mit den Ellbogen ziehen.',f:(M,e)=>M.ohren(8.5*(.25+.75*e))},
+  zurueck:{t:'Zu weit zurück',h:'So nicht: Du legst dich hinein und ziehst mit Schwung. Besser: nur leicht zurücklehnen und dort bleiben.',f:(M,e)=>M.kipp(-34*e)},
+  nacken:{t:'In den Nacken',h:'So nicht: Die Stange geht hinter den Kopf. Besser: vor dem Gesicht zur oberen Brust ziehen, das ist für die Schultern angenehmer.',f:(M,e)=>{M.kipp(6*e);M.kopf(30*e);M.arme((s,d)=>{const S=M.J['s'+s],W=M.J['w'+s];M.arm(s,[S[0]-7-3*e,e>.5?Math.max(S[1]+6,W[1]):W[1],W[2]],[-.3,-1,d*.4])})}},
+  halbhoch:{t:'Halber Weg',h:'So nicht: Auf halber Höhe ist Schluss. Besser: weniger Wiederholungen oder leichter, dafür ganz nach oben und wieder ganz nach unten.',e:e=>e*.45},
+  pendeln:{t:'Schwung holen',h:'So nicht: Der Körper pendelt. Besser: Bauch anspannen, ruhig hängen und langsam bewegen.',f:(M,e,r,ph)=>M.pendel(16*Math.sin(Math.PI*(ph>=2?2-e:e)+.6))},
+  // Schultern
+  schwung:{t:'Mit Schwung',h:'So nicht: Hüfte und Rücken schleudern das Gewicht hoch. Besser: Der Körper steht still. Sonst weniger Gewicht nehmen.',f:(M,e)=>{const t=feBogen(e*.9+.05);M.becken(9*t,0);M.kipp(9*(1-e)-20*t);M.rund(-5*t)}},
+  zuhoch:{t:'Zu hoch',h:'So nicht: Die Arme gehen weit über die Schultern. Besser: Auf Schulterhöhe ist Schluss, die Schultern bleiben unten.',f:(M,e)=>{M.ohren(5*e);M.arme((s,d)=>{const S=M.J['s'+s],W=M.J['w'+s],w=62*e*Math.PI/180,y=W[1]-S[1],z=(W[2]-S[2])*d;M.arm(s,[W[0],S[1]+y*Math.cos(w)+z*Math.sin(w),S[2]+d*(z*Math.cos(w)-y*Math.sin(w))])})}},
+  zuweit:{t:'Zu weit hinten',h:'So nicht: Die Arme werden weit hinter den Körper gerissen. Besser: Stopp, wenn sie auf einer Linie mit den Schultern sind.',f:(M,e)=>M.arme((s,d)=>{const {f}=M.achse();M.arm(s,v3a(M.J['w'+s],f,-17*e))})},
+  offen:{t:'Zu weit geöffnet',h:'So nicht: Die Arme gehen tief hinter die Schultern. Besser: nur so weit öffnen, wie du eine angenehme Dehnung in der Brust spürst.',f:(M,e)=>M.arme(s=>{const {f}=M.achse(),W=v3a(M.J['w'+s],f,-19*(1-e)),S=M.J['s'+s],D=v3a(W,S,-1),l=Math.hypot(...D);M.arm(s,v3a(S,D,(l+(43.6-l)*(1-e))/l))})},
+  fptief:{t:'Zu tief gezogen',h:'So nicht: Die Hände landen an der Brust. Besser: zum Gesicht ziehen, die Ellbogen bleiben auf Schulterhöhe.',f:(M,e)=>M.arme((s,d)=>{const W=M.J['w'+s];M.arm(s,[W[0]+3*e,W[1]-25*e,W[2]],[-.8,-1,d*.5])})},
+  // Arme
+  ellvor:{t:'Ellbogen wandern',h:'So nicht: Die Ellbogen gehen nach vorn, dann hilft die Schulter mit. Besser: Sie bleiben neben dem Körper.',f:(M,e)=>M.oberarm(42*e)},
+  nichtlang:{t:'Nicht gestreckt',h:'So nicht: Unten fehlt der halbe Weg. Besser: langsam ablassen, bis die Arme fast gestreckt sind.',e:e=>.42+.58*e},
+  tdruck:{t:'Körper drückt mit',h:'So nicht: Du legst dich auf den Griff. Besser: aufrecht stehen, nur die Unterarme bewegen sich.',f:(M,e)=>{M.becken(-5*e,0,false);M.kipp(27*e,false);M.arme((s,d)=>M.arm(s,null,[-1,.5,d*.6]))}},
+  televor:{t:'Ellbogen wandern',h:'So nicht: Die Ellbogen gehen mit nach oben. Besser: Sie bleiben am Körper, nur die Unterarme bewegen sich.',f:(M,e)=>M.oberarm(38*(1-e))},
+  ellaus:{t:'Ellbogen gehen auf',h:'So nicht: Die Ellbogen wandern weit nach außen. Besser: Sie zeigen nach vorn und bleiben schmal.',f:(M,e)=>M.arme((s,d)=>{const S=M.J['s'+s],W=M.J['w'+s],m=v3m(S,W,.5),D=v3n(v3a(M.J['e'+s],m,-1));M.arm(s,null,v3a(D.map(x=>x*.45),[0,0,d],1))})},
+  // Rumpf
+  kopfzug:{t:'Am Kopf ziehen',h:'So nicht: Die Hände reißen den Kopf nach vorn. Besser: Finger nur anlegen, zwischen Kinn und Brust passt eine Faust.',f:(M,e)=>{const h0=M.J.hd.slice();M.kopf(42*(.2+.8*e));const v=v3a(M.J.hd,h0,-1);M.arme(s=>M.arm(s,v3a(M.J['w'+s],v)))}},
+  lwshoch:{t:'Rücken hebt ab',h:'So nicht: Der untere Rücken löst sich vom Boden. Besser: nur so tief gehen, wie er fest liegen bleibt.',f:M=>{const y=Math.min(M.J.zl[1],M.J.zr[1]),t=Math.max(.15,Math.min(1,1-(y-10)/55)),{f}=M.achse();M.J.sp=v3a(M.J.sp,f,17*t)}},
+  hohl4:{t:'Hohlkreuz',h:'So nicht: Das Bein geht zu hoch und der Rücken hängt durch. Besser: Bauch fest, das Bein nur so weit heben, wie der Rücken gerade bleibt.',f:(M,e)=>M.rund(-13*(.3+.7*e),-14*e)},
+  hohl4s:{t:'Hohlkreuz',h:'So nicht: Der Schwung kommt aus dem Rücken. Besser: aufrecht bleiben, Bauch fest, nur das Bein bewegt sich.',f:(M,e)=>{M.kipp(20*e);M.rund(-10*e)}},
+  mitdrehen:{t:'Körper dreht mit',h:'So nicht: Der Oberkörper gibt dem Zug nach. Besser: Bauch fest, Brust und Becken zeigen gerade nach vorn.',f:(M,e)=>M.drehen(-38*e)},
+  rollhohl:{t:'Hohlkreuz',h:'So nicht: Der Bauch gibt nach und der Rücken hängt durch. Besser: Po und Bauch fest, nur so weit rollen, wie der Rücken gerade bleibt.',f:(M,e)=>M.rund(-17*e,-12*e)},
+  nackenlang:{t:'Kopf im Nacken',h:'So nicht: Der Kopf wird nach oben gerissen. Besser: Blick zum Boden, der Nacken bleibt lang.',f:(M,e)=>M.kopf(-42*(.3+.7*e))},
+  // Hüfte
+  ueber:{t:'Zu weit hoch',h:'So nicht: Oben entsteht ein Hohlkreuz. Besser: Stopp, wenn Knie, Hüfte und Schultern eine Linie bilden, und den Po fest anspannen.',f:(M,e)=>{M.huefte(6*e);M.rund(-7*e)}},
+  fern:{t:'Füße zu weit weg',h:'So nicht: Die Füße stehen weit vorn, dann übernimmt die Rückseite der Oberschenkel. Besser: Oben stehen die Unterschenkel etwa senkrecht.',f:M=>M.beine(s=>{const Z=M.J['z'+s];M.bein(s,[Z[0]+18,Z[1],Z[2]],[0,1,0])})},
+  // Kettlebell-Swing
+  swhocke:{t:'Kniebeuge',h:'So nicht: Du gehst in die Knie. Besser: Die Hüfte schiebt nach hinten, die Knie beugen sich nur leicht.',f:(M,e)=>{const t=1-Math.min(1,e*1.4);M.becken(7*t,-19*t);M.kipp(-28*t);M.arme(s=>{const W=M.J['w'+s];M.arm(s,[W[0]+9*t,Math.max(16,W[1]),W[2]])})}},
+  swarme:{t:'Arme heben',h:'So nicht: Die Schultern ziehen die Kugel hoch. Besser: Der Schwung kommt aus der Hüfte, etwa auf Brusthöhe ist Schluss.',f:(M,e)=>M.arme(s=>{const S=M.J['s'+s],W=M.J['w'+s],w=(W[0]-S[0]>12?48:0)*Math.max(0,e*1.5-.5)*Math.PI/180,x=W[0]-S[0],y=W[1]-S[1];M.arm(s,[S[0]+x*Math.cos(w)-y*Math.sin(w),S[1]+x*Math.sin(w)+y*Math.cos(w),W[2]])})},
+  // Dips
+  dtief:{t:'Zu tief',h:'So nicht: Die Schultern sinken weit unter die Ellbogen. Besser: Stopp, wenn die Oberarme etwa waagerecht sind.',f:(M,e)=>{const J=M.J;for(const k of ['pel','hl','hr','kl','kr','zl','zr','sp','nk','hd','sl','sr'])J[k][1]-=8*e;M.arme(s=>M.arm(s));M.ohren(4*e)}},
+  bweg:{t:'Zu weit weg',h:'So nicht: Der Körper ist weit vor der Bank, das zieht an den Schultern. Besser: dicht an der Kante hinuntergehen.',f:(M,e)=>{const J=M.J;for(const k of ['pel','hl','hr','sp','nk','hd','sl','sr'])J[k][0]+=13;M.beine(s=>M.bein(s));M.arme(s=>M.arm(s))}},
+  wadehalb:{t:'Halber Weg',h:'So nicht: Du wippst nur ein bisschen. Besser: unten kurz dehnen, dann ganz hoch auf die Zehen.',e:e=>.42+e*.16},
+  // Rudergerät, die Haltungen stehen in 16a
+  r_arme:{gk:'arme',t:'Arme zu früh',h:'So nicht: Die Arme ziehen, bevor die Beine gedrückt haben. Besser: Die Arme bleiben lang, bis die Beine fast gestreckt sind.'},
+  r_sitz:{gk:'sitz',t:'Sitz rollt weg',h:'So nicht: Der Po rutscht nach hinten, aber der Griff bleibt stehen. Besser: Bauch fest, Sitz und Griff bewegen sich gleichzeitig.'},
+  r_lehne:{gk:'lehne',t:'Zu weit zurück',h:'So nicht: Der Oberkörper legt sich fast hin und der Griff geht zum Hals. Besser: nur leicht zurücklehnen, der Griff kommt zum unteren Rand der Brust.'},
+  r_knie:{gk:'knie',t:'Knie zu früh',h:'So nicht: Auf dem Weg nach vorn kommen die Knie hoch, bevor die Hände vorbei sind. Besser: erst die Arme strecken, dann vorbeugen, dann die Knie beugen.'}
+};
+const FE_ID={};
+[['rudergeraet','r_arme r_sitz r_lehne r_knie'],
+ ['kreuz','rund weg po'],['sumo','rund innen'],['rdl khrdl khkreuz','rund knieviel weg'],['goodmorning sandbaggm','rund knieviel'],
+ ['knie frontknie multipresse','innen kippen ferse halb'],['goblet airsquat khknie zercher lhoverhead sandbagkniebeuge','innen kippen ferse'],['minibandsq sumosq thruster khthruster wallball sprungknie frosch','innen'],['wandsitz','wandhoch'],
+ ['aus ausfallrueck khlunge khsplit lhlunge bulgar kbausfall slingausfall','innen1 kippen1'],['stepup','innen1 kippen1'],['presse beinpresseein','innenp gesaess'],['nordic','hueftknick'],
+ ['bank schraeg khbank khschraeg multibank','ell90 poHoch'],['lhdecline floorpress lhfloor ballbank','ell90'],['brustpresse schraegmasch','ell90m'],
+ ['liege inclinepush declinepush knieliege slingliege ballliege wandliege','haengt poOben ell90p'],['diamant spiderman archer','haengt poOben'],
+ ['schulter lhschulter lhmilitary khdrueckenein kbpress kbdoppel bandschulter sandbagpress','hohlkreuz vorbei'],['arnold khsitz schulterpresse','hohlsitz'],
+ ['seit seithebenkabel ytband','schwung zuhoch ohren'],['khseit','zuhoch ohren'],['frontheben lhfrontheben frontkabel','schwung'],['vorgebeugtheben','aufrichten rund'],['revfly','zuweit ohren'],['facepull slingfacepull','fptief'],
+ ['langrudern lhrudernunter khvorg kbrudernbeide tbar','aufrichten rund'],['pendlay kbrudern','rund'],['khrudern','dreht rund'],['rudern seilrudern','wippen rundsitz ohren'],['bandrudern','wippen ohren'],['ruderm','ohren'],
+ ['latzug','zurueck nacken ohren'],['latzugeng latuntergriff','zurueck ohren'],['klimm klimmbreit klimmeng','halbhoch pendeln'],['australian ruderschlinge','haengtA'],['beinhebenhang','pendeln'],
+ ['curl langcurl szcurl hammer zottman khalt revcurl kabelcurl kabelhammer bandcurl','schwung ellvor nichtlang'],['inclinecurl khcurlsitz','ellvor nichtlang'],['scottcurl konzcurl','nichtlang'],
+ ['trizeps kabeltrizeps pushdownrev','televor tdruck'],['stirndruecken khtriz overheadtri lhtrizeps','ellaus'],
+ ['dips slingdips','dtief'],['bankdip','bweg'],['fliegende khfliege butterfly','offen'],
+ ['plank','haengt poOben'],['ballplank bodysaw schulterklopf mountain kneeup','haengt poOben'],['seitplank seitstuetzhub','haengtS'],['reverseplank','haengtA'],
+ ['crunch situp ballcrunch schraegcrunch','kopfzug'],['beinhebenliegend deadbug schraegbeinheben slingbeinheben flutter','lwshoch'],['birddog donkey','hohl4'],['kabelkick','hohl4s'],['pallof kabelholz','mitdrehen'],['bauchroller lhabrollen ballrollout','rollhohl'],['superman supermandiag','nackenlang'],
+ ['hipthrust hueft khhueft lhhipbridge minibruecke','ueber fern'],['kbswing kbswing1','swhocke swarme'],['waden khwade wadenstehend wadenein sitzwaden wadenpresse','wadehalb']
+].forEach(([ids,k])=>ids.split(' ').forEach(id=>{FE_ID[id]=k.split(' ')}));
+// Haltung mit Fehler: erst die richtige Bewegung rechnen, dann verändern
+function j3(P,e,G,id,rep=0,ph=0){
+  const F=fehlerAktiv(id);if(!F)return j3Richtig(P,e,G,id,rep,ph);
+  const J=j3Richtig(P,F.e?F.e(e):e,F.gk?{...G,gk:F.gk}:G,id,rep,ph);if(F.f)F.f(mod3(J),e,rep,ph);return J;
+}
+function fehlerBox(id){
+  const l=fehlerVon(id);if(!l.length)return griffHinweis(id);const a=fehlerAktiv(id);
+  return `<div class="fe-w"><p class="fe-t">Typische Fehler ansehen</p><div class="gw-l" role="group" aria-label="Richtige Bewegung oder Fehler zeigen"><button type="button" class="${a?'':'on'}" data-a="fehlerW" data-i="${id}:" aria-pressed="${!a}">Richtig</button>${l.map(v=>`<button type="button" class="${a===FE[v.k]?'on ':''}f" data-a="fehlerW" data-i="${id}:${v.k}" aria-pressed="${a===FE[v.k]}">${v.t}</button>`).join('')}</div></div>${a?`<p class="gw-h f">${X(a.h)}</p>`:griffHinweis(id)}`;
+}
 
 // === PROCEDURAL STUDIO PBR TEXTURES & SAFE IBL ===
 function mkStudioEnv(rd){
@@ -4925,7 +5162,7 @@ function make3D(host,P,view,G,id){
     }
   }
   const lineM=new T.LineBasicMaterial({color:0x8e9aab});
-  if((P.p==='h'||P.p==='f')&&!aniCAB&&!V3G[id])for(const k of 'lr'){
+  if((P.p==='h'||P.p==='f')&&!aniCAB&&!V3G[id]&&!V3Z[id])for(const k of 'lr'){
     const geo=new T.BufferGeometry().setFromPoints([V([0,0,0]),V([0,1,0])]),ln=new T.Line(geo,lineM);sc.add(ln);
     dyn.push(()=>{const w=Jn['w'+k],t=P.p==='h'?[w[0],175,w[2]]:[w[0]+50,w[1],w[2]];geo.setFromPoints([V(w),V(t)])});
   }
@@ -5215,6 +5452,7 @@ function make3D(host,P,view,G,id){
     else if(C.att==='sz'){const fr=[-1,-.62,-.3,.3,.62,1],of=[0,1.8,-1.8,-1.8,1.8,0],pt=i=>()=>{const u=un(R(),W()),h=Math.hypot(R()[0]-W()[0],R()[1]-W()[1],R()[2]-W()[2])/2+14,m=m3();return [m[0]+u[0]*fr[i]*h,m[1]+u[1]*fr[i]*h+of[i],m[2]+u[2]*fr[i]*h]};for(let i=0;i<5;i++)rod(1.35,steel,pt(i),pt(i+1));bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='lat'){rod(1.35,steel,()=>ext(W(),R(),8),()=>ext(R(),W(),8));for(const s of[0,1]){const A=()=>s?ext(R(),W(),8):ext(W(),R(),8);rod(1.35,steel,A,()=>{const d=dv(m3()),u=un(s?R():W(),s?W():R());return ad(ad(A(),d,-11),u,5)})}bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='v'){const ap=apex(16);rod(1.1,steel,W,ap);rod(1.1,steel,R,ap);for(const f of[W,R])rod(1.6,iron,()=>ad(f(),[1,0,0],-5),()=>ad(f(),[1,0,0],5));bl(2.4,iron,ap);cable(ap,pm)}
+    else if(C.att==='par'){const ap=apex(13);rod(1.35,steel,()=>ad(W(),dv(m3()),8),()=>ad(R(),dv(m3()),8));for(const f of[W,R]){rod(1.5,iron,()=>ad(f(),[0,1,0],-5),()=>ad(f(),[0,1,0],5));for(const y of[-5,5])rod(.9,steel,()=>ad(f(),[0,1,0],y),()=>ad(f(),dv(m3()),8))}bl(2.2,iron,()=>ad(m3(),dv(m3()),8));rod(1,steel,()=>ad(m3(),dv(m3()),8),ap);cable(ap,pm)}
     else if(C.att==='rope'){const ap=apex(10);rod(1.2,ropm,ap,()=>ext(W(),R(),3));rod(1.2,ropm,ap,()=>ext(R(),W(),3));bl(2.6,iron,()=>ext(W(),R(),3));bl(2.6,iron,()=>ext(R(),W(),3));bl(2.1,iron,ap);cable(ap,pm)}
     else if(C.att==='cuff'){const ring=sh(new T.Mesh(new T.TorusGeometry(4.4,1.2,10,22),iron));sc.add(ring);dyn.push(()=>{ring.position.copy(V(Jn.zr));ring.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),V(Jn.zr).sub(V(Jn.kr)).normalize())});bl(2.0,steel,()=>Jn.zr);cable(()=>Jn.zr,pm)}
     else{const lat=Math.abs(pm[2]-m0[2])>Math.abs(C.dx);(C.one?[R]:[W,R]).forEach((f,i)=>{const pp=C.sides&&!C.one?pls[i]:pm,ax=lat?[1,0,0]:[0,0,1],ap=()=>ad(f(),dv(f()),5);rod(1.4,iron,()=>ad(f(),ax,-5),()=>ad(f(),ax,5));rod(.95,steel,f,ap);bl(2.1,steel,ap);cable(ap,pp)})}
@@ -5471,7 +5709,7 @@ function make3D(host,P,view,G,id){
   const tx=(Math.min(...xs)+Math.max(...xs))/2+(P.k==='lpress'?12:(P.k==='lat'?14:0));
   const hochArm=P.k==='jack'||P.k==='wang'; // Hände über dem Kopf brauchen mehr Platz im Bild
   const ty=hochArm?80:Math.max(42,Math.min(92,(Math.min(...ys)+Math.max(...ys))/2+(P.k==='lat'?8:0)));
-  let az=view==='3dl'?0:view==='3df'?90:V3_BLICK[id]?V3_BLICK[id]:(P.v==='f'?64:P.k==='pend'?22:P.k==='trot'||P.k==='lrot'?28:(P.k==='lpress'?18:34));
+  let az=view==='3dl'?0:view==='3df'?90:(fehlerAktiv(id)||{}).az?fehlerAktiv(id).az:V3_BLICK[id]?V3_BLICK[id]:(P.v==='f'?64:P.k==='pend'?22:P.k==='trot'||P.k==='lrot'?28:(P.k==='lpress'?18:34));
   let el=view==='3ds'?(P.k==='lpress'?12:16):9;
   let dist=P.k==='lpress'?325:(P.k==='lat'?335:hochArm?352:P.k==='bird'?300:P.b==='quad'?270:308);
   let tAz=az,tEl=el,tDist=dist,lastT=0;
@@ -5485,7 +5723,7 @@ function make3D(host,P,view,G,id){
   };
   // Abstand so wählen, dass Kopf, Hände und Füße im Bild bleiben
   {
-    const pts=[0,.25,.5,.75,1].flatMap(q=>[0,1].flatMap(rp=>{const j=j3(P,q,G,id,rp,0);const frei=aniWT&&!J0.sack&&!V3_OHNE.has(id)?13:11,m=Array.isArray(j.g)?j.g:j.wl.map((v,i)=>(v+j.wr[i])/2);if(aniWT==='bb'&&(!NOH.has(P.k)||V3[id])&&!V3_OHNE.has(id))for(const z of[-50,50])j['s'+z]=[m[0],m[1],z];return [['hd',10],['wl',frei],['wr',frei],...(j.s50?[['s50',12],['s-50',12]]:[]),['zl',8],['zr',8],['pel',9]].flatMap(([n,r])=>[-1,1].flatMap(a=>[new T.Vector3(j[n][0]+a*r,j[n][1],j[n][2]),new T.Vector3(j[n][0],Math.max(0,j[n][1]+a*r),j[n][2])]))}));
+    const pts=(V3_RAHMEN[id]||[]).map(V).concat([0,.25,.5,.75,1].flatMap(q=>[0,1].flatMap(rp=>{const j=j3(P,q,G,id,rp,0);const frei=aniWT&&!J0.sack&&!V3_OHNE.has(id)?13:11,m=Array.isArray(j.g)?j.g:j.wl.map((v,i)=>(v+j.wr[i])/2);if(aniWT==='bb'&&(!NOH.has(P.k)||V3[id])&&!V3_OHNE.has(id))for(const z of[-50,50])j['s'+z]=[m[0],m[1],z];return [['hd',10],['wl',frei],['wr',frei],...(j.s50?[['s50',12],['s-50',12]]:[]),['zl',8],['zr',8],['pel',9]].flatMap(([n,r])=>[-1,1].flatMap(a=>[new T.Vector3(j[n][0]+a*r,j[n][1],j[n][2]),new T.Vector3(j[n][0],Math.max(0,j[n][1]+a*r),j[n][2])]))})));
     const weg=()=>{const p=new T.Vector3();cam.updateMatrixWorld();cam.updateProjectionMatrix();return Math.max(...pts.map(v=>{p.copy(v).project(cam);return Math.max(Math.abs(p.x),Math.abs(p.y))}))};
     cp(0);for(let i=0;i<14&&weg()>.96;i++){dist=tDist=dist*1.035;cp(0)}
   }
@@ -5558,6 +5796,7 @@ else if(h('rumpfdrehung'))c={...c,dz:-66,dx:0,att:'bar0'};
 else if(h('außenrotation'))c={...c,py:96,dx:0,dz:-60,one:true};
 else if(h('face pull'))c={...c,py:128,dx:74};
 else if(h('rudern'))c={...c,py:48,dx:78};
+const gv=griffVon(id);if(gv&&gv.att)c.att=gv.att;
 if(c.one&&['lat','bar','sz','rope'].includes(c.att))c.att='handle';return c}
 const MACH=new Set(['Maschine','Kabelzug','Multipresse','Laufband','Ergometer','Crosstrainer','Stepper','Liegeergometer','Indoorbike','Rudergerät']);
 function artOf(p){const q=p.days.flatMap(d=>d.ex.map(r=>ex(r[0])).filter(Boolean).map(e=>e.eq)),k=q.filter(e=>MACH.has(e)).length;return !q.length?'':k===q.length?'Maschinen':k===0?'Frei':'Gemischt'}
@@ -5567,14 +5806,14 @@ const V3_MATTE=new Set('kbfloorpress knieliege ballstrecker ballheben supermandi
 const V3_OHNE=new Set(['tbar']); // Gewicht wird als Gerät gezeichnet
 const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl'.split(' ')); // Gewicht nur in der rechten Hand
 const V3_ZWEI=new Set('kbdoppel kbrudernbeide kbausfall'.split(' ')); // zwei Kettlebells
-const V3_GRIFF=new Set('brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
+const V3_GRIFF=new Set('australian rudergeraet bandrudern brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
 const handArtV3=(id,P,G)=>{const J=j3(P,0,G,id,0,0),M=j3(P,1,G,id,0,1);return J.hand||(J.hf||M.hf?'open':J.sack?'relax':aniWT||V3_GRIFF.has(id)?'grip':'relax')};
 const V3G={},V3Z={};
 function V3_BAU(X){
   const {T,sc,add,sh,dyn,V,linkCyl,J,m,dark}=X;
   const holz=new T.MeshStandardMaterial({color:0x8d6e4c,roughness:.78,metalness:.04}),ballM=new T.MeshStandardMaterial({color:0x3f8fb0,roughness:.55,metalness:.03}),
     glasM=new T.MeshStandardMaterial({color:dark?0x8fa3bf:0x7f93ad,roughness:.9,transparent:true,opacity:.22,depthWrite:false}), // Wand vor der Figur bleibt durchsichtig
-    wandM=new T.MeshStandardMaterial({color:dark?0x2a3a52:0xc3cfdd,roughness:.9}),gurtM=new T.MeshStandardMaterial({color:0x3a4557,roughness:.85}),bandM=new T.MeshStandardMaterial({color:0xd9486a,roughness:.7}),sackM=new T.MeshStandardMaterial({color:0x5b6650,roughness:.9});
+    wandM=new T.MeshStandardMaterial({color:dark?0x2a3a52:0xc3cfdd,roughness:.9}),gurtM=new T.MeshStandardMaterial({color:0x3a4557,roughness:.85}),bandM=new T.MeshStandardMaterial({color:0xb0143c,roughness:.7}),sackM=new T.MeshStandardMaterial({color:0x5b6650,roughness:.9});
   const f=x=>typeof x==='function'?x:()=>x,B={T,m,J,bewegt:x=>dyn.push(x),holz,gurtM,bandM,
     quader(w,h,d,x,y,z=0,r=0,mat=m.darkSteel){const o=add(new T.Mesh(new T.BoxGeometry(w,h,d),mat));o.position.set(x,y,z);o.rotation.z=r;return o},
     stange(a,b,r=1.3,mat=m.steel){const o=add(new T.Mesh(new T.CylinderGeometry(r,r,1,12),mat));if(typeof a==='function'||typeof b==='function')dyn.push(()=>linkCyl(o,f(a)(J()),f(b)(J())));else linkCyl(o,a,b);return o},
@@ -5599,6 +5838,12 @@ function V3_BAU(X){
     // Griff mit Hebel vom Drehpunkt bis zur Hand
     hebel(dreh,quer=false){for(const s of 'lr'){const d=s==='r'?1:-1,P=[dreh[0],dreh[1],d*dreh[2]];B.stange(j=>[j['w'+s][0]+3,j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],P,1.6,m.darkSteel);B.stange(j=>v3a(j['w'+s],quer?[0,-6,0]:[0,0,-6*d]),j=>quer?v3a(j['w'+s],[0,6,0]):[j['w'+s][0],j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],1.5,m.iron);B.stange(j=>[j['w'+s][0]+3,j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],j=>v3a(j['w'+s],[0,0,0]),1,m.darkSteel)}},
     band(a,b){return B.stange(a,b,1.1,bandM)},
+    // Gymnastikband vom Griff zu einem festen Punkt, wird beim Dehnen dünner. quer: Griff liegt waagerecht
+    griffband(s,ziel,quer=false){const d=s==='r'?1:-1,w=j=>j['w'+s],z=f(ziel),ax=quer?[0,0,1]:[0,1,0];
+      const kn=j=>{const p=w(j);return v3a(p,v3n(v3a(z(j),p,-1)),8.5)},o=add(new T.Mesh(new T.CylinderGeometry(1,1,1,12),bandM));let L0=0;
+      B.stange(j=>v3a(w(j),ax,-5.4),j=>v3a(w(j),ax,5.4),1.7,m.iron);for(const q of[-5.4,5.4])B.stange(j=>v3a(w(j),ax,q),kn,.8,gurtM);
+      dyn.push(()=>{const a=kn(J()),b=z(J()),l=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);linkCyl(o,a,b);L0=L0||l;const r=1.35*Math.sqrt(Math.min(1.15,Math.max(.45,L0/l)));o.scale.x=o.scale.z=r});return d},
+    pfosten(x,y,z=0,h=120){B.quader(5,h,5,x,h/2,z);B.quader(30,2.4,30,x,1.2,z,0,m.iron);B.rolle([x,y,z],8,3.6,bandM)},
     // Miniband um beide Beine
     miniband(teil=.86){const p=(s,v)=>j=>{const q=v3m(j['h'+s],j['k'+s],teil),d=s==='r'?1:-1;return [q[0]+v*5.4,q[1]+(v>0?1:-1)*.5,q[2]+d*3.4]};B.band(p('l',1),p('r',1));B.band(p('l',-1),p('r',-1));for(const s of 'lr')B.band(p(s,1),p(s,-1))},
     sack(){const g=add(new T.Mesh(new T.CylinderGeometry(8.6,8.6,34,20),sackM));g.rotation.x=Math.PI/2;for(const z of[-17,17]){const e=add(new T.Mesh(new T.SphereGeometry(8.6,18,12),sackM));e.scale.z=.45;dyn.push(()=>e.position.copy(V(v3a(J().sack,[0,0,z]))))}dyn.push(()=>g.position.copy(V(J().sack)))},
@@ -5634,7 +5879,26 @@ function V3_BAU(X){
   g('supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
   g('ruderschlinge slingfacepull slingcurlarm',B=>B.schlingen([26,186,7]));
   g('slingtrizeps',B=>B.schlingen([-22,190,9]));
+  g('australian',(B,a)=>{const x=a.wl[0],y=a.wl[1];B.stange([x,y,-36],[x,y,36],1.45);for(const d of[-35,35]){B.quader(4.6,y+4,4.6,x,(y+4)/2,d);B.quader(34,2.2,10,x,1.1,d,0,B.m.iron)}});
   g('schulterblattzug',(B,a)=>{const y=a.wl[1];B.stange([0,y,-34],[0,y,34],1.45);for(const d of[-33,33]){B.quader(4.6,y+6,4.6,0,y/2+3,d);B.quader(30,2.2,10,0,1.1,d,0,B.m.iron)}});
+  // Bänder
+  g('bandrudern',(B,a)=>{const G=gripOf('bandrudern'),x=a.wl[0]+34,y=a.wl[1]-2;B.pfosten(x,y);for(const s of 'lr')B.griffband(s,[x-3,y,s==='r'?1.5:-1.5],G.k!=='N')});
+  z('bandpress',(B,a)=>{const x=a.nk[0]-46,y=a.wl[1];B.pfosten(x,y);for(const s of 'lr')B.griffband(s,[x+3,y,s==='r'?1.5:-1.5],true)});
+  z('bandpull',B=>{B.band(j=>v3a(j.wl,[0,0,-3]),j=>v3a(j.wr,[0,0,3]))});
+  z('bandcurl ytband bandschulter',B=>{for(const s of 'lr')B.griffband(s,j=>[j['z'+s][0]+3,1.2,j['z'+s][2]],true);B.band(j=>[j.zl[0]+3,1,j.zl[2]],j=>[j.zr[0]+3,1,j.zr[2]])});
+  z('bandaussen',(B,a)=>{B.pfosten(a.wr[0],a.wr[1],-58);B.griffband('r',[a.wr[0],a.wr[1],-55])});
+  z('bandinnen',(B,a)=>{B.pfosten(a.wr[0],a.wr[1],72);B.griffband('r',[a.wr[0],a.wr[1],69])});
+  // Rudergerät mit Rollsitz: Schiene, Sitz, Fußplatten, Schwungrad, Kette und Anzeige
+  g('rudergeraet',(B,a)=>{
+    B.stange([-46,14,0],[70,18,0],2.6,B.m.steel);B.stange([-40,14,0],[-40,1,0],2.2,B.m.darkSteel);B.quader(6,2.2,34,-40,1.1,0,0,B.m.iron);
+    B.stange([70,18,0],[100,14,0],2.8,B.m.darkSteel);B.quader(7,2.4,42,104,1.2,0,0,B.m.iron);B.quader(6,12,8,102,8);
+    const s=B.quader(20,4,25,0,0,0,0,B.m.padM),w=B.quader(12,4,10,0,0);B.bewegt(()=>{const x=B.J().pel[0];s.position.set(x-1,18.8,0);w.position.set(x-1,16,0)});
+    for(const d of[-8,8]){B.quader(25,2,11,45.5,15.5,d,.78,B.m.darkSteel);B.quader(2.4,2.2,12.5,43.5,20.5,d,.78,B.m.accent)}B.stange([50,16,-13],[50,16,13],1.6,B.m.darkSteel);
+    const rad=B.rolle([102,31,0],11,20,B.m.darkSteel);B.rolle([102,31,0],12.4,14,B.m.iron);B.rolle([102,31,0],13.4,3.4,B.m.steel);
+    B.quader(20,9,9,84,46,0,0,B.m.darkSteel);B.stange([88,49,0],[76,82,0],1.5,B.m.darkSteel);B.quader(2.6,13,16,74,85,0,.25,B.m.iron);
+    const m=j=>v3m(j.wl,j.wr,.5);B.stange(j=>v3a(j.wl,[0,0,-6]),j=>v3a(j.wr,[0,0,6]),1.7,B.m.iron);B.stange(m,[76,47,0],.55,B.m.steel)});
+  // Rudermaschine: zwei Hebel mit Griffen
+  z('ruderm',(B,a)=>{const q=gripOf('ruderm').k!=='N',ax=q?[0,0,1]:[0,1,0];for(const s of 'lr'){const d=s==='r'?1:-1,P=[a.wl[0]+22,8,d*20],kopf=j=>[j['w'+s][0]+9,j['w'+s][1],j['w'+s][2]];B.stange(j=>v3a(j['w'+s],ax,-6),j=>v3a(j['w'+s],ax,6),1.6,B.m.iron);for(const o of[-6,6])B.stange(j=>v3a(j['w'+s],ax,o),kopf,1,B.m.steel);B.stange(kopf,P,1.7,B.m.darkSteel)}B.rolle([a.wl[0]+22,8,0],46,2.2,B.m.steel);B.quader(60,2.4,30,a.wl[0]+4,1.2,0,0,B.m.iron)});
   // Schultern und Arme
   g('khseit',(B,a)=>B.sitz(a));
   g('konzcurl',B=>{B.kasten(-18,31,40,34,0,B.m.darkSteel)});
@@ -8986,7 +9250,7 @@ function pwaStatusCard(){
     <p class="m" style="margin:4px 0 6px;font-size:12.5px">Für 100 % Offline-Betrieb im Keller-Gym (inkl. 3D-Engine ohne Netz) nutze das PWA-Bündel (<code>index.html</code> + <code>sw.js</code> + <code>three.min.js</code> + <code>manifest.json</code>) auf GitHub Pages oder einem lokalen Server.</p>
     <div><span class="tag">Service Worker: ${swTxt}</span><span class="tag">3D-Engine: ${threeTxt}</span><span class="tag">Speicher: lokal (localStorage)</span></div>
     <div class="r">
-      <button class="b s" data-a="pwaSync">Offline-Cache prüfen</button>
+      <button class="b s" data-a="updCheck">Nach neuer Version suchen</button>
       ${S.log.length?'<button class="b s p" data-a="expWkCsv">Wochen-CSV (NWOS)</button>':''}
     </div>
   </div>`;
@@ -10945,10 +11209,11 @@ case 'tab':{
 }
 case 'open':sub={p:i};mainTab='plan';planSub='plans';break;
 case 'exo':{
+  fehlerBild={};
   if(mainTab==='plan'&&planSub==='ex')uxLast=i;
   sub={e:i,from:mainTab,p:sub&&sub.p,y:sub&&sub.e?sub.y:window.scrollY};render();window.scrollTo(0,0);return;
 }
-case 'uxNav':{if(sub&&sub.e){sub.e=i;uxLast=i;render();window.scrollTo(0,0)}return}
+case 'uxNav':{fehlerBild={};if(sub&&sub.e){sub.e=i;uxLast=i;render();window.scrollTo(0,0)}return}
 case 'uxG':{nwExF.g=i;render();const c=document.querySelector('#uxChips .on');if(c)c.scrollIntoView({block:'nearest',inline:'center'});return}
 case 'exAll':{mainTab='plan';planSub='ex';sub=null;nwPlanDet=null;wz=null;cat=false;dashSub=false;uxLast='';render();window.scrollTo(0,0);return}
 case 'back':{
@@ -11042,7 +11307,7 @@ case 'favE':tg(S.favE,i);save();break;
 case 'arch':tg(S.arch,i);save();break;
 case 'wz':wz={s:1,lv:0,n:0,a:''};break;
 case 'cat':cat=!cat;break;
-case 'ani':if(S2.wu)S2.wu.ani=null;S2.ani=S2.ani===+i?null:+i;break;
+case 'ani':fehlerBild={};if(S2.wu)S2.wu.ani=null;S2.ani=S2.ani===+i?null:+i;break;
 case 'wuDone':{
   if(!S2||!S2.wu||!S2.wu.items[+i])return;
   const it=S2.wu.items[+i];it.d=it.d?0:1;
@@ -11219,6 +11484,14 @@ case 'fibSort':{fibSort=['port','100g','si'].includes(i)?i:'port';break}
 case 'goNutrGuide':{mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;break}
 case 'nutrDayTog':{cockpitDay=nutrTodayIsTrain()?'rest':'train';break}
 case 'fd':{if(foodAct(i))return;break}
+case 'fehlerW':{const [id,k]=i.split(':');fehlerBild=k&&FE[k]?{id,k}:{};break}
+case 'griffW':{
+  const v=GRIFF_FAM.flat().find(v=>v.ex+':'+(v.k||'')===i);if(!v)return;
+  fehlerBild={};
+  if(v.k){S.grf={...S.grf,[v.ex]:v.k};save()}
+  if(sub&&sub.e&&sub.e!==v.ex){sub.e=v.ex;if(uxOffen())uxLast=v.ex}
+  break;
+}
 case 'descMode':S.nw.descMode=i==='focus'?'focus':'steps';save();break;
 case 'goNutr':{
   fdNav=[];
@@ -11228,12 +11501,14 @@ case 'goNutr':{
   return;
 }
 case 'nwRelPick':{nwRelEx=i;break}
-case 'pwaSync':{
-  if(!('serviceWorker' in navigator)){toast('Service Worker wird von diesem Browser nicht unterstützt');return}
-  if(location.protocol==='file:'){pwaSwState='file';toast('Bei direktem Datei-Öffnen (file://) ist kein Service Worker aktiv — nutze GitHub Pages oder lokalen Server.');break}
-  navigator.serviceWorker.getRegistration().then(reg=>{
-    if(reg){reg.update().then(()=>{pwaSwState='active';render();toast('Offline-Cache geprüft & aktuell!')}).catch(()=>toast('Offline — lokaler Cache aktiv'))}
-    else{navigator.serviceWorker.register('./sw.js').then(()=>{pwaSwState='active';render();toast('Offline-Service-Worker aktiviert!')}).catch(()=>{pwaSwState='file';render();toast('sw.js nicht gefunden (stelle sicher, dass sw.js im selben Ordner liegt)')})}
+case 'updLaden':{location.reload();return}
+case 'updSpaeter':{updWeg=updNeu;break}
+case 'updCheck':{
+  updWeg='';toast('Suche nach einer neuen Version …');
+  updSuchen(true).then(r=>{
+    render();
+    toast(r==='neu'?(S2?`Version ${updNeu} ist da. Du kannst sie nach dem Training laden.`:`Version ${updNeu} ist da. Tippe oben auf „Jetzt laden“.`):r==='aktuell'?'Du hast die neueste Version':r==='aus'?'Die Suche geht nur in der installierten App oder im Browser über das Internet':'Keine Verbindung. Versuch es später noch einmal.');
+    if(r==='neu'&&!S2)window.scrollTo(0,0);
   });
   return;
 }
@@ -11548,13 +11823,50 @@ if(tmEnd){syncTimer();if(tmEnd)tmr=setInterval(syncTimer,250)}
 <script>
 window.addEventListener('online',()=>{if(mainTab==='more'&&moreSub==='settings')render()});
 window.addEventListener('offline',()=>{toast('Offline-Modus aktiv — App läuft lokal weiter');if(appMode==='nwos'&&nwT==='nw_info')render()});
+// ---- Neue Version finden und anbieten ----
+const updHoeher=(a,b)=>{const p=String(a).split('.').map(Number),q=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((p[i]||0)!==(q[i]||0))return (p[i]||0)>(q[i]||0);return false};
+// Fragt den aktiven Hintergrunddienst nach seiner Version. Ältere Fassungen antworten nicht, dann bleibt alles wie es ist.
+function updFragen(){
+  const sw=navigator.serviceWorker.controller;
+  return new Promise(ok=>{
+    if(!sw)return ok('');
+    const k=new MessageChannel(),t=setTimeout(()=>ok(''),1500);
+    k.port1.onmessage=e=>{clearTimeout(t);ok(String(e.data||''))};sw.postMessage('version',[k.port2]);
+  }).then(v=>{if(v&&updHoeher(v,APP_VERSION)&&updNeu!==v){updNeu=v;deferRender()}return v});
+}
+function updSuchen(sofort){
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return Promise.resolve('aus');
+  if(navigator.onLine===false)return Promise.resolve('offline');
+  if(!sofort&&Date.now()-updLetzt<10*6e4)return Promise.resolve('');
+  updLetzt=Date.now();
+  return navigator.serviceWorker.getRegistration().then(async reg=>{
+    if(!reg)return 'aus';
+    await reg.update();
+    const neu=reg.installing||reg.waiting;
+    if(neu)await new Promise(ok=>{const t=setTimeout(ok,60000),f=()=>{if(/^(activated|redundant)$/.test(neu.state)){clearTimeout(t);ok()}};neu.addEventListener('statechange',f);f()});
+    if(neu&&neu.state!=='activated')return 'offline';
+    await new Promise(ok=>setTimeout(ok,150));
+    await updFragen();return updNeu?'neu':'aktuell';
+  }).catch(()=>'offline');
+}
+// Liegt die App im Hintergrund und ist nichts offen, wird sie von selbst neu geladen. Pro Version nur ein Versuch.
+function updStill(){
+  if(!updNeu||S2||tmEnd||navDepth()>0||undoFn)return;
+  try{if(sessionStorage.getItem('fp2_upd')===updNeu)return;sessionStorage.setItem('fp2_upd',updNeu)}catch(x){return}
+  location.reload();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updSuchen();else updStill()});
+window.addEventListener('online',()=>updSuchen());
+setInterval(()=>{if(document.visibilityState==='visible')updSuchen()},30*6e4);
 if(!('serviceWorker' in navigator)){pwaSwState='unsupported'}
 else if(location.protocol==='file:'){pwaSwState='file'}
 else{
+  navigator.serviceWorker.addEventListener('controllerchange',()=>updFragen());
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(reg=>{
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
       pwaSwState=reg.active||reg.installing||reg.waiting?'active':'checking';
       if(appMode==='nwos'&&nwT==='nw_info')render();
+      updSuchen();
     }).catch(()=>{pwaSwState='file'});
   });
 }

@@ -1,6 +1,6 @@
 {
   "name": "fitness-planer",
-  "version": "31.7.0",
+  "version": "31.9.0",
   "private": true,
   "description": "Offline-Trainingsplaner als Web-App. Code erstellt mit Gemini (Google) und Claude (Anthropic).",
   "scripts": {

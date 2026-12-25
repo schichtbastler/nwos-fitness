@@ -4,14 +4,14 @@ const V3_MATTE=new Set('kbfloorpress knieliege ballstrecker ballheben supermandi
 const V3_OHNE=new Set(['tbar']); // Gewicht wird als Gerät gezeichnet
 const V3_RECHTS=new Set('khdrueckenein kbrudern kbswing1 khkreuzein tga aussenrotkh einbeinrdl'.split(' ')); // Gewicht nur in der rechten Hand
 const V3_ZWEI=new Set('kbdoppel kbrudernbeide kbausfall'.split(' ')); // zwei Kettlebells
-const V3_GRIFF=new Set('brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
+const V3_GRIFF=new Set('australian rudergeraet bandrudern brustpresse schraegmasch butterfly slingliege slingdips ruderschlinge slingfacepull slingcurlarm slingtrizeps schulterblattzug trizepsmasch multipresse slingkniebeuge abduktor adduktormasch beinbeugerstehend sitzwaden wadenstehend bauchpresse schlitten bauchroller schraegbeinheben hacksquat wadenpresse'.split(' '));
 const handArtV3=(id,P,G)=>{const J=j3(P,0,G,id,0,0),M=j3(P,1,G,id,0,1);return J.hand||(J.hf||M.hf?'open':J.sack?'relax':aniWT||V3_GRIFF.has(id)?'grip':'relax')};
 const V3G={},V3Z={};
 function V3_BAU(X){
   const {T,sc,add,sh,dyn,V,linkCyl,J,m,dark}=X;
   const holz=new T.MeshStandardMaterial({color:0x8d6e4c,roughness:.78,metalness:.04}),ballM=new T.MeshStandardMaterial({color:0x3f8fb0,roughness:.55,metalness:.03}),
     glasM=new T.MeshStandardMaterial({color:dark?0x8fa3bf:0x7f93ad,roughness:.9,transparent:true,opacity:.22,depthWrite:false}), // Wand vor der Figur bleibt durchsichtig
-    wandM=new T.MeshStandardMaterial({color:dark?0x2a3a52:0xc3cfdd,roughness:.9}),gurtM=new T.MeshStandardMaterial({color:0x3a4557,roughness:.85}),bandM=new T.MeshStandardMaterial({color:0xd9486a,roughness:.7}),sackM=new T.MeshStandardMaterial({color:0x5b6650,roughness:.9});
+    wandM=new T.MeshStandardMaterial({color:dark?0x2a3a52:0xc3cfdd,roughness:.9}),gurtM=new T.MeshStandardMaterial({color:0x3a4557,roughness:.85}),bandM=new T.MeshStandardMaterial({color:0xb0143c,roughness:.7}),sackM=new T.MeshStandardMaterial({color:0x5b6650,roughness:.9});
   const f=x=>typeof x==='function'?x:()=>x,B={T,m,J,bewegt:x=>dyn.push(x),holz,gurtM,bandM,
     quader(w,h,d,x,y,z=0,r=0,mat=m.darkSteel){const o=add(new T.Mesh(new T.BoxGeometry(w,h,d),mat));o.position.set(x,y,z);o.rotation.z=r;return o},
     stange(a,b,r=1.3,mat=m.steel){const o=add(new T.Mesh(new T.CylinderGeometry(r,r,1,12),mat));if(typeof a==='function'||typeof b==='function')dyn.push(()=>linkCyl(o,f(a)(J()),f(b)(J())));else linkCyl(o,a,b);return o},
@@ -36,6 +36,12 @@ function V3_BAU(X){
     // Griff mit Hebel vom Drehpunkt bis zur Hand
     hebel(dreh,quer=false){for(const s of 'lr'){const d=s==='r'?1:-1,P=[dreh[0],dreh[1],d*dreh[2]];B.stange(j=>[j['w'+s][0]+3,j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],P,1.6,m.darkSteel);B.stange(j=>v3a(j['w'+s],quer?[0,-6,0]:[0,0,-6*d]),j=>quer?v3a(j['w'+s],[0,6,0]):[j['w'+s][0],j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],1.5,m.iron);B.stange(j=>[j['w'+s][0]+3,j['w'+s][1],d*Math.max(Math.abs(j['w'+s][2])+7,dreh[2])],j=>v3a(j['w'+s],[0,0,0]),1,m.darkSteel)}},
     band(a,b){return B.stange(a,b,1.1,bandM)},
+    // Gymnastikband vom Griff zu einem festen Punkt, wird beim Dehnen dünner. quer: Griff liegt waagerecht
+    griffband(s,ziel,quer=false){const d=s==='r'?1:-1,w=j=>j['w'+s],z=f(ziel),ax=quer?[0,0,1]:[0,1,0];
+      const kn=j=>{const p=w(j);return v3a(p,v3n(v3a(z(j),p,-1)),8.5)},o=add(new T.Mesh(new T.CylinderGeometry(1,1,1,12),bandM));let L0=0;
+      B.stange(j=>v3a(w(j),ax,-5.4),j=>v3a(w(j),ax,5.4),1.7,m.iron);for(const q of[-5.4,5.4])B.stange(j=>v3a(w(j),ax,q),kn,.8,gurtM);
+      dyn.push(()=>{const a=kn(J()),b=z(J()),l=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);linkCyl(o,a,b);L0=L0||l;const r=1.35*Math.sqrt(Math.min(1.15,Math.max(.45,L0/l)));o.scale.x=o.scale.z=r});return d},
+    pfosten(x,y,z=0,h=120){B.quader(5,h,5,x,h/2,z);B.quader(30,2.4,30,x,1.2,z,0,m.iron);B.rolle([x,y,z],8,3.6,bandM)},
     // Miniband um beide Beine
     miniband(teil=.86){const p=(s,v)=>j=>{const q=v3m(j['h'+s],j['k'+s],teil),d=s==='r'?1:-1;return [q[0]+v*5.4,q[1]+(v>0?1:-1)*.5,q[2]+d*3.4]};B.band(p('l',1),p('r',1));B.band(p('l',-1),p('r',-1));for(const s of 'lr')B.band(p(s,1),p(s,-1))},
     sack(){const g=add(new T.Mesh(new T.CylinderGeometry(8.6,8.6,34,20),sackM));g.rotation.x=Math.PI/2;for(const z of[-17,17]){const e=add(new T.Mesh(new T.SphereGeometry(8.6,18,12),sackM));e.scale.z=.45;dyn.push(()=>e.position.copy(V(v3a(J().sack,[0,0,z]))))}dyn.push(()=>g.position.copy(V(J().sack)))},
@@ -71,7 +77,26 @@ function V3_BAU(X){
   g('supermandiag schwimmer bauchlagearme khhueft lhhipbridge glutemarsch frogpump krebsgang reverseplank donkey fire clamshell seitbeinheben crunch seitcrunch negcrunch butterflysit russian windshield beinkreisen seitplank seitstuetzhub stuetzhueft plankjack kneeup bear sprawl inchworm kreuz sumo aufrechtrudern vorgebeugtheben khdrueckenein kbpress kbwindmill goblet frontknie zercher lhoverhead khknie lhlunge goodmorning wadenhuepf holzfaeller pendlay kbclean kbsnatch kbcleanpress kbcarry kbausfall khseitbeuge',nichts);
   g('ruderschlinge slingfacepull slingcurlarm',B=>B.schlingen([26,186,7]));
   g('slingtrizeps',B=>B.schlingen([-22,190,9]));
+  g('australian',(B,a)=>{const x=a.wl[0],y=a.wl[1];B.stange([x,y,-36],[x,y,36],1.45);for(const d of[-35,35]){B.quader(4.6,y+4,4.6,x,(y+4)/2,d);B.quader(34,2.2,10,x,1.1,d,0,B.m.iron)}});
   g('schulterblattzug',(B,a)=>{const y=a.wl[1];B.stange([0,y,-34],[0,y,34],1.45);for(const d of[-33,33]){B.quader(4.6,y+6,4.6,0,y/2+3,d);B.quader(30,2.2,10,0,1.1,d,0,B.m.iron)}});
+  // Bänder
+  g('bandrudern',(B,a)=>{const G=gripOf('bandrudern'),x=a.wl[0]+34,y=a.wl[1]-2;B.pfosten(x,y);for(const s of 'lr')B.griffband(s,[x-3,y,s==='r'?1.5:-1.5],G.k!=='N')});
+  z('bandpress',(B,a)=>{const x=a.nk[0]-46,y=a.wl[1];B.pfosten(x,y);for(const s of 'lr')B.griffband(s,[x+3,y,s==='r'?1.5:-1.5],true)});
+  z('bandpull',B=>{B.band(j=>v3a(j.wl,[0,0,-3]),j=>v3a(j.wr,[0,0,3]))});
+  z('bandcurl ytband bandschulter',B=>{for(const s of 'lr')B.griffband(s,j=>[j['z'+s][0]+3,1.2,j['z'+s][2]],true);B.band(j=>[j.zl[0]+3,1,j.zl[2]],j=>[j.zr[0]+3,1,j.zr[2]])});
+  z('bandaussen',(B,a)=>{B.pfosten(a.wr[0],a.wr[1],-58);B.griffband('r',[a.wr[0],a.wr[1],-55])});
+  z('bandinnen',(B,a)=>{B.pfosten(a.wr[0],a.wr[1],72);B.griffband('r',[a.wr[0],a.wr[1],69])});
+  // Rudergerät mit Rollsitz: Schiene, Sitz, Fußplatten, Schwungrad, Kette und Anzeige
+  g('rudergeraet',(B,a)=>{
+    B.stange([-46,14,0],[70,18,0],2.6,B.m.steel);B.stange([-40,14,0],[-40,1,0],2.2,B.m.darkSteel);B.quader(6,2.2,34,-40,1.1,0,0,B.m.iron);
+    B.stange([70,18,0],[100,14,0],2.8,B.m.darkSteel);B.quader(7,2.4,42,104,1.2,0,0,B.m.iron);B.quader(6,12,8,102,8);
+    const s=B.quader(20,4,25,0,0,0,0,B.m.padM),w=B.quader(12,4,10,0,0);B.bewegt(()=>{const x=B.J().pel[0];s.position.set(x-1,18.8,0);w.position.set(x-1,16,0)});
+    for(const d of[-8,8]){B.quader(25,2,11,45.5,15.5,d,.78,B.m.darkSteel);B.quader(2.4,2.2,12.5,43.5,20.5,d,.78,B.m.accent)}B.stange([50,16,-13],[50,16,13],1.6,B.m.darkSteel);
+    const rad=B.rolle([102,31,0],11,20,B.m.darkSteel);B.rolle([102,31,0],12.4,14,B.m.iron);B.rolle([102,31,0],13.4,3.4,B.m.steel);
+    B.quader(20,9,9,84,46,0,0,B.m.darkSteel);B.stange([88,49,0],[76,82,0],1.5,B.m.darkSteel);B.quader(2.6,13,16,74,85,0,.25,B.m.iron);
+    const m=j=>v3m(j.wl,j.wr,.5);B.stange(j=>v3a(j.wl,[0,0,-6]),j=>v3a(j.wr,[0,0,6]),1.7,B.m.iron);B.stange(m,[76,47,0],.55,B.m.steel)});
+  // Rudermaschine: zwei Hebel mit Griffen
+  z('ruderm',(B,a)=>{const q=gripOf('ruderm').k!=='N',ax=q?[0,0,1]:[0,1,0];for(const s of 'lr'){const d=s==='r'?1:-1,P=[a.wl[0]+22,8,d*20],kopf=j=>[j['w'+s][0]+9,j['w'+s][1],j['w'+s][2]];B.stange(j=>v3a(j['w'+s],ax,-6),j=>v3a(j['w'+s],ax,6),1.6,B.m.iron);for(const o of[-6,6])B.stange(j=>v3a(j['w'+s],ax,o),kopf,1,B.m.steel);B.stange(kopf,P,1.7,B.m.darkSteel)}B.rolle([a.wl[0]+22,8,0],46,2.2,B.m.steel);B.quader(60,2.4,30,a.wl[0]+4,1.2,0,0,B.m.iron)});
   // Schultern und Arme
   g('khseit',(B,a)=>B.sitz(a));
   g('konzcurl',B=>{B.kasten(-18,31,40,34,0,B.m.darkSteel)});

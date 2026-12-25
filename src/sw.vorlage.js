@@ -1,4 +1,5 @@
-const CACHE_NAME = 'fitness-planer-v{{VERSION}}-{{PRUEFSUMME}}';
+const VERSION = '{{VERSION}}';
+const CACHE_NAME = 'fitness-planer-v' + VERSION + '-{{PRUEFSUMME}}';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -25,6 +26,11 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Die App fragt, welche Version bereitliegt
+self.addEventListener('message', (event) => {
+  if (event.data === 'version' && event.ports[0]) event.ports[0].postMessage(VERSION);
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -45,7 +51,8 @@ self.addEventListener('fetch', (event) => {
           });
         }, 2500);
 
-        fetch(req).then((res) => {
+        // no-cache: beim Server nachfragen, sonst liefert der Browser bis zu 10 Minuten lang die alte Seite
+        fetch(new Request(req, { cache: 'no-cache' })).then((res) => {
           clearTimeout(timer);
           if (res && res.ok) {
             const copy = res.clone();

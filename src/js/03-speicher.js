@@ -53,12 +53,12 @@ const cus=A(o.cus).filter(p=>p&&Array.isArray(p.days)).map(p=>{
 }).filter(p=>p.days.length);
 const mapId=x=>idMap[x]||x;
 const readiness=A(o.readiness).filter(x=>x&&isDate(x.date)).map(x=>({date:x.date,sleep:Math.max(1,Math.min(5,+x.sleep||3)),joints:Math.max(1,Math.min(5,+x.joints||4)),rhr:x.rhr&&isFinite(+x.rhr)&&+x.rhr>=30&&+x.rhr<=140?Math.round(+x.rhr):0})).slice(-60);
-const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
+const r={fav:A(o.fav).filter(x=>typeof x==='string').map(mapId),favE:A(o.favE).filter(has),grf:Object.fromEntries(Object.entries(o.grf&&typeof o.grf==='object'&&!Array.isArray(o.grf)?o.grf:{}).filter(([k,v])=>has(k)&&/^[a-z]{2,10}$/.test(v))),arch:A(o.arch).filter(x=>typeof x==='string').map(mapId),h:okH(o.h)?+o.h:'',notes,readiness,nutr:cleanNutr(o.nutr),food:cleanFood(o.food),
 log:A(o.log).filter(e=>e&&isDate(e.date)&&Array.isArray(e.ss)).map(e=>({id:nid(e.id,e.date),date:e.date,pn:T1(e.pn,200),dn:T1(e.dn,200),ss:e.ss.filter(x=>x&&has(x.ex)).map(x=>({ex:x.ex,w:num(x.w,0,2000),r:num(x.r,0,9999),...(x.rir!=null&&x.rir!==''&&isFinite(+x.rir)?{rir:num(x.rir,0,10)}:{}),...(x.tp==='D'||x.tp==='R'?{tp:x.tp}:{})})),...(e.sRPE!=null&&isFinite(+e.sRPE)?{sRPE:num(e.sRPE,0,10)}:{}),...(e.durMin!=null&&isFinite(+e.durMin)?{durMin:num(e.durMin,0,1440)}:{}),...(e.mode?{mode:e.mode==='nwos'?'nwos':'classic'}:{}),...(e.deload?{deload:true}:{}),...(e.mesoW?{mesoW:num(e.mesoW,1,6)}:{}),...(e.warmup?{warmup:true}:{}),...(typeof e.pid==='string'&&Number.isInteger(e.di)?{pid:mapId(T1(e.pid,200)),di:num(e.di,0,50)}:{})})),
 body:A(o.body).filter(b=>b&&isDate(b.date)&&okKg(b.kg)).map(b=>({id:nid(b.id,b.date),date:b.date,kg:+b.kg})),
 cus,
 nw:cleanNw(o.nw)};r.nw.activePlanId=mapId(r.nw.activePlanId);return r}
-let S={fav:[],favE:[],cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
+let S={fav:[],favE:[],grf:{},cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
 // Laden: Unlesbare Daten werden gesichert statt überschrieben (S7)
 let loadErrRaw=null,saveBlocked=false,saveErr=false,lastRaw='';
 const DEFEKT='fp2_defekt_';

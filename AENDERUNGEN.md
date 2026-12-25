@@ -2,6 +2,24 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.9.0 (25.12.2026)
+
+- Typische Fehler ansehen: 169 Übungen zeigen unter der Animation zusammen 310 Fehler mit „So nicht“ und „Besser“
+- Australische Klimmzüge: Die Figur liegt jetzt mit dem Rücken nach unten unter der Stange
+- Neuer Test prüft jede Übung mit jedem Fehler
+
+## 31.8.0 (25.12.2026)
+
+- Griff wählen direkt über der Animation: Rudern am Kabel (eng, mittel, breit, Untergriff, Seil), Bandrudern, Rudermaschine, Langhantelrudern, Latzug und Klimmzug
+- Figur, Aufsatz und Hinweistext passen sich dem gewählten Griff an, die Auswahl bleibt gespeichert
+- Alle Bandübungen zeigen jetzt Band, Griffe und Befestigung, Bandrudern steht statt auf der Kabelbank zu sitzen
+- Rudermaschine mit Griffen und Hebeln
+- Rudergerät mit Rollsitz: Animation der richtigen Reihenfolge und vier typische Fehler zum Ansehen
+- Die App sucht beim Öffnen, beim Zurückkehren und alle 30 Minuten nach einer neuen Version
+- Hinweis „Neue Version ist da“ mit „Jetzt laden“ und „Später“, nie während eines Trainings
+- Liegt die App unbenutzt im Hintergrund, lädt sie die neue Version von selbst
+- Knopf „Nach neuer Version suchen“ unter Mehr
+
 ## 31.7.0 (25.12.2026)
 
 - Neue Übersicht „Alle Übungen“, erreichbar über Heute und über Pläne, in beiden Modi

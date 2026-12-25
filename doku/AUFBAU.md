@@ -30,9 +30,11 @@
 | `14-griffe-3d.js` | 3D-Griffe |
 | `15-ausfuehrung.js` | Texte zur Übungsausführung |
 | `15a-darauf-achten.js` | Zweite Beschreibung „Darauf achten“ und der Umschalter |
+| `14a-griffauswahl.js` | Griffvarianten zum Auswählen (`GRIFF_FAM`), Auswahl in `S.grf` |
 | `16-figur-3d-bewegung.js` | 3D: Laden und allgemeine Bewegungsmuster |
 | `16a-figur-3d-varianten.js` | Eigene Haltungen einzelner Übungen (`V3`), eigenes Tempo (`V3_ABLAUF`) |
 | `17-figur-3d-material.js` | 3D: Haut, Stoff, Licht |
+| `16b-typische-fehler.js` | Typische Fehler: Texte und Haltungen (`FE`), Zuordnung (`FE_ID`), `j3` baut den Fehler ein |
 | `18-figur-3d-koerper.js` | 3D: Körper und allgemeine Geräte |
 | `18a-figur-3d-geraete.js` | Geräte zu den eigenen Haltungen (`V3G` ersetzt, `V3Z` ergänzt) |
 | `19-training-klassisch.js` | Training und Verlauf im klassischen Modus |
