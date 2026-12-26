@@ -2,6 +2,15 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.11.0 (26.12.2026)
+
+- Hände umschließen Stangen, Hanteln, Seile und Kettlebells jetzt richtig. Vorher lief der Griff durch das Handgelenk
+- Neutralgriff richtig herum: Daumen oben, Handflächen zueinander
+- Kobra: Becken und Beine bleiben auf der Matte. Face Pull: Seil endet neben dem Gesicht, die Ellbogen bleiben oben
+- Rund 45 weitere Übungen mit richtigem Bewegungsweg, zum Beispiel Schulterdrücken, Curls, Trizepsdrücken, Ausfallschritte, Dead Bug, Bergsteiger und Sit-up
+- Ruhige Übungen werden nicht mehr als „explosiv“ beschrieben
+- Neuer Test prüft bei jeder Animation den ganzen Weg, nicht nur Anfang und Ende
+
 ## 31.10.0 (25.12.2026)
 
 - Plan „Rücken & Haltung“ ergänzt: Rumänisches Kreuzheben mit Kurzhanteln, Hüftheben und seitlicher Unterarmstütz, dazu eine Beschreibung des Ziels

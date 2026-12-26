@@ -131,7 +131,7 @@ const FE_ID={};
  ['curl langcurl szcurl hammer zottman khalt revcurl kabelcurl kabelhammer bandcurl','schwung ellvor nichtlang'],['inclinecurl khcurlsitz','ellvor nichtlang'],['scottcurl konzcurl','nichtlang'],
  ['trizeps kabeltrizeps pushdownrev','televor tdruck'],['stirndruecken khtriz overheadtri lhtrizeps','ellaus'],
  ['dips slingdips','dtief'],['bankdip','bweg'],['fliegende khfliege butterfly','offen'],
- ['plank','haengt poOben'],['ballplank bodysaw schulterklopf mountain kneeup','haengt poOben'],['seitplank seitstuetzhub','haengtS'],['reverseplank','haengtA'],
+ ['plank','haengt poOben'],['ballplank bodysaw schulterklopf','haengt poOben'],['mountain kneeup','poOben'],['seitplank seitstuetzhub','haengtS'],['reverseplank','haengtA'],
  ['crunch situp ballcrunch schraegcrunch','kopfzug'],['beinhebenliegend deadbug schraegbeinheben slingbeinheben flutter','lwshoch'],['birddog donkey','hohl4'],['kabelkick','hohl4s'],['pallof kabelholz','mitdrehen'],['bauchroller lhabrollen ballrollout','rollhohl'],['superman supermandiag','nackenlang'],
  ['hipthrust hueft khhueft lhhipbridge minibruecke','ueber fern'],['kbswing kbswing1','swhocke swarme'],['waden khwade wadenstehend wadenein sitzwaden wadenpresse','wadehalb']
 ].forEach(([ids,k])=>ids.split(' ').forEach(id=>{FE_ID[id]=k.split(' ')}));

@@ -480,7 +480,7 @@ function j3Richtig(P,e,G,id,rep=0,ph=0){
   // 6) Arnold Press
   if(id==='arnold'){
     const rot=Math.min(1,e*1.45);
-    wristRollL=Math.PI*(1-rot);wristRollR=Math.PI*(1-rot);
+    wristRollL=Math.PI*(1-rot);wristRollR=-Math.PI*(1-rot);
     const baseZ=8.5+7.0*rot,baseX=11.5*(1-rot)+2.0*rot;
     const wy=sl[1]+8+33*e;
     wl=[sl[0]+baseX,wy,-baseZ];wr=[sr[0]+baseX,wy,baseZ];

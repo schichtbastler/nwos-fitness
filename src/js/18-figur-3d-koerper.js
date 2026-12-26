@@ -459,7 +459,8 @@ function make3D(host,P,view,G,id){
 
   // Sculpted organic hand (contoured palm + knuckles + tapered rounded fingers + anatomical thumb)
   // Eine Hand ist etwa so lang wie das Gesicht, rund ein Zehntel der Körpergröße
-  const HAND_OFFEN=1.42,HAND_GRIFF=1.24;
+  const HAND_OFFEN=1.42,HAND_GRIFF=1.24,GRIFF_M=[2.0,3.05]; // GRIFF_M: Mitte der geschlossenen Faust, dort liegt die Stange
+  const handAx={l:null,r:null},handRueck={l:null,r:null}; // handRueck: Seite des Handrückens, handAx: Richtung des Griffs in der Faust
   const buildHand=(mode,sideSign)=>{
     const g=new T.Group();
     const palm=sh(new T.Mesh(new T.SphereGeometry(2.15,14,12),skinMat));
@@ -485,9 +486,9 @@ function make3D(host,P,view,G,id){
         const f1=mkSeg(0.36,0.43,L*.56);f1.position.set(0.05,3.95,z);f1.rotation.z=-.28;g.add(f1);
         const f2=mkSeg(0.28,0.35,L*.46);f2.position.set(0.05+Math.sin(.28)*L*.56,3.95+Math.cos(.28)*L*.56,z);f2.rotation.z=-.68;g.add(f2);
       }else{
-        const f1=mkSeg(0.37,0.44,L*.54);f1.position.set(0.05,3.95,z);f1.rotation.z=-1.12;g.add(f1);
-        const p1x=0.05+Math.sin(1.12)*L*.54,p1y=3.95+Math.cos(1.12)*L*.54;
-        const f2=mkSeg(0.30,0.36,L*.48);f2.position.set(p1x,p1y,z);f2.rotation.z=-2.28;g.add(f2);
+        // Finger liegen im Bogen um die Griffmitte
+        const R=1.62+L*.03,w=[2.52,1.42,.32,-.72-.12*(L-2.5)],pt=a=>[GRIFF_M[0]+R*Math.cos(a),GRIFF_M[1]+R*Math.sin(a)];
+        for(let q=0;q<3;q++){const a=pt(w[q]),b=pt(w[q+1]),dx=b[0]-a[0],dy=b[1]-a[1],f=mkSeg(.40-.04*q,.44-.04*q,Math.hypot(dx,dy));f.position.set(a[0],a[1],z);f.rotation.z=Math.atan2(-dx,dy);g.add(f)}
       }
     });
     if(mode==='open'){
@@ -495,12 +496,27 @@ function make3D(host,P,view,G,id){
     }else if(mode==='relax'){
       const th=mkSeg(0.38,0.48,2.45);th.position.set(0.35,2.0,-sideSign*1.75);th.rotation.z=-.48;th.rotation.x=-sideSign*.32;g.add(th);
     }else{
-      const th=mkSeg(0.40,0.50,2.55);th.position.set(0.42,2.15,-sideSign*1.75);th.rotation.z=-1.18;th.rotation.x=sideSign*.42;g.add(th);
+      const R=1.72,pt=a=>[GRIFF_M[0]+R*Math.cos(a),GRIFF_M[1]+R*Math.sin(a)],w=[3.7,4.6,5.45];
+      for(let q=0;q<2;q++){const a=pt(w[q]),b=pt(w[q+1]),dx=b[0]-a[0],dy=b[1]-a[1],t=mkSeg(.42,.5-.05*q,Math.hypot(dx,dy));t.position.set(a[0],a[1],-sideSign*(1.75-.2*q));t.rotation.z=Math.atan2(-dx,dy);g.add(t)}
     }
     g.scale.setScalar(mode==='grip'?HAND_GRIFF:HAND_OFFEN);
     sc.add(g);return g;
   };
 
+  // Handfläche: ohne Drehung wie beim Obergriff an einer Querstange, roll dreht um den Unterarm
+  const griffDrehung=(y,roll)=>{
+    let z=new T.Vector3(0,0,1).addScaledVector(y,-y.z);
+    if(z.lengthSq()<1e-3)z.set(-Math.sign(y.z),0,0);else{z.normalize();if(Math.abs(y.z)>.8&&y.y>0)z.negate()}
+    const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3().crossVectors(y,z),y,z));
+    return roll?q.multiply(new T.Quaternion().setFromAxisAngle(Y,roll)):q;
+  };
+  const griffAchse=k=>{
+    if((aniWT==='db'||aniWT==='db1')&&typeof Jn.gd==='number'&&Jn.gd)return [Math.sin(Jn.gd),0,Math.cos(Jn.gd)];
+    if(aniWT==='bb'||aniWT==='sz')return [0,0,1];
+    if(aniCAB&&['bar','bar0','lat','sz'].includes(aniCAB.att))return Jn.wr.map((x,i)=>x-Jn.wl[i]);
+    if(P.p==='b'&&!V3G[id])return P.k==='dip'?[1,0,0]:/^N/.test((G&&G.k)||'')?null:[0,0,1];
+    return null;
+  };
   const handMode=V3[id]&&!aniCAB?handArtV3(id,P,G):OPEN_HAND_K.has(P.k)?'open':((!aniWT&&!aniCAB&&P.p!=='b'&&P.k!=='lpress'&&P.k!=='lext'&&P.k!=='lcurl'&&RELAX_HAND_K.has(P.k))?'relax':'grip');
   const sumToeOut=(G&&G.sw>=38)?0.42:0.15;
   const geoFA=mkForearmGeo();
@@ -532,7 +548,7 @@ function make3D(host,P,view,G,id){
     const mElb=add(new T.Mesh(new T.SphereGeometry(2.50,14,12),skinMat));
     const mFA=add(new T.Mesh(geoFA,skinMat));
     const mWrist=add(new T.Mesh(new T.SphereGeometry(1.68,12,10),skinMat));
-    const hand=buildHand(handMode,sideSign);
+    const hand=buildHand(handMode,sideSign);hand.userData={hand:k,mitte:GRIFF_M};
 
     dyn.push(()=>{
       const o=tf();
@@ -617,9 +633,8 @@ function make3D(host,P,view,G,id){
       const aPump=1+0.048*Eact;
       orientLimb(mUA,El,S,o.f,aPump,1.0);
       mElb.position.copy(V(El));mElb.quaternion.copy(qK);mElb.scale.set(0.96,0.98,0.88);
-      const wRoll=k==='l'?(Jn.wristRollL||0):(Jn.wristRollR||0);
-      orientLimb(mFA,W,El,o.f,1.0,1.0,wRoll*.45);
-      mWrist.position.copy(V(W));mWrist.quaternion.copy(mFA.quaternion);mWrist.scale.set(0.84,0.92,1.12);
+      const wRoll=-(k==='l'?(Jn.wristRollL||0):(Jn.wristRollR||0)); // Neutralgriff: Daumen oben, Handflächen zueinander
+      let HG=W;
       const faDir=V(W).sub(V(El));
       if(faDir.lengthSq()>1e-4){
         faDir.normalize();
@@ -630,13 +645,21 @@ function make3D(host,P,view,G,id){
           hand.position.set(W[0],2.0,W[2]);
           hand.rotation.set(0,0,-Math.PI/2);
         }else{
-          hand.position.copy(V(W));
-          const qH=new T.Quaternion().setFromUnitVectors(Y,faDir);
-          if(wRoll)qH.multiply(new T.Quaternion().setFromAxisAngle(Y,wRoll));
+          const qH=griffDrehung(faDir,wRoll);
+          if(handMode==='grip'){
+            const A=griffAchse(k),c=new T.Vector3(0,0,1).applyQuaternion(qH);
+            if(A){const Z=V(A).normalize();if(c.dot(Z)<0)Z.negate();if(c.dot(Z)>.55)qH.premultiply(new T.Quaternion().setFromUnitVectors(c,Z))}
+            handAx[k]=new T.Vector3(0,0,1).applyQuaternion(qH);handRueck[k]=new T.Vector3(-1,0,0).applyQuaternion(qH);
+            let M=V(W);
+            if(Jn.gw&&Jn.gw[k]){M=V(Jn.gw[k]);qH.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Jn.wf*Math.PI/180))}
+            hand.position.copy(M).sub(new T.Vector3(GRIFF_M[0],GRIFF_M[1],0).multiplyScalar(HAND_GRIFF).applyQuaternion(qH));
+            HG=hand.position.toArray();
+          }else hand.position.copy(V(W));
           hand.quaternion.copy(qH);
-          if(Jn.gw&&Jn.gw[k]){hand.position.copy(V(Jn.gw[k]));hand.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Jn.wf*Math.PI/180))}
         }
       }
+      orientLimb(mFA,HG,El,o.f,1.0,1.0,wRoll*.45);
+      mWrist.position.copy(V(HG));mWrist.quaternion.copy(mFA.quaternion);mWrist.scale.set(0.84,0.92,1.12);
     });
   }
 
@@ -662,7 +685,7 @@ function make3D(host,P,view,G,id){
         }
         dyn.push(()=>{
           g.position.copy(V(at()));
-          if(J0.gd){if(J0.gd==='h')g.rotation.set(Math.PI/2,0,0);else g.rotation.set(0,J0.gd,0)}else if(sideK){const roll=sideK==='l'?(Jn.wristRollL||0):(Jn.wristRollR||0);g.rotation.set(0,roll*.5,0)}
+          if(J0.gd==='h')g.rotation.set(Math.PI/2,0,0);else if(sideK&&handMode==='grip'&&handAx[sideK])g.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),handAx[sideK]);else if(J0.gd)g.rotation.set(0,J0.gd,0)
         });
       };
       if(wt==='db'){
@@ -684,14 +707,18 @@ function make3D(host,P,view,G,id){
         g.add(zp(cz(1.9,11,steel,16),s*(pz[1]+8.0)));
       }
       dyn.push(()=>g.position.copy(V(mid3())));
-    }else if(wt==='kb')(V3_ZWEI.has(id)?[()=>Jn.wl,()=>Jn.wr]:[mid3]).forEach(ort=>{
-      const g=G3();
+    }else if(wt==='kb')(V3_ZWEI.has(id)?[()=>Jn.wl,()=>Jn.wr]:[mid3]).forEach((ort,oi)=>{
+      const o3=G3(),g=new T.Group(),hk=V3_ZWEI.has(id)?'lr'[oi]:eine||ONE_ARM_EX.has(id)?'r':'';g.position.y=-5.3;o3.add(g);
       const b=sh(new T.Mesh(new T.SphereGeometry(7.0,22,18),iron));b.position.y=-4.6;b.scale.set(1,.94,1);g.add(b);
       const base=sh(new T.Mesh(new T.CylinderGeometry(4.5,4.9,1.2,18),iron));base.position.y=-10.4;g.add(base);
       const h=sh(new T.Mesh(new T.TorusGeometry(4.4,1.15,12,24,Math.PI),iron));h.position.y=.9;g.add(h);
       const ring=new T.Mesh(new T.TorusGeometry(4.65,.38,8,24),accent);ring.rotation.x=Math.PI/2;ring.position.y=-1.2;g.add(ring);
-      // Hängt nach unten; liegt der Unterarm höher als der Ellbogen, ruht die Kugel am Unterarm
-      dyn.push(()=>{g.position.copy(V(ort()));g.rotation.z=-(Jn.gv||0)});
+      // Der Bügel liegt in der Faust. Die Kugel hängt nach unten; zeigt der Unterarm nach oben, liegt sie außen am Unterarm
+      dyn.push(()=>{o3.position.copy(V(ort()));
+        const ab=new T.Vector3(0,-1,0),ax=(hk&&handAx[hk]||new T.Vector3(0,0,1)).clone();
+        if(hk&&handRueck[hk]){const f=V(Jn['w'+hk]).sub(V(Jn['e'+hk])).normalize(),t=Math.max(0,Math.min(1,(f.y+.1)/.6));const R=handRueck[hk].clone();R.y=0;if(R.lengthSq()>.02)ab.lerp(R.normalize().multiplyScalar(.82).add(new T.Vector3(0,-.57,0)),t).normalize()}
+        const y=ab.negate();ax.addScaledVector(y,-ax.dot(y));if(ax.lengthSq()<1e-3)ax.set(0,0,1);ax.normalize();
+        o3.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(ax,y,new T.Vector3().crossVectors(ax,y)))});
     });
     else if(wt==='ball'){
       const g=G3();
@@ -1011,11 +1038,11 @@ function make3D(host,P,view,G,id){
     if(C.att==='bar'||C.att==='bar0'){const x=C.att==='bar'?14:3;rod(1.35,steel,()=>ext(W(),R(),x),()=>ext(R(),W(),x));if(x>3){bl(1.8,iron,()=>ext(W(),R(),x));bl(1.8,iron,()=>ext(R(),W(),x))}bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='sz'){const fr=[-1,-.62,-.3,.3,.62,1],of=[0,1.8,-1.8,-1.8,1.8,0],pt=i=>()=>{const u=un(R(),W()),h=Math.hypot(R()[0]-W()[0],R()[1]-W()[1],R()[2]-W()[2])/2+14,m=m3();return [m[0]+u[0]*fr[i]*h,m[1]+u[1]*fr[i]*h+of[i],m[2]+u[2]*fr[i]*h]};for(let i=0;i<5;i++)rod(1.35,steel,pt(i),pt(i+1));bl(2.2,iron,m3);cable(m3,pm)}
     else if(C.att==='lat'){rod(1.35,steel,()=>ext(W(),R(),8),()=>ext(R(),W(),8));for(const s of[0,1]){const A=()=>s?ext(R(),W(),8):ext(W(),R(),8);rod(1.35,steel,A,()=>{const d=dv(m3()),u=un(s?R():W(),s?W():R());return ad(ad(A(),d,-11),u,5)})}bl(2.2,iron,m3);cable(m3,pm)}
-    else if(C.att==='v'){const ap=apex(16);rod(1.1,steel,W,ap);rod(1.1,steel,R,ap);for(const f of[W,R])rod(1.6,iron,()=>ad(f(),[1,0,0],-5),()=>ad(f(),[1,0,0],5));bl(2.4,iron,ap);cable(ap,pm)}
+    else if(C.att==='v'){const ap=apex(16);rod(1.1,steel,W,ap);rod(1.1,steel,R,ap);for(const [f,s] of[[W,'l'],[R,'r']]){const ax=()=>handAx[s]?handAx[s].toArray():[1,0,0];rod(1.6,iron,()=>ad(f(),ax(),-5),()=>ad(f(),ax(),5))}bl(2.4,iron,ap);cable(ap,pm)}
     else if(C.att==='par'){const ap=apex(13);rod(1.35,steel,()=>ad(W(),dv(m3()),8),()=>ad(R(),dv(m3()),8));for(const f of[W,R]){rod(1.5,iron,()=>ad(f(),[0,1,0],-5),()=>ad(f(),[0,1,0],5));for(const y of[-5,5])rod(.9,steel,()=>ad(f(),[0,1,0],y),()=>ad(f(),dv(m3()),8))}bl(2.2,iron,()=>ad(m3(),dv(m3()),8));rod(1,steel,()=>ad(m3(),dv(m3()),8),ap);cable(ap,pm)}
     else if(C.att==='rope'){const ap=apex(10);rod(1.2,ropm,ap,()=>ext(W(),R(),3));rod(1.2,ropm,ap,()=>ext(R(),W(),3));bl(2.6,iron,()=>ext(W(),R(),3));bl(2.6,iron,()=>ext(R(),W(),3));bl(2.1,iron,ap);cable(ap,pm)}
     else if(C.att==='cuff'){const ring=sh(new T.Mesh(new T.TorusGeometry(4.4,1.2,10,22),iron));sc.add(ring);dyn.push(()=>{ring.position.copy(V(Jn.zr));ring.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),V(Jn.zr).sub(V(Jn.kr)).normalize())});bl(2.0,steel,()=>Jn.zr);cable(()=>Jn.zr,pm)}
-    else{const lat=Math.abs(pm[2]-m0[2])>Math.abs(C.dx);(C.one?[R]:[W,R]).forEach((f,i)=>{const pp=C.sides&&!C.one?pls[i]:pm,ax=lat?[1,0,0]:[0,0,1],ap=()=>ad(f(),dv(f()),5);rod(1.4,iron,()=>ad(f(),ax,-5),()=>ad(f(),ax,5));rod(.95,steel,f,ap);bl(2.1,steel,ap);cable(ap,pp)})}
+    else{const lat=Math.abs(pm[2]-m0[2])>Math.abs(C.dx);(C.one?[R]:[W,R]).forEach((f,i)=>{const pp=C.sides&&!C.one?pls[i]:pm,ax0=lat?[1,0,0]:[0,0,1],s=f===R?'r':'l',ax=()=>handAx[s]?handAx[s].toArray():ax0,ap=()=>ad(f(),dv(f()),5);rod(1.4,iron,()=>ad(f(),ax(),-5),()=>ad(f(),ax(),5));rod(.95,steel,f,ap);bl(2.1,steel,ap);cable(ap,pp)})}
   }
 
   // =========================================================================
@@ -1126,7 +1153,7 @@ function make3D(host,P,view,G,id){
     // Determine primary motion path points (sample 16 points along movement)
     const pk=P.k||'';
     const isLegTrack=new Set(['lpress','lext','lcurl','lkick','sleg','hab','hadd','calf']).has(pk);
-    const isHipTrack=new Set(['sq','sqb','lg','jsq','step','ps','bridge','sbridge','crunch','sit','vup','bext','scrunch']).has(pk);
+    const isHipTrack=new Set(['pu','cobra','sq','sqb','lg','jsq','step','ps','bridge','sbridge','crunch','sit','vup','bext','scrunch']).has(pk);
     const trackPt=j=>{
       if(pk==='lpress')return new T.Vector3(j.zr[0]+10,j.zr[1]-8,19.5); // cleanly along the 45° sled rail!
       if(isLegTrack)return new T.Vector3(j.zr[0],j.zr[1],j.zr[2]+8);
