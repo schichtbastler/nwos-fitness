@@ -1,0 +1,10 @@
+/* Körperkarte „Vorne / Hinten“ und Punkte in der Legende */
+:root{--mus-h:#E03A2C;--mus-n:#F2A23A;--mus-o:#B4BEC9;--mus-k:#DCE2E9;--mus-r:#FFFFFF}
+:root[data-theme="dark"]{--mus-h:#F0503F;--mus-n:#F2A23A;--mus-o:#56616E;--mus-k:#2F3740;--mus-r:#181C20}
+svg.mm.kk{max-width:380px}
+.kk-k{fill:var(--mus-k)}
+.kk-o,.kk-n,.kk-h{stroke:var(--mus-r);stroke-width:.7;stroke-linejoin:round}
+.kk-o{fill:var(--mus-o)}.kk-n{fill:var(--mus-n)}.kk-h{fill:var(--mus-h)}
+.kk-f{fill:none;stroke:#000;stroke-opacity:.17;stroke-width:.55;stroke-linecap:round}
+.kk-p{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--mus-h)}.kk-p.n{background:var(--mus-n)}
+.ux-b.mus .kk-f{display:none}

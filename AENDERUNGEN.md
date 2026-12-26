@@ -2,6 +2,17 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.12.0 (26.12.2026)
+
+- Körperkarte „Vorne / Hinten“ neu gezeichnet: richtige Muskelformen mit Fasern statt Ovale. Rot ist der Hauptmuskel, Orange unterstützt
+- Neue Muskelfigur in 3D mit natürlicherer Kopfform: Mit „Muskeln“ verschwindet die Kleidung, und du siehst einen grauen Körper mit geformten Muskeln. Sie werden beim Anspannen dicker und kräftiger in der Farbe (vereinfachte Darstellung, keine Messung)
+- Schulter in vorn, seitlich und hinten aufgeteilt, auf der Karte und an der 3D-Figur. Wo es keine guten Belege gibt, leuchtet weiter die ganze Schulter
+- Schulterheben zählt jetzt auch für den Nacken
+- Neuer Knopf „Zum Hauptmuskel drehen“ unter der Animation
+- Langsames Ablassen ist jetzt violett statt orange, damit es nicht mit den Muskelfarben verwechselt wird
+- Legende der Körperkarte berichtigt: Dort stand „blau“ und „hellblau“, obwohl die Farben je nach Design anders waren
+- Neuer Test prüft, ob jeder Muskel auf der Karte und an der Figur vorhanden ist
+
 ## 31.11.0 (26.12.2026)
 
 - Hände umschließen Stangen, Hanteln, Seile und Kettlebells jetzt richtig. Vorher lief der Griff durch das Handgelenk

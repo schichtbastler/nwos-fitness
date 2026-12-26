@@ -72,34 +72,6 @@ function mkFabricTex(baseHex){
   return tx;
 }
 
-function mkMuscleColorTex(){
-  const cv=document.createElement('canvas');cv.width=256;cv.height=256;
-  const ctx=cv.getContext('2d');
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,256,256);
-  for(let x=0;x<256;x+=4){
-    ctx.strokeStyle=(x%8===0)?'rgba(255,238,226,0.72)':'rgba(128,24,10,0.38)';
-    ctx.lineWidth=1.6;
-    ctx.beginPath();
-    ctx.moveTo(x,0);
-    ctx.quadraticCurveTo(x+(x-128)*0.18,128,x,256);
-    ctx.stroke();
-  }
-  const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;return tx;
-}
-
-function mkMuscleAlphaTex(){
-  const cv=document.createElement('canvas');cv.width=256;cv.height=256;
-  const ctx=cv.getContext('2d');
-  ctx.fillStyle='#000000';ctx.fillRect(0,0,256,256);
-  const rg=ctx.createRadialGradient(128,128,20,128,128,124);
-  rg.addColorStop(0,'#ffffff');
-  rg.addColorStop(0.58,'#e6e6e6');
-  rg.addColorStop(0.84,'#5a5a5a');
-  rg.addColorStop(1,'#000000');
-  ctx.fillStyle=rg;ctx.fillRect(0,0,256,256);
-  return new THREE.CanvasTexture(cv);
-}
-
 function mkContactShadowTex(){
   const cv=document.createElement('canvas');cv.width=128;cv.height=128;
   const ctx=cv.getContext('2d');

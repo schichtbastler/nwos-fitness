@@ -18,6 +18,7 @@
 | `03-speicher.js` | Laden, Prüfen und Speichern der Nutzerdaten |
 | `04-grundlagen.js` | Kleine Helfer, Meldungen, Dialoge, Zurücksetzen |
 | `05-oberflaeche-zustand.js` | Was gerade geöffnet ist, Symbole, Aufklapp-Karten |
+| `05a-koerperkarte.js` | Körperkarte Vorne und Hinten |
 | `06-hauptseiten.js` | Rahmen der Seiten, Einstellungen, KI-Vermerk |
 | `07-seitenaufbau.js` | render(): baut die sichtbare Seite |
 | `08-plaene-und-uebungen.js` | Planliste, Plandetails, Plan bearbeiten |
@@ -35,6 +36,7 @@
 | `16-figur-3d-bewegung.js` | 3D: Laden und allgemeine Bewegungsmuster |
 | `16a-figur-3d-varianten.js` | Eigene Haltungen einzelner Übungen (`V3`), eigenes Tempo (`V3_ABLAUF`) |
 | `17-figur-3d-material.js` | 3D: Haut, Stoff, Licht |
+| `17a-figur-3d-muskeln.js` | Muskelformen der 3D-Figur |
 | `16b-typische-fehler.js` | Typische Fehler: Texte und Haltungen (`FE`), Zuordnung (`FE_ID`), `j3` baut den Fehler ein |
 | `18-figur-3d-koerper.js` | 3D: Körper und allgemeine Geräte |
 | `18a-figur-3d-geraete.js` | Geräte zu den eigenen Haltungen (`V3G` ersetzt, `V3Z` ergänzt) |

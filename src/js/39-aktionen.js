@@ -331,6 +331,7 @@ case 'wuAddNow':{
 }
 case 'anip':aniP=!aniP;{const b=document.querySelector('[data-a="anip"]');if(b)b.textContent=aniP?'Weiter':'Pause'}return;
 case 'anispin':aniSpin=!aniSpin;{const b=document.querySelector('[data-a="anispin"]');if(b)b.classList.toggle('p',aniSpin)}return;
+case 'anizeig':if(aniSpin){aniSpin=false;const b=document.querySelector('[data-a="anispin"]');if(b)b.classList.remove('p')}if(r3&&r3.zeigMuskel&&aniCur)r3.zeigMuskel(muskelBild(ex(aniCur)).p[0]);return;
 case 'catm':fq.m=i;cat=false;break;
 case 'wzl':wz.lv=+i;wz.s=2;break;
 case 'wzn':wz.n=+i;wz.s=3;break;

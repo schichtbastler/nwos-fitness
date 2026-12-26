@@ -1,7 +1,7 @@
 
 function make3D(host,P,view,G,id){
   const T=THREE,w=Math.min(host.clientWidth||340,460),h=356;host.innerHTML='';
-  const dark=curTheme==='dark',isAnat=(aniStyle==='anat');
+  const dark=curTheme==='dark',mu=!!(aniMU&&aniMUon),isAnat=aniStyle==='anat'||mu; // mu: Muskelfigur ohne Kleidung
   const bgHex=dark?0x111927:0xe5ecf4;
   const rd=new T.WebGLRenderer({antialias:true,alpha:false});
   rd.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -37,8 +37,6 @@ function make3D(host,P,view,G,id){
   const fabricBump=mkFabricTex('#eef2f6');
   const shortsTex=mkFabricTex(isAnat?'#64748b':'#242f40');
   const shirtCapTex=mkFabricTex(isAnat?'#cbd5e1':'#224472');
-  const muscleColTex=mkMuscleColorTex();
-  const muscleAlpTex=mkMuscleAlphaTex();
   const shadowTex=mkContactShadowTex();
 
   const fl=new T.Mesh(new T.CircleGeometry(360,56),new T.MeshStandardMaterial({map:floorTex,roughness:.84,metalness:.05,envMapIntensity:.42}));
@@ -46,9 +44,28 @@ function make3D(host,P,view,G,id){
 
   // Calibrated unified skin & athletic fabric materials (zero seam color jump!)
   const skinColorHex=isAnat?0xd4dde8:0xe0ab8b;
-  const skinMat=new T.MeshPhysicalMaterial({color:0xffffff,map:skinTex,roughness:isAnat?.46:.50,metalness:.0,clearcoat:.10,clearcoatRoughness:.58,envMapIntensity:.52});
+  const skinMat=mu?new T.MeshStandardMaterial({color:new T.Color(MF_FARBE.haut).convertSRGBToLinear(),roughness:.56,metalness:.02,envMapIntensity:.5}):new T.MeshPhysicalMaterial({color:0xffffff,map:skinTex,roughness:isAnat?.46:.50,metalness:.0,clearcoat:.10,clearcoatRoughness:.58,envMapIntensity:.52});
   const limbSkinMat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:isAnat?.48:.52,metalness:.01,clearcoat:.08,clearcoatRoughness:.62,envMapIntensity:.50});
   const torsoMat=new T.MeshPhysicalMaterial({vertexColors:true,map:isAnat?skinTex:fabricBump,bumpMap:isAnat?null:fabricBump,bumpScale:.18,roughness:isAnat?.48:.70,metalness:.02,clearcoat:isAnat?.08:.03,envMapIntensity:.48});
+  const mfTex=[],mfAktiv=[],mfGeo=[];
+  const mfTeil={},mfBild=mu?muskelBild(aniMU):null;
+  const mfMat=teil=>{ // Material und Höhen eines Körperteils, einmal je Teil
+    if(mfTeil[teil])return mfTeil[teil];
+    const Z=mfZeichnen(teil,mfBild.p,mfBild.s),tx=(c,farbe)=>{const x=new T.CanvasTexture(c);x.wrapS=T.RepeatWrapping;if(farbe)x.encoding=T.sRGBEncoding;x.anisotropy=4;mfTex.push(x);return x};
+    const m=new T.MeshStandardMaterial({map:tx(Z.F,1),bumpMap:tx(Z.B),bumpScale:.35,roughness:.56,metalness:.02,envMapIntensity:.5});
+    if(Z.aktiv){m.emissive=new T.Color(0xffffff);m.emissiveMap=tx(Z.L,1);m.emissiveIntensity=.2;mfAktiv.push(m)}
+    Z.F=Z.L=Z.B=null;
+    return mfTeil[teil]={m,Z};
+  };
+  // Modelliert die Muskeln auf ein fertiges Glied. seite -1 spiegelt, damit außen außen bleibt
+  const mfGlied=(g,teil,seite)=>{
+    const {Z}=mfMat(teil),q=g.attributes.position,uv=g.attributes.uv,n=q.count,rund=teil==='schulter'?()=>1:u=>{const o=teil==='oberarm'||teil==='hals',d=Math.min(1,Math.min(u,o?1:1-u)/(teil==='hals'?.2:.09));return .74+.26*Math.sin(d*Math.PI/2)},ruhe=q.array.slice(),h=new Float32Array(n),w=new Uint8Array(n);let lebt=false;
+    for(let i=0;i<n;i++){if(seite<0)uv.setX(i,1-uv.getX(i));const k=rund(uv.getY(i));ruhe[i*3]*=k;ruhe[i*3+2]*=k;h[i]=mfLesen(Z,'hoehe',uv.getX(i),uv.getY(i))*Math.max(0,(k-.74)/.26);w[i]=mfLesen(Z,'wirkt',uv.getX(i),uv.getY(i))>0?1:0;if(w[i])lebt=true}
+    const setzen=e=>{for(let i=0;i<n;i++){const x=ruhe[i*3],z=ruhe[i*3+2],r=Math.hypot(x,z)||1,d=mfWoelbung(h[i],w[i],e)/r;q.array[i*3]=x*(1+d);q.array[i*3+2]=z*(1+d)}q.needsUpdate=true;g.computeVertexNormals();
+      mfNaht(g,mfSeg)};
+    setzen(.3);if(lebt)mfGeo.push(setzen);return g;
+  };
+  const mfSeg=44,mfRing=34;
   const trimMat=new T.MeshStandardMaterial({color:isAnat?0x94a3b8:0x1b3459,roughness:.66,metalness:.04});
   const bandMat=new T.MeshStandardMaterial({color:isAnat?0x64748b:0x18212f,roughness:.68,metalness:.05});
   const accentTrim=new T.MeshStandardMaterial({color:0x0ea5a4,roughness:.36,metalness:.18});
@@ -71,7 +88,7 @@ function make3D(host,P,view,G,id){
   const V=a=>new T.Vector3(a[0],a[1],a[2]);
   const Y=new T.Vector3(0,1,0);
 
-  let Jn=j3(P,0,G,id,0,0),mp=null,ms=null,Eact=0,breath=0,curPh=0;
+  let Jn=j3(P,0,G,id,0,0),Eact=0,breath=0,curPh=0;
   const dyn=[];
   const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
   const add=m=>{sh(m);sc.add(m);return m};
@@ -90,6 +107,15 @@ function make3D(host,P,view,G,id){
     m.quaternion.copy(q);
     m.scale.set(sx,L,sz);
   };
+  // Muskelfigur: Vorderseite eines Glieds aus dem Gelenk ableiten. Das Knie beugt nach hinten, der Ellbogen nach vorn
+  const vorn=(oben,unten,knick,o,achse)=>{
+    const A=V(oben),B=V(unten),up=A.clone().sub(B).normalize(),q=new T.Vector3().crossVectors(up,achse);
+    q.addScaledVector(o.f,.3).multiplyScalar(.25);
+    if(knick){knick.addScaledVector(up,-knick.dot(up));q.addScaledVector(knick,knick.length()*1.2)}
+    q.addScaledVector(up,-q.dot(up));
+    return q.lengthSq()<1e-4?o.f:q.normalize();
+  };
+  const richtung=(a,b)=>V(b).sub(V(a)).normalize();
   const linkCyl=(m,a,b)=>{
     const A=V(a),B=V(b),d=B.clone().sub(A),L=d.length()||.001;
     m.position.copy(A).add(B).multiplyScalar(.5);
@@ -109,8 +135,8 @@ function make3D(host,P,view,G,id){
   // =========================================================================
   // 1) HIGH-RESOLUTION DEFORMABLE ATHLETIC TORSO + CRISP CLOTHING SEAMS
   // =========================================================================
-  const tUs=mkSeamUs(24,[0.21,0.26,0.925,0.955]);
-  const T_RINGS=tUs.length-1,T_SEGS=32;
+  const tUs=mu?mkSeamUs(60,[]):mkSeamUs(24,[0.21,0.26,0.925,0.955]);
+  const T_RINGS=tUs.length-1,T_SEGS=mu?64:32;
   const torsoPos=new Float32Array((T_RINGS+1)*(T_SEGS+1)*3);
   const torsoUv=new Float32Array((T_RINGS+1)*(T_SEGS+1)*2);
   const torsoCol=new Float32Array((T_RINGS+1)*(T_SEGS+1)*3);
@@ -166,12 +192,14 @@ function make3D(host,P,view,G,id){
   torsoGeo.setAttribute('uv',new T.BufferAttribute(torsoUv,2));
   torsoGeo.setAttribute('color',new T.BufferAttribute(torsoCol,3));
   torsoGeo.setIndex(torsoIdx);
-  const mTorso=add(new T.Mesh(torsoGeo,torsoMat));
+  const mTorso=add(new T.Mesh(torsoGeo,mu?mfMat('rumpf').m:torsoMat));
+  const rumpfH=mu?new Float32Array((T_RINGS+1)*(T_SEGS+1)):null,rumpfW=mu?new Uint8Array(rumpfH.length):null;
+  if(mu)for(let i=0,n=0;i<=T_RINGS;i++)for(let j=0;j<=T_SEGS;j++,n++){const Z=mfTeil.rumpf.Z;rumpfH[n]=mfLesen(Z,'hoehe',j/T_SEGS,tUs[i]);rumpfW[n]=mfLesen(Z,'wirkt',j/T_SEGS,tUs[i])>0?1:0}
   mTorso.frustumCulled=false;
 
   // Crisp 3D collar ring & athletic waistband trim on torso
   const mCollarRing=isAnat?null:add(new T.Mesh(new T.TorusGeometry(4.35,0.52,12,28),trimMat));
-  const mWaistRing=add(new T.Mesh(new T.TorusGeometry(8.5,0.42,10,32),bandMat));
+  const mWaistRing=mu?null:add(new T.Mesh(new T.TorusGeometry(8.5,0.42,10,32),bandMat));
   const mDrawCordL=isAnat?null:add(new T.Mesh(new T.CylinderGeometry(0.18,0.18,3.2,8),accentTrim));
   const mDrawCordR=isAnat?null:add(new T.Mesh(new T.CylinderGeometry(0.18,0.18,3.2,8),accentTrim));
 
@@ -196,6 +224,7 @@ function make3D(host,P,view,G,id){
       rx=7.75*(1-t)+3.15*t;
       rz=12.85*(1-t*t)+3.15*t*t;
     }
+    if(mu){[rx,rz]=mfRumpf(u);if(u>.4&&u<.9){rx*=br}}
     const glute=gauss(u,0.12,0.085)*Math.max(0,-c)*(0.95+1.25*gauss(as,0.48,0.27));
     const gluteCleft=-gauss(u,0.11,0.09)*Math.max(0,-c)*gauss(s,0,0.12)*0.75;
     const pec=gauss(u,0.74,0.095)*Math.max(0,c)*(1.85+0.42*pump)*gauss(as,0.45,0.32);
@@ -240,14 +269,15 @@ function make3D(host,P,view,G,id){
       locF.crossVectors(tan,locS).normalize();
       for(let j=0;j<=T_SEGS;j++){
         const th=(j/T_SEGS)*Math.PI*2;
-        const [lx,lz]=torsoProfile(u,th,br,pump);
+        let [lx,lz]=torsoProfile(u,th,br,mu?.3:pump);
+        if(mu){const n=idx/3,d=mfWoelbung(rumpfH[n],rumpfW[n],pump);lx+=d*Math.cos(th);lz+=d*Math.sin(th)}
         pos[idx++]=ctr.x+locF.x*lx+locS.x*lz;
         pos[idx++]=ctr.y+locF.y*lx+locS.y*lz;
         pos[idx++]=ctr.z+locF.z*lx+locS.z*lz;
       }
     }
     torsoGeo.attributes.position.needsUpdate=true;
-    torsoGeo.computeVertexNormals();
+    torsoGeo.computeVertexNormals();if(mu)mfNaht(torsoGeo,T_SEGS);
 
     // Update collar & waistband 3D trims smoothly with torso orientation
     const qT=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(o.f,o.up,o.sd));
@@ -257,10 +287,10 @@ function make3D(host,P,view,G,id){
       mCollarRing.scale.set(0.92,1.12,1);
     }
     const wbPos=o.pel.clone().addScaledVector(o.up,5.5);
-    mWaistRing.position.copy(wbPos);
+    if(mWaistRing)mWaistRing.position.copy(wbPos);
     if(P.k==='cat')[mWaistRing,mDrawCordL,mDrawCordR].forEach(m=>{if(m)m.visible=false}); // passt nicht zum gebogenen Rücken
-    mWaistRing.quaternion.copy(qT).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));
-    mWaistRing.scale.set(0.80,1.06,1);
+    if(mWaistRing)mWaistRing.quaternion.copy(qT).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2));
+    if(mWaistRing)mWaistRing.scale.set(0.80,1.06,1);
     if(mDrawCordL&&mDrawCordR){
       mDrawCordL.position.copy(wbPos).addScaledVector(o.f,6.9).addScaledVector(o.up,-1.8).addScaledVector(o.sd,-0.8);
       mDrawCordL.quaternion.copy(qT).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),0.12));
@@ -272,18 +302,25 @@ function make3D(host,P,view,G,id){
   // =========================================================================
   // 2) SCULPTED NECK, ATHLETIC HEAD, CLEAN FACIAL DETAILS & MODERN HAIRCUT
   // =========================================================================
-  const geoNeck=mkSculptLoft(12,22,(u,th)=>{
+  const geoNeck=mkSculptLoft(mu?mfRing:12,mu?mfSeg:22,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th);
-    const r=3.95-0.45*Math.sin(u*Math.PI*.82)+(1-u)*1.15;
+    const r=3.95-0.45*Math.sin(u*Math.PI*.82)+(1-u)*(mu?.35:1.15);
     const scm=gauss(Math.abs(s),0.56,0.26)*Math.max(0,c)*0.36*(1-u*.35);
     const throat=gauss(u,0.50,0.16)*Math.max(0,c)*gauss(s,0,0.20)*0.24;
     const nape=gauss(u,0.25,0.25)*Math.max(0,-c)*0.45;
     return [(r*1.02+scm+throat+nape)*c,u-0.5,(r*0.95+scm*.35)*s];
   });
-  const mNeck=add(new T.Mesh(geoNeck,skinMat));
+  const mNeck=add(mu?new T.Mesh(mfGlied(geoNeck,'hals',1),mfMat('hals').m):new T.Mesh(geoNeck,skinMat));
 
   const headGrp=new T.Group();sc.add(headGrp);
-  const geoHead=mkSculptLoft(26,30,(u,th)=>{
+  const geoHead=mu?mfNaht(mkSculptLoft(56,56,(u,th)=>{ // ruhiger, neutraler Kopf ohne aufgesetzte Teile
+    const c=Math.cos(th),s=Math.sin(th),as=Math.abs(s),vo=Math.max(0,c),[xf,xb,z]=mfKurve(MF_KOPF,u);
+    const nase=gauss(u,.53,.07)*gauss(s,0,.09)*.45+gauss(u,.43,.042)*gauss(s,0,.13)*1.35,
+      auge=-gauss(u,.53,.04)*gauss(as,.36,.15)*.75+gauss(u,.525,.022)*gauss(as,.36,.11)*.32,braue=gauss(u,.60,.035)*gauss(as,.26,.3)*.42,
+      mund=gauss(u,.295,.022)*gauss(s,0,.24)*.34+gauss(u,.235,.022)*gauss(s,0,.2)*.32-gauss(u,.266,.010)*gauss(s,0,.24)*.22,
+      kinn=gauss(u,.10,.05)*gauss(s,0,.3)*.4,wange=gauss(u,.44,.08)*gauss(as,.66,.2)*.25;
+    return [(xf-xb)/2+(xf+xb)/2*c+(nase+auge+braue+mund+kinn+wange)*vo,(u-0.44)*14.9,z*s*(1+.05*vo*gauss(u,.24,.09))];
+  }),56):mkSculptLoft(26,30,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th),as=Math.abs(s);
     const y=(u-0.44)*14.6;
     const env=Math.pow(Math.sin(u*Math.PI),0.66);
@@ -310,7 +347,7 @@ function make3D(host,P,view,G,id){
   // Sculpted ears + subtle facial features (brows, athletic eyes, subtle mouth line)
   for(const sd of [-1,1]){
     const ear=sh(new T.Mesh(new T.SphereGeometry(1.32,14,12),skinMat));
-    ear.scale.set(.48,1.18,.34);ear.position.set(-0.45,0.25,sd*4.82);headGrp.add(ear);
+    ear.scale.set(.48,1.18,.34);ear.position.set(-0.45,0.25,sd*(mu?5:4.82));headGrp.add(ear);if(mu)continue;
     const earIn=new T.Mesh(new T.SphereGeometry(0.68,10,8),lipM);
     earIn.scale.set(.32,.95,.25);earIn.position.set(-0.28,0.22,sd*4.94);headGrp.add(earIn);
 
@@ -328,7 +365,7 @@ function make3D(host,P,view,G,id){
   }
   // Subtle athletic mouth contour
   const mth=new T.Mesh(new T.SphereGeometry(0.95,12,8),lipM);
-  mth.scale.set(0.28,0.18,1.02);mth.position.set(5.32,-2.42,0);headGrp.add(mth);
+  mth.scale.set(0.28,0.18,1.02);mth.position.set(5.32,-2.42,0);if(!mu)headGrp.add(mth);
 
   // Modern sculpted athletic fade haircut (textured crop on top + clean tapered sides)
   const geoHair=mkSculptLoft(16,28,(u,th)=>{
@@ -344,7 +381,7 @@ function make3D(host,P,view,G,id){
     const rz=(5.18+crown*.45)*env*sideTaper;
     return [rx*c-0.38,y-backFade,rz*s];
   });
-  headGrp.add(sh(new T.Mesh(geoHair,hairM)));
+  if(!mu)headGrp.add(sh(new T.Mesh(geoHair,hairM)));
 
   dyn.push(()=>{
     const o=tf();
@@ -365,13 +402,13 @@ function make3D(host,P,view,G,id){
   // 3) SCULPTED ANATOMICAL LIMBS, SEAMLESS JOINTS, REALISTIC HANDS & SNEAKERS
   // =========================================================================
   const thUs=mkSeamUs(18,[0.45]);
-  const mkThighGeo=(sideSign)=>mkSculptLoft(18,24,(u,th)=>{
+  const mkThighGeo=(sideSign)=>mkSculptLoft(mu?mfRing:18,mu?mfSeg:24,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th),lat=s*sideSign;
     const base=3.32+1.82*Math.pow(u,0.70);
     const quad=gauss(u,0.52,0.27)*Math.max(0,c)*1.35+gauss(u,0.22,0.11)*Math.max(0,c)*gauss(lat,-0.45,0.34)*0.62;
     const latSweep=gauss(u,0.56,0.26)*Math.max(0,lat)*0.95;
     const ham=gauss(u,0.60,0.26)*Math.max(0,-c)*1.05;
-    const shortsEdge=u>=0.45?0.24:0;
+    const shortsEdge=u>=0.45&&!mu?0.24:0;
     const kneeCap=gauss(u,0.03,0.06)*Math.max(0,c)*0.48;
     return [(base*1.04+quad+ham+kneeCap+shortsEdge)*c,u-0.5,(base*0.92+latSweep+shortsEdge)*s];
   },(u,th,col)=>{
@@ -380,10 +417,10 @@ function make3D(host,P,view,G,id){
       const isSideStripe=!isAnat&&Math.abs(s)>0.88&&Math.abs(Math.cos(th))<0.25;
       col.copy(isSideStripe?cStripe:cShorts);
     }else col.copy(cSkin);
-  },thUs);
+  },mu?null:thUs);
 
   const cfUs=mkSeamUs(18,[0.21,0.245]);
-  const mkCalfGeo=(sideSign)=>mkSculptLoft(18,24,(u,th)=>{
+  const mkCalfGeo=(sideSign)=>mkSculptLoft(mu?mfRing:18,mu?mfSeg:24,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th),lat=s*sideSign;
     const base=2.02+1.22*Math.pow(u,0.62);
     const gastroc=gauss(u,0.68,0.17)*Math.max(0,-c)*(1.78+0.38*gauss(Math.abs(s),0.46,0.26));
@@ -391,16 +428,16 @@ function make3D(host,P,view,G,id){
     const achilles=gauss(u,0.18,0.14)*Math.max(0,-c)*gauss(s,0,0.22)*0.32;
     const shin=-gauss(u,0.45,0.32)*Math.max(0,c)*0.30;
     const latCalf=gauss(u,0.65,0.20)*Math.max(0,lat)*0.48;
-    const sockStep=u<=0.245?0.16:0;
+    const sockStep=u<=0.245&&!mu?0.16:0;
     return [(base*1.02+gastroc+soleus+achilles+shin+sockStep)*c,u-0.5,(base*0.88+latCalf+sockStep)*s];
   },(u,th,col)=>{
     if(u<=0.21)col.setHex(isAnat?0xdbe3ed:0xf0f4f8).convertSRGBToLinear();
     else if(u<=0.245)col.copy(isAnat?cBand:cStripe);
     else col.copy(cSkin);
-  },cfUs);
+  },mu?null:cfUs);
 
   const uaUs=mkSeamUs(18,[0.64,0.67]);
-  const mkUpperArmGeo=(sideSign)=>mkSculptLoft(18,22,(u,th)=>{
+  const mkUpperArmGeo=(sideSign)=>mkSculptLoft(mu?mfRing:18,mu?mfSeg:22,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th),lat=s*sideSign;
     const base=2.52+1.08*Math.pow(u,0.68);
     const biceps=gauss(u,0.46,0.20)*Math.max(0,c)*1.08;
@@ -412,9 +449,9 @@ function make3D(host,P,view,G,id){
     if(!isAnat&&u>=0.67)col.copy(cShirt);
     else if(!isAnat&&u>=0.64)col.copy(cPanel);
     else col.copy(cSkin);
-  },uaUs);
+  },mu?null:uaUs);
 
-  const mkForearmGeo=()=>mkSculptLoft(16,22,(u,th)=>{
+  const mkForearmGeo=()=>mkSculptLoft(mu?mfRing:16,mu?mfSeg:22,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th);
     const rx=1.42+1.48*Math.pow(u,0.54)+gauss(u,0.74,0.17)*Math.max(0,c)*0.56;
     const rz=1.96+0.92*Math.pow(u,0.54)+gauss(u,0.76,0.18)*Math.abs(s)*0.36;
@@ -519,47 +556,47 @@ function make3D(host,P,view,G,id){
   };
   const handMode=V3[id]&&!aniCAB?handArtV3(id,P,G):OPEN_HAND_K.has(P.k)?'open':((!aniWT&&!aniCAB&&P.p!=='b'&&P.k!=='lpress'&&P.k!=='lext'&&P.k!=='lcurl'&&RELAX_HAND_K.has(P.k))?'relax':'grip');
   const sumToeOut=(G&&G.sw>=38)?0.42:0.15;
-  const geoFA=mkForearmGeo();
-  const hipCapMat=new T.MeshStandardMaterial({color:0xffffff,map:shortsTex,roughness:.76});
+  const geoFA=mu?null:mkForearmGeo();
+  const hipCapMat=mu?skinMat:new T.MeshStandardMaterial({color:0xffffff,map:shortsTex,roughness:.76});
   const shldCapMat=isAnat?skinMat:new T.MeshStandardMaterial({color:0xffffff,map:shirtCapTex,roughness:.72});
 
   // Sculpted asymmetric deltoid shoulder cap & anatomical kneecap/elbow geometries
-  const geoDelt=(sideSign)=>mkSculptLoft(12,18,(u,th)=>{
+  const geoDelt=(sideSign)=>mkSculptLoft(mu?mfRing:12,mu?mfSeg:18,(u,th)=>{
     const c=Math.cos(th),s=Math.sin(th),lat=s*sideSign;
     const env=Math.sin(u*Math.PI);
-    const y=(u-0.46)*8.4;
-    const r=4.15*Math.pow(env,0.72);
+    const y=(u-0.46)*(mu?7.6:8.4)-(mu?.5:0);
+    const r=(mu?3.75:4.15)*Math.pow(env,0.72);
     const cap=gauss(u,0.58,0.26)*(0.38+0.55*Math.max(0,lat));
     return [(r*1.04+cap*.45)*c,y,(r*0.92+cap*.65)*s];
   });
 
   for(const k of 'lr'){
-    const sideSign=k==='r'?1:-1;
-    const mThigh=add(new T.Mesh(mkThighGeo(sideSign),limbSkinMat));
+    const sideSign=k==='r'?1:-1,glied=(g,teil,mat)=>mu?new T.Mesh(mfGlied(g,teil,sideSign),mfMat(teil).m):new T.Mesh(g,mat);
+    const mThigh=add(glied(mkThighGeo(sideSign),'oberschenkel',limbSkinMat));
     const mHipCap=add(new T.Mesh(new T.SphereGeometry(4.55,16,14),hipCapMat));
     const mKnee=add(new T.Mesh(new T.SphereGeometry(3.32,16,14),skinMat));
-    const mCalf=add(new T.Mesh(mkCalfGeo(sideSign),limbSkinMat));
+    const mCalf=add(glied(mkCalfGeo(sideSign),'unterschenkel',limbSkinMat));
     const shoe=buildShoe();
     const fsh=new T.Mesh(new T.PlaneGeometry(24,24),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.75}));
     fsh.rotation.x=-Math.PI/2;fsh.position.y=0.18;sc.add(fsh);
 
-    const mShld=add(new T.Mesh(geoDelt(sideSign),shldCapMat));
-    const mUA=add(new T.Mesh(mkUpperArmGeo(sideSign),limbSkinMat));
+    const mShld=add(glied(geoDelt(sideSign),'schulter',shldCapMat));
+    const mUA=add(glied(mkUpperArmGeo(sideSign),'oberarm',limbSkinMat));
     const mElb=add(new T.Mesh(new T.SphereGeometry(2.50,14,12),skinMat));
-    const mFA=add(new T.Mesh(geoFA,skinMat));
+    const mFA=add(glied(mu?mkForearmGeo():geoFA,'unterarm',skinMat));
     const mWrist=add(new T.Mesh(new T.SphereGeometry(1.68,12,10),skinMat));
     const hand=buildHand(handMode,sideSign);hand.userData={hand:k,mitte:GRIFF_M};
 
     dyn.push(()=>{
       const o=tf();
       const H=Jn['h'+k],K=Jn['k'+k],Z=Jn['z'+k],S=Jn['s'+k],El=Jn['e'+k],W=Jn['w'+k];
-      const qPump=1+0.038*Eact;
-      orientLimb(mThigh,K,H,o.f,qPump,1.0);
+      const qPump=mu?1:1+0.038*Eact;
+      const hAx=mu?richtung(Jn.hl,Jn.hr):null;orientLimb(mThigh,K,H,mu?vorn(H,K,richtung(Z,K),o,hAx):o.f,qPump,1.0);
       mHipCap.position.copy(V(H));mHipCap.scale.set(1.04,1.02,.96);
       // Orient kneecap naturally along thigh/shin plane
       const qK=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(o.f,o.up,o.sd));
       mKnee.position.copy(V(K)).addScaledVector(o.f,0.22);mKnee.quaternion.copy(qK);mKnee.scale.set(1.06,0.96,0.88);
-      orientLimb(mCalf,Z,K,o.f,1.0,1.0);
+      orientLimb(mCalf,Z,K,mu?vorn(K,Z,richtung(H,K),o,hAx):o.f,1.0,1.0);
 
       shoe.position.set(Z[0],Z[1]-2.2,Z[2]);
       const fm=Jn.footMode;
@@ -626,12 +663,16 @@ function make3D(host,P,view,G,id){
       const blendUp=o.up.clone().multiplyScalar(0.55).addScaledVector(uaUp,0.45).normalize();
       let sf=o.f.clone().addScaledVector(blendUp,-o.f.dot(blendUp));
       if(sf.lengthSq()<1e-4)sf.set(1,0,0);else sf.normalize();
+      if(mu){ // Schulterkappe dreht mit dem Oberarm, damit die drei Teile ineinander übergehen
+        const af=vorn(S,El,richtung(El,W),o,o.sd).clone(),x=Math.max(0,Math.min(1,(af.dot(sf)+.2)/.6)),g=x*x*(3-2*x);
+        af.addScaledVector(blendUp,-af.dot(blendUp));if(af.lengthSq()>1e-4)sf.lerp(af.normalize(),g).normalize();
+      }
       const ssd=new T.Vector3().crossVectors(sf,blendUp).normalize();
       mShld.position.copy(V(S)).addScaledVector(ssd,sideSign*0.25);
       mShld.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(sf,blendUp,ssd));
 
-      const aPump=1+0.048*Eact;
-      orientLimb(mUA,El,S,o.f,aPump,1.0);
+      const aPump=mu?1:1+0.048*Eact;
+      orientLimb(mUA,El,S,mu?vorn(S,El,richtung(El,W),o,o.sd):o.f,aPump,1.0);
       mElb.position.copy(V(El));mElb.quaternion.copy(qK);mElb.scale.set(0.96,0.98,0.88);
       const wRoll=-(k==='l'?(Jn.wristRollL||0):(Jn.wristRollR||0)); // Neutralgriff: Daumen oben, Handflächen zueinander
       let HG=W;
@@ -1046,73 +1087,6 @@ function make3D(host,P,view,G,id){
   }
 
   // =========================================================================
-  // 6) REFINED MULTI-HEAD ANATOMICAL MUSCLE-FIBER OVERLAYS
-  // =========================================================================
-  if(aniMU&&aniMUon){
-    const opP=isAnat?.90:.82,opS=isAnat?.78:.70;
-    mp=new T.MeshStandardMaterial({color:0xf43f26,emissive:0xd91e08,emissiveIntensity:.40,map:muscleColTex,alphaMap:muscleAlpTex,transparent:true,opacity:opP,roughness:.44,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
-    ms=new T.MeshStandardMaterial({color:0xf59e0b,emissive:0xd97706,emissiveIntensity:.24,map:muscleColTex,alphaMap:muscleAlpTex,transparent:true,opacity:opS,roughness:.46,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
-    const ell=(mat,fn,flex=1)=>{
-      const m=new T.Mesh(new T.SphereGeometry(1,18,14),mat);
-      m.renderOrder=2;sc.add(m);
-      dyn.push(()=>{
-        const r=fn(),flx=1+flex*.068*Eact;
-        m.position.copy(r.c);
-        m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(r.x,r.y,r.z));
-        m.scale.set(r.s[0]*flx,r.s[1],r.s[2]*flx);
-      });
-    };
-    const tE=(mat,u,fo,so,rx,ry,rz)=>ell(mat,()=>{
-      const o=tf();
-      const tw=(Jn.twist||0)*Math.max(0,(u-0.18)/0.82);
-      const cs=Math.cos(tw),sn=Math.sin(tw);
-      const sd=o.sd.clone().multiplyScalar(cs).addScaledVector(o.f,-sn).normalize();
-      const f=new T.Vector3().crossVectors(o.up,sd).normalize();
-      const c=o.pel.clone().addScaledVector(o.up,u*o.len);let y=o.up;
-      if(P.k==='cat'){ // Muskelflächen folgen dem gebogenen Rücken
-        const w=(u*o.len+5.8)/(o.len+8.6),b=o.sp.clone().sub(o.pel.clone().lerp(o.nk,.5));
-        c.addScaledVector(b,2*w*(1-w));
-        y=o.up.clone().multiplyScalar(o.len+8.6).addScaledVector(b,2-4*w).normalize();
-        f.crossVectors(y,sd).normalize();
-      }
-      return {c:c.addScaledVector(f,fo).addScaledVector(sd,so),x:f,y,z:sd,s:[rx,ry,rz]};
-    });
-    const lE=(mat,ka,kb,t,off,radX,half,radZ,zo)=>ell(mat,()=>{
-      const o=tf(),A=V(Jn[ka]),B=V(Jn[kb]),d=B.clone().sub(A);
-      if(d.lengthSq()<1e-5)d.set(0,1,0);else d.normalize();
-      let a=o.f.clone().addScaledVector(d,-o.f.dot(d));
-      if(a.lengthSq()<1e-4)a.set(1,0,0).addScaledVector(d,-d.x);
-      if(a.lengthSq()<1e-4)a.set(0,0,1).addScaledVector(d,-d.z);
-      a.normalize();
-      const sd=new T.Vector3().crossVectors(a,d).normalize();
-      const c=A.clone().lerp(B,t).addScaledVector(a,off);
-      if(zo)c.addScaledVector(sd,zo*(A.z<0?-1:1));
-      return {c,x:a,y:d,z:sd,s:[radX,half,radZ||radX]};
-    });
-    const both=f=>['l','r'].forEach(f);
-    const build=(k,mat)=>{
-      if(k==='brust')[-1,1].forEach(g=>{tE(mat,.76,7.1,g*4.9,2.4,4.2,4.9);tE(mat,.84,6.4,g*4.6,1.9,2.5,4.2)});
-      else if(k==='bauch')for(const ry of [.24,.38,.52])[-1,1].forEach(g=>tE(mat,ry,6.5,g*2.15,1.35,2.35,1.95));
-      else if(k==='ruecken')[-1,1].forEach(g=>{tE(mat,.78,-6.5,g*4.3,2.3,6.2,4.4);tE(mat,.89,-4.5,g*3.2,2.0,3.8,3.6)});
-      else if(k==='lat')[-1,1].forEach(g=>tE(mat,.58,-5.5,g*8.4,2.2,9.2,3.1));
-      else if(k==='uruecken')[-1,1].forEach(g=>tE(mat,.23,-6.2,g*2.5,1.8,5.8,2.1));
-      else if(k==='gesaess')[-1,1].forEach(g=>tE(mat,-.02,-5.6,g*4.3,3.6,4.6,4.2));
-      else if(k==='nacken')[-1,1].forEach(g=>tE(mat,.96,-2.4,g*2.4,2.1,3.6,3.2));
-      else if(k==='hueftbeuger')[-1,1].forEach(g=>tE(mat,.05,5.5,g*4.1,2.0,3.4,2.3));
-      else if(k==='schulter')['sl','sr'].forEach((j,si)=>ell(mat,()=>{const o=tf(),sg=si?1:-1;return {c:V(Jn[j]).addScaledVector(o.f,.2).addScaledVector(o.sd,sg*.55),x:o.f,y:o.up,z:o.sd,s:[4.1,4.4,3.8]}}));
-      else if(k==='bizeps')both(x=>{lE(mat,'s'+x,'e'+x,.48,2.0,2.0,6.2,1.65,0.55);lE(mat,'s'+x,'e'+x,.50,1.9,1.85,5.8,1.55,-0.55)});
-      else if(k==='trizeps')both(x=>{lE(mat,'s'+x,'e'+x,.44,-2.1,2.05,6.4,1.65,0.65);lE(mat,'s'+x,'e'+x,.52,-2.0,1.85,5.6,1.55,-0.55)});
-      else if(k==='unterarm')both(x=>lE(mat,'e'+x,'w'+x,.34,.55,1.95,5.8,1.95));
-      else if(k==='quad')both(x=>{lE(mat,'h'+x,'k'+x,.50,2.7,3.1,9.8,2.7,0);lE(mat,'h'+x,'k'+x,.52,1.7,2.4,8.6,2.1,1.65);lE(mat,'h'+x,'k'+x,.74,2.1,2.2,5.0,1.9,-1.35)});
-      else if(k==='beuger')both(x=>{lE(mat,'h'+x,'k'+x,.48,-2.6,3.0,9.4,2.4,0.85);lE(mat,'h'+x,'k'+x,.50,-2.5,2.7,9.0,2.2,-0.85)});
-      else if(k==='waden')both(x=>{lE(mat,'k'+x,'z'+x,.32,-2.3,2.5,6.6,1.95,0.85);lE(mat,'k'+x,'z'+x,.34,-2.3,2.5,6.4,1.95,-0.85)});
-      else if(k==='adduktor')both(x=>lE(mat,'h'+x,'k'+x,.38,0,2.5,8.0,2.2,-2.5));
-    };
-    (aniMU.p||[]).forEach(k=>build(k,mp));
-    (aniMU.s||[]).filter(k=>k&&!(aniMU.p||[]).includes(k)).forEach(k=>build(k,ms));
-  }
-
-  // =========================================================================
   // 7) KLARE GLÜHENDE 3D-BEWEGUNGSLINIEN (Live Toggle via "Bewegungslinien"!)
   // =========================================================================
   const linesGrp=new T.Group();
@@ -1122,9 +1096,9 @@ function make3D(host,P,view,G,id){
   if(!ZERO(P)){
     const mkArrowMat=(hex,op=0.95)=>new T.MeshBasicMaterial({color:hex,transparent:true,opacity:op,depthTest:false,depthWrite:false});
     const mKon=mkArrowMat(0x2b8cff,0.95); // Blau = Konzentrisch
-    const mExz=mkArrowMat(0xff9424,0.95); // Orange = Exzentrisch
-    const mDot=mkArrowMat(0xff9f2e,0.96);
-    const mBone=new T.LineBasicMaterial({color:0xffaa38,transparent:true,opacity:.68,depthTest:false,depthWrite:false});
+    const mExz=mkArrowMat(0x6f2bff,0.95); // Violett, damit es sich von den Muskelfarben abhebt = Exzentrisch
+    const mDot=mkArrowMat(0x7a3cff,0.96);
+    const mBone=new T.LineBasicMaterial({color:0x8a5bff,transparent:true,opacity:.68,depthTest:false,depthWrite:false});
     const mDash=new T.LineDashedMaterial({color:0x5ca8ff,dashSize:4,gapSize:3,transparent:true,opacity:.62,depthTest:false,depthWrite:false});
 
     const mk3DArrow=(mat,rShaft=0.95,rCone=2.6,hCone=6.2)=>{
@@ -1216,7 +1190,7 @@ function make3D(host,P,view,G,id){
     const arcPts=new Float32Array((ARC_N+1)*3);
     const arcGeo=new T.BufferGeometry();
     arcGeo.setAttribute('position',new T.BufferAttribute(arcPts,3));
-    const arcLineMat=new T.LineBasicMaterial({color:0xff9a28,transparent:true,opacity:.95,depthTest:false,depthWrite:false});
+    const arcLineMat=new T.LineBasicMaterial({color:0x6f2bff,transparent:true,opacity:.95,depthTest:false,depthWrite:false});
     const arcLn=new T.Line(arcGeo,arcLineMat);arcLn.renderOrder=6;linesGrp.add(arcLn);
     const arcCone=new T.Mesh(new T.ConeGeometry(2.1,5.0,12),mDot);arcCone.renderOrder=6;linesGrp.add(arcCone);
 
@@ -1227,7 +1201,7 @@ function make3D(host,P,view,G,id){
       const isExz=P.c===1?(curPh===0):(curPh===2);
       mKon.opacity=isKon?0.96:(isExz?0.34:0.72);
       mExz.opacity=isExz?0.96:(isKon?0.34:0.72);
-      const activeCol=isKon?0x3b9eff:0xff9a28;
+      const activeCol=isKon?0x3b9eff:0x6f2bff;
       mDot.color.setHex(activeCol);
       arcLineMat.color.setHex(activeCol);
       mBone.color.setHex(activeCol);
@@ -1340,6 +1314,18 @@ function make3D(host,P,view,G,id){
   d.addEventListener('wheel',ev=>{ev.preventDefault();tDist=Math.max(185,Math.min(500,tDist+ev.deltaY*.25))},{passive:false});
 
   return {
+    // Dreht die Figur so, dass der Hauptmuskel zu sehen ist
+    zeigMuskel(k){
+      const J=Jn,o=tf(),h=richtung(J.hl,J.hr),glied=(a,b,c,x)=>vorn(J[a+'r'],J[b+'r'],richtung(J[c[0]+'r'],J[c[1]+'r']),o,x);
+      const f=o.f.clone(),r={brust:()=>f,bauch:()=>f,hueftbeuger:()=>f,schulter:()=>o.sd.clone().addScaledVector(f,.5),'schulter.v':()=>f,'schulter.s':()=>o.sd.clone().addScaledVector(f,.5),'schulter.h':()=>f.negate(),bizeps:()=>glied('s','e','ew',o.sd),trizeps:()=>glied('s','e','ew',o.sd).negate(),unterarm:()=>f,
+        quad:()=>glied('h','k','zk',h),adduktor:()=>glied('h','k','zk',h),beuger:()=>glied('h','k','zk',h).negate(),waden:()=>glied('k','z','kh',h).negate()}[k];
+      const d=(r?r():f.negate()).clone();
+      if(!['schulter','schulter.s'].includes(k))d.addScaledVector(o.sd,.45);
+      if(Math.hypot(d.x,d.z)<.5)d.z+=.6; // zeigt nach oben oder unten: schräg von der Seite
+      d.normalize();
+      const w=Math.atan2(d.x,d.z)*180/Math.PI;tAz=az+((w-az)%360+540)%360-180;
+      tEl=Math.max(4,Math.min(36,Math.asin(Math.max(-1,Math.min(1,d.y)))*180/Math.PI+8));
+    },
     setLines(on){linesGrp.visible=!!on},
     set(e,tSec=0,rep=0,ph=0){
       const dt=lastT?Math.min(.05,Math.max(0,tSec-lastT)):0;lastT=tSec;
@@ -1347,14 +1333,14 @@ function make3D(host,P,view,G,id){
       Jn=j3(P,e,G,id,rep,ph);
       breath=Math.sin(tSec*2.1);
       Eact=.28+.72*(P.c===1?1-e:e);
-      if(mp){mp.emissiveIntensity=.18+.92*Eact;mp.opacity=.50+.42*Eact;ms.emissiveIntensity=.12+.50*Eact;ms.opacity=.44+.32*Eact}
+mfAktiv.forEach(m=>m.emissiveIntensity=.06+.50*Eact);mfGeo.forEach(f=>f(Eact));
       dyn.forEach(f=>f());
       cp(dt);
       rd.render(sc,cam);
     },
     dispose(){
       sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});
-      [floorTex,skinTex,hairTex,fabricBump,shirtCapTex,shortsTex,muscleColTex,muscleAlpTex,shadowTex].forEach(t=>t&&t.dispose());
+      [floorTex,skinTex,hairTex,fabricBump,shirtCapTex,shortsTex,shadowTex,...mfTex].forEach(t=>t&&t.dispose());
       if(envRT)envRT.dispose();
       rd.dispose();
       rd.forceContextLoss&&rd.forceContextLoss();

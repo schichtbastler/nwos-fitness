@@ -86,6 +86,3 @@ function bkNotice(){
   if(!msg)return '';
   return `<div class="bk-ban"><span><b>Datensicherung:</b> ${msg}</span><div style="display:flex;gap:6px"><button class="b s p" data-a="exp">Jetzt sichern</button><button class="b s" data-a="bkSnooze">Später</button></div></div>`;
 }
-function mapSvg(p,s){const f=k=>p.includes(k)?'var(--blue)':s.includes(k)?'var(--bar-sub)':'var(--mus-off)';let o='<svg class="mm" viewBox="0 0 200 138" role="img" aria-label="Beanspruchte Muskeln">';
-[[50,'f','Vorne'],[150,'b','Hinten']].forEach(([c,v,l])=>{o+=`<circle cx="${c}" cy="12" r="8" fill="var(--sil)"/><rect x="${c-16}" y="22" width="32" height="54" rx="12" fill="var(--sil)"/><rect x="${c-34}" y="26" width="9" height="46" rx="4" fill="var(--sil)"/><rect x="${c+25}" y="26" width="9" height="46" rx="4" fill="var(--sil)"/><rect x="${c-18}" y="76" width="16" height="50" rx="6" fill="var(--sil)"/><rect x="${c+2}" y="76" width="16" height="50" rx="6" fill="var(--sil)"/><text x="${c}" y="136" text-anchor="middle" font-size="7" fill="var(--mut)">${l}</text>`;
-M.filter(m=>m[5].includes(v)).forEach(m=>{[-1,1].forEach(d=>{o+=`<ellipse cx="${c+d*m[1]}" cy="${m[2]}" rx="${m[3]}" ry="${m[4]}" fill="${f(m[0])}"/>`})})});return o+'</svg>'}

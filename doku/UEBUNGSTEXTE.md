@@ -33,6 +33,13 @@ Die Animation kann typische Fehler zeigen (`src/js/16b-typische-fehler.js`). Jed
   - Kräftigung verändert die Haltung an Hals und Brustwirbelsäule, Dehnen nicht: Warneke u. a. 2024, https://doi.org/10.1186/s40798-024-00733-5
   - Sitzpausen (eine Studie, 193 Personen): https://pmc.ncbi.nlm.nih.gov/articles/PMC8091075/
   - Krafttraining macht beweglich wie Dehnen: Alizadeh u. a. 2023, https://doi.org/10.1007/s40279-022-01804-x
+- Schulter vorn, seitlich, hinten (`SCHULTER_TEILE` in `src/js/05a-koerperkarte.js`):
+  - Schulterdrücken vor allem vorn und seitlich, Seitheben vor allem seitlich, dazu hinten und vorn, Bankdrücken und Fliegende fast nur vorn: Campos u. a. 2020 (13 Männer), https://pmc.ncbi.nlm.nih.gov/articles/PMC7706677
+  - Frontheben vor allem vorn: https://dlib.si/stream/URN:NBN:SI:DOC-63TWD41Q/2e95c487-5065-496e-b21c-ffacb8494bb3/PDF (14 Männer)
+  - Reverse Butterfly und vorgebeugtes Seitheben hinten: https://pubmed.ncbi.nlm.nih.gov/24947920/ und https://minds.wisc.edu/items/ce6971e9-b01f-4c23-818c-4b432be66b11
+  - Ähnliche Übungen sind sinngemäß zugeordnet. Unsicher: Aufrechtes Rudern, Face Pull und Dips. Ohne gute Belege, zum Beispiel bei Außenrotation oder Halteübungen, leuchtet die ganze Schulter
+  - Die Messungen zeigen die Muskelaktivität beim Üben, nicht den Muskelaufbau
+- Schulterheben, Nacken (oberer Trapezmuskel) und oberer Rücken: https://pubmed.ncbi.nlm.nih.gov/24342452/ und https://pubmed.ncbi.nlm.nih.gov/15621319/
 - Dehndauer 30 Sekunden: Expertenkonsens Warneke u. a. 2025, https://pmc.ncbi.nlm.nih.gov/articles/PMC12305623/. Für dauerhafte Beweglichkeit nennt er 2 bis 3 Sätze täglich zu 30 bis 120 Sekunden.
 - Hüftbeuger-Dehnung mit aufgerichtetem Becken: kleine Studie, nur direkt nach dem Dehnen gemessen, https://pmc.ncbi.nlm.nih.gov/articles/PMC11515218/
 
