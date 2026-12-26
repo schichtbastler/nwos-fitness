@@ -1,5 +1,5 @@
-const VERSION = '31.12.0';
-const CACHE_NAME = 'fitness-planer-v' + VERSION + '-20b5760f';
+const VERSION = '31.13.0';
+const CACHE_NAME = 'fitness-planer-v' + VERSION + '-b1b66ff6';
 const CORE_ASSETS = [
   './',
   './index.html',

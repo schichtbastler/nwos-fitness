@@ -2,6 +2,14 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.13.0 (26.12.2026)
+
+- Bilder zu Griff und Stand neu gezeichnet: von oben gesehen, mit Händen, Hantel oder Griff, Schuhen und deiner Schulterbreite als gestrichelter Linie
+- Ausfallschritte zeigen einen Fuß vorn und einen hinten, Kniebeugen die Stange auf dem Rücken
+- Bild zur Knierichtung im selben Stil, im dunklen Design jetzt gut zu sehen
+- Griffweite bei der Kniebeuge berichtigt: Die Hände waren innerhalb der Schultern gezeichnet, obwohl der Text „knapp außerhalb“ sagt
+- Hochgezogene Schultern (Fehler „Schultern hoch“, Schulterheben, Schulterkreisen) lösen sich in 3D nicht mehr vom Körper
+
 ## 31.12.0 (26.12.2026)
 
 - Körperkarte „Vorne / Hinten“ neu gezeichnet: richtige Muskelformen mit Fasern statt Ovale. Rot ist der Hauptmuskel, Orange unterstützt

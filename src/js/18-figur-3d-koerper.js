@@ -249,6 +249,7 @@ function make3D(host,P,view,G,id){
     const pos=torsoGeo.attributes.position.array;
     const ctr=new T.Vector3(),tan=new T.Vector3(),locF=new T.Vector3(),locS=new T.Vector3();
     const twMax=Jn.twist||0;
+    const hebL=V(Jn.sl).sub(o.nk).dot(o.up),hebR=V(Jn.sr).sub(o.nk).dot(o.up); // hochgezogene Schultern nehmen den oberen Rumpf mit
     let idx=0;
     for(let i=0;i<=T_RINGS;i++){
       const u=tUs[i],om=1-u;
@@ -267,13 +268,14 @@ function make3D(host,P,view,G,id){
       locS.copy(o.sd).multiplyScalar(ctw).addScaledVector(o.f,-stw);
       locS.addScaledVector(tan,-locS.dot(tan)).normalize();
       locF.crossVectors(tan,locS).normalize();
+      const hq=Math.max(0,Math.min(1,(u-.64)/.24)),hw=hq*hq*(3-2*hq)*(u>.95?Math.max(0,(1-u)/.05):1);
       for(let j=0;j<=T_SEGS;j++){
-        const th=(j/T_SEGS)*Math.PI*2;
+        const th=(j/T_SEGS)*Math.PI*2,sn=Math.sin(th),hub=((hebL+hebR)/2+(hebR-hebL)/2*Math.max(-1,Math.min(1,sn*3)))*hw*(.5+.5*Math.pow(Math.abs(sn),.8));
         let [lx,lz]=torsoProfile(u,th,br,mu?.3:pump);
         if(mu){const n=idx/3,d=mfWoelbung(rumpfH[n],rumpfW[n],pump);lx+=d*Math.cos(th);lz+=d*Math.sin(th)}
-        pos[idx++]=ctr.x+locF.x*lx+locS.x*lz;
-        pos[idx++]=ctr.y+locF.y*lx+locS.y*lz;
-        pos[idx++]=ctr.z+locF.z*lx+locS.z*lz;
+        pos[idx++]=ctr.x+locF.x*lx+locS.x*lz+o.up.x*hub;
+        pos[idx++]=ctr.y+locF.y*lx+locS.y*lz+o.up.y*hub;
+        pos[idx++]=ctr.z+locF.z*lx+locS.z*lz+o.up.z*hub;
       }
     }
     torsoGeo.attributes.position.needsUpdate=true;

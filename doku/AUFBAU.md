@@ -27,6 +27,7 @@
 | `10-statistik.js` | Rekorde und Auswertung (klassisch) |
 | `11-methoden.js` | Trainingsmethoden |
 | `12-figur-2d.js` | Bewegungen und 2D-Figur |
+| `12a-griff-und-stand.js` | Bilder zu Griffweite und Stand |
 | `13-geraete.js` | Geräte und Ausstattung |
 | `14-griffe-3d.js` | 3D-Griffe |
 | `15-ausfuehrung.js` | Texte zur Übungsausführung |

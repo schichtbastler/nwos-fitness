@@ -1,0 +1,15 @@
+/* Bilder zu Griffweite und Stand */
+.gs-w{display:grid;gap:10px;margin:12px 0 0}.gs-w.zwei{grid-template-columns:1fr 1fr}
+.gs{margin:0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--sub);text-align:center}
+.gs svg{display:block;width:100%;max-width:230px;margin:0 auto}
+.gs figcaption b,.gs figcaption span{display:block;font-size:14px;line-height:1.35}.gs figcaption span{color:var(--mut);font-size:13px;margin-top:2px}
+.gs-n{margin:6px 0 0;font-size:13px}
+.gs-k{fill:var(--mus-o)}.gs-h{fill:var(--mut)}.gs-b{opacity:.4}
+.gs-a{fill:none;stroke:var(--mus-o);stroke-width:9;stroke-linecap:round}
+.gs-l{stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 3;fill:none}
+.gs-e{fill:none;stroke:#8C97A3;stroke-width:4;stroke-linecap:round}.gs-e.d{stroke-width:2.5}.gs-g{fill:#6B7682}
+.gs-f{fill:var(--blue);stroke:var(--sub);stroke-width:.8}
+.gs-i{fill:var(--blue);fill-opacity:.55;stroke:var(--sub);stroke-width:.8}
+.gs-d{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}
+.gs-s{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-linecap:round}
+.gs-a.b{stroke-width:13}.gs-a.u{stroke-width:10}.gs-x{margin-top:10px}
