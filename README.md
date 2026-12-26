@@ -6,9 +6,11 @@
 
 ### [▶ App im Browser öffnen](https://schichtbastler.github.io/nwos-fitness/)
 
-| Heute | Übung in 3D | Typische Fehler | Training |
-|:---:|:---:|:---:|:---:|
-| ![Startseite mit dem nächsten Training](doku/bilder/heute.png) | ![Kniebeuge als 3D-Animation](doku/bilder/uebung.png) | ![Kniebeuge mit dem Fehler Knie nach innen](doku/bilder/fehler.png) | ![Gewicht und Wiederholungen eintragen](doku/bilder/training.png) |
+| Heute | Training | Übung in 3D |
+|:---:|:---:|:---:|
+| ![Startseite mit dem nächsten Training](doku/bilder/heute.png) | ![Gewicht und Wiederholungen eintragen](doku/bilder/training.png) | ![Kniebeuge als 3D-Animation mit hervorgehobenen Muskeln](doku/bilder/uebung.png) |
+| **Typische Fehler** | **Beanspruchte Muskeln** | **Griff und Stand** |
+| ![Kniebeuge mit dem Fehler Knie nach innen](doku/bilder/fehler.png) | ![Körperkarte von vorn und hinten beim Bankdrücken](doku/bilder/muskeln.png) | ![Griffweite, Fußstellung und Knierichtung bei der Kniebeuge](doku/bilder/griff.png) |
 
 ## Was die App kann
 
@@ -23,6 +25,8 @@
 
 - 341 Übungen mit Suche und Filter nach Muskel und Gerät
 - 296 davon mit bewegter Figur zum Drehen und Vergrößern
+- Muskelfigur in 3D und Körperkarte zeigen, welche Muskeln arbeiten
+- Bilder zu Griffweite und Stand
 - Typische Fehler zum Ansehen bei 169 Übungen, mit „So nicht“ und „Besser“
 - Verschiedene Griffe bei Rudern, Latzug und Klimmzug
 - Zwei Beschreibungen: Schritt für Schritt oder „Darauf achten“
