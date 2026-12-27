@@ -46,7 +46,7 @@ function vNwPlan(){
   if(nwPlanDet)return vNwPlanDet(nwPlanDet);
   const cfg=S.nw,gd=cfg.guard,f=nwPlanF;
 
-  const subBar=`<div class="r sp" style="margin:0 0 8px"><span class="m" style="font-size:13px">Unsicher bei der Auswahl?</span><button class="b s" data-a="obOpen">Geführte Einleitung starten</button></div><div class="subtabs" role="tablist">
+  const subBar=`<div class="r sp" style="margin:0 0 8px"><span class="m" style="font-size:13px">Unsicher bei der Auswahl?</span><button class="b s" data-a="obOpen">Geführte Einleitung starten</button></div><button type="button" class="b ed-neu" data-a="new">+ Eigenen Plan erstellen</button><div class="subtabs" role="tablist">
     <button class="${nwPlanTab==='lib'?'on':''}" data-a="nwPlanTab" data-i="lib">Evidenz-Pläne (${NW_PLANS.length})</button>
     <button class="${nwPlanTab==='gen'?'on':''}" data-a="nwPlanTab" data-i="gen">Generator</button>
     <button class="${nwPlanTab==='all'?'on':''}" data-a="nwPlanTab" data-i="all">Meine & Klassik</button>
@@ -138,7 +138,7 @@ function vNwPlan(){
   const clsList=P.filter(p=>!S.arch.includes(p.id)&&(!q||p.n.toLowerCase().includes(q)||(p.goal||'').toLowerCase().includes(q)));
   const renderList=arr=>arr.map(p=>{
     const isAct=S.nw.activePlanId===p.id;
-    return `<div class="c" style="${isAct?'border-color:var(--accent,#0EA5A4)':''}"><div class="r sp" style="margin:0"><b>${X(p.n)}</b><div>${isAct?'<span class="nw-pill">★ Aktiv</span>':''}<span class="tag">${p.days.length} Tage</span></div></div><div class="r" style="margin-top:6px"><button class="b s" data-a="nwPlanOpen" data-i="${p.id}">Evidenz-Check & Details</button><button class="b s" data-a="nwSetActive" data-i="${p.id}">${isAct?'★ Aktiv':'Als Mesozyklus'}</button>${p.days.slice(0,3).map((d,di)=>`<button class="b s p" data-a="nwStartPlan" data-i="${p.id}" data-j="${di}">▶ ${X(d.t)}</button>`).join('')}</div></div>`;
+    return `<div class="c" style="${isAct?'border-color:var(--accent,#0EA5A4)':''}"><div class="r sp" style="margin:0"><b>${X(p.n)}</b><div>${isAct?'<span class="nw-pill">★ Aktiv</span>':''}<span class="tag">${p.days.length} Tage</span></div></div><div class="r" style="margin-top:6px"><button class="b s" data-a="nwPlanOpen" data-i="${p.id}">Evidenz-Check & Details</button><button class="b s" data-a="nwSetActive" data-i="${p.id}">${isAct?'★ Aktiv':'Als Mesozyklus'}</button>${p.days.slice(0,S.cus.includes(p)?7:3).map((d,di)=>`<button class="b s p" data-a="nwStartPlan" data-i="${p.id}" data-j="${di}">▶ ${X(d.t)}</button>`).join('')}</div>${S.cus.includes(p)?`<div class="r"><button class="b s" data-a="edit" data-i="${p.id}">Bearbeiten</button><button class="b s" data-a="del" data-i="${p.id}">Löschen</button></div>`:''}</div>`;
   }).join('');
 
   return `${nwSyncBar()}<h2 style="margin-top:4px">Meine & Klassische Pläne in NWOS</h2>${subBar}

@@ -23,6 +23,7 @@
 | `07-seitenaufbau.js` | render(): baut die sichtbare Seite |
 | `08-plaene-und-uebungen.js` | Planliste, Plandetails, Plan bearbeiten |
 | `08a-uebungsuebersicht.js` | Übersicht über alle Übungen: Suche, Gruppen, Filter, kleine Bilder |
+| `08b-eigener-plan.js` | Eigenen Plan erstellen und ändern |
 | `09-studio-hilfen.js` | Hantelscheiben-Rechner, Geräte-Notizen, Satztypen |
 | `10-statistik.js` | Rekorde und Auswertung (klassisch) |
 | `11-methoden.js` | Trainingsmethoden |

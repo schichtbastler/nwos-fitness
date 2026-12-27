@@ -72,7 +72,7 @@ function nwNextDayIdx(plan){
 
 // Zielangaben: "12-10-8-6" = Vorgabe je Satz, "8-12" = Bereich, "30 Sek." = Zeit oder Strecke (M8)
 const isTimeT=t=>/Sek|Min|\d\s*m$/.test(String(t||''));
-const repTargets=t=>{const s=String(t||'').trim();return /^\d+(\s*-\s*\d+){2,}$/.test(s)?s.split('-').map(Number):null};
+const repTargets=t=>{const s=String(t||'').trim();return /^\d+(\s*-\s*\d+){2,}$/.test(s)||/^\d+(\s*\/\s*\d+)+$/.test(s)?s.split(/[-/]/).map(Number):null};
 const daysAgo=d=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((t-new Date(d+'T00:00:00'))/864e5)};
 const sessCfg=()=>S2&&S2.goal?{...S.nw,goal:S2.goal}:S.nw;
 // Sätze für den Trainingsstart vorbelegen

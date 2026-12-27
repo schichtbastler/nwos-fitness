@@ -2,6 +2,15 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.15.0 (27.12.2026)
+
+- Eigenen Plan erstellen: Name und Zahl der Tage wählen, dann jedem Tag Übungen mit Sätzen und Wiederholungen zuweisen. Der Knopf steht jetzt gut sichtbar unter „Pläne“, bisher fehlte er in der normalen Ansicht
+- Übungen mit Bild auswählen, suchen und nach Körperbereich filtern, mehrere auf einmal antippen
+- Je Satz eine eigene Wiederholungszahl möglich, zum Beispiel 12, 10 und 8. Auch die Schreibweise „12/10/8“ wird jetzt verstanden
+- Übungen verschieben und tauschen, Tage kopieren, umbenennen und löschen
+- Ein angefangener Plan bleibt erhalten, wenn die App geschlossen wird
+- Eigene Pläne lassen sich in der Planliste bearbeiten und löschen, und alle Tage sind direkt startbar
+
 ## 31.14.0 (27.12.2026)
 
 - Neu: Fehler melden oder Wunsch äußern, unter „Mehr“ und auf jeder Übungsseite. Die App füllt die Meldung aus und öffnet GitHub, abgeschickt wird sie erst dort

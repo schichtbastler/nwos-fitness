@@ -213,6 +213,7 @@ case 'uxG':{nwExF.g=i;render();const c=document.querySelector('#uxChips .on');if
 case 'exAll':{mainTab='plan';planSub='ex';sub=null;nwPlanDet=null;wz=null;cat=false;dashSub=false;uxLast='';render();window.scrollTo(0,0);return}
 case 'back':{
   if(D){
+    if(ed.wahl){edWahlZu();return}
     if(draftDirty()){askDraft(()=>{D=null;render()});return}
     D=null;break;
   }
@@ -343,8 +344,9 @@ case 'wzn':wz.n=+i;wz.s=3;break;
 case 'wza':wz.a=i;wz.s=4;break;
 case 'wzback':if(wz.s===1)wz=null;else wz.s--;break;
 case 'wzend':wz=null;break;
-case 'new':esq='';D={isNew:1,id:'c'+Date.now(),n:'',goal:'',lv:1,days:[{t:'Tag 1',ex:[]}]};D0=JSON.stringify(D);break;
-case 'edit':{const src=S.cus.find(p=>p.id===i);if(!src)return;esq='';D=JSON.parse(JSON.stringify(src));D0=JSON.stringify(D);break}
+case 'new':edNeu();break;
+case 'ed':{const [c,x]=String(i).split(':');edAktion(c,x===undefined?j:x);return}
+case 'edit':{const src=S.cus.find(p=>p.id===i);if(!src)return;edStart();sub=null;D=JSON.parse(JSON.stringify(src));D0=JSON.stringify(D);break}
 case 'del':{
   const idx=S.cus.findIndex(p=>p.id===i);if(idx<0)return;
   const rem=S.cus.splice(idx,1)[0],wasFav=S.fav.includes(i);
@@ -352,11 +354,7 @@ case 'del':{
   toast('Plan gelöscht',()=>{S.cus.splice(idx,0,rem);if(wasFav&&!S.fav.includes(i))S.fav.push(i);save()});
   break;
 }
-case 'ax':D.days[i].ex.push([E[0].id,3,'10']);break;
-case 'rx':D.days[i].ex.splice(j,1);fixPairs(D.days[i]);break;
-case 'rd':D.days.splice(i,1);break;
-case 'ad':{let n=D.days.length+1;while(D.days.some(d=>d.t.trim()==='Tag '+n))n++;D.days.push({t:'Tag '+n,ex:[]});break}
-case 'sv':if(!D.n.trim()){toast('Bitte einen Plannamen eingeben.');return}if(!D.days.some(d=>d.ex.length)){toast('Bitte mindestens eine Übung hinzufügen.');return}{const badR=D.days.flatMap(d=>d.ex.map(r=>[d,r])).find(([d,r])=>!(Number.isInteger(+r[1])&&+r[1]>=1&&+r[1]<=20));if(badR){toast(`Bitte 1 bis 20 Sätze eintragen (${badR[0].t}: ${ex(badR[1][0]).n}).`);return}}D.days.forEach(d=>d.ex.forEach(r=>{r[1]=+r[1]}));D.days=D.days.filter(d=>d.ex.length);{const k=S.cus.findIndex(p=>p.id===D.id);delete D.isNew;k<0?S.cus.push(D):S.cus[k]=D;save();D=null;toast('Plan gespeichert')}break;
+case 'sv':edSpeichern();return;
 case 'start':{
   const p=all().find(x=>x.id===i),d=p&&p.days[j];
   if(!d||!d.ex.length){toast('Dieser Tag enthält keine Übungen.');return}

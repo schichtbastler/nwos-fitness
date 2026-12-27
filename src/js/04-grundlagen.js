@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ex=id=>E.find(e=>e.id===id),all=()=>[...P,...S.cus],tg=(a,i)=>{const k=a.indexOf(i);k<0?a.push(i):a.splice(k,1)},today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let tmDur0=60,T='plans',sub=null,D=null,S2=null,tmr=null,tmEnd=0,left=0,pause=60,audioCtx=null,openLog={},logq='',statEx='',toastTmr=null,fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:''};let esq='';let wz=null,cat=false;const saveAct=()=>{try{localStorage.setItem('fp2_pause',String(pause));if(S2)localStorage.setItem('fp2_act',JSON.stringify({s:S2,tmEnd,tmDur}));else localStorage.removeItem('fp2_act');return true}catch(x){if(S2){saveErr=true;showNotice()}return false}};try{const ps=+localStorage.getItem('fp2_pause');if(PAUSES.includes(ps))pause=ps;const ra=JSON.parse(localStorage.getItem('fp2_act')||'null');const la=ra&&cleanAct(ra.s);if(la){S2=la;T='tr';if(ra.tmEnd&&ra.tmEnd>Date.now()){tmEnd=ra.tmEnd;tmDur0=Math.max(5,+ra.tmDur||60,Math.ceil((tmEnd-Date.now())/1000))}}}catch(x){}
+let tmDur0=60,T='plans',sub=null,D=null,S2=null,tmr=null,tmEnd=0,left=0,pause=60,audioCtx=null,openLog={},logq='',statEx='',toastTmr=null,fq={lv:'',fav:false,q:'',g:'',fe:false,eq:'',arch:false,art:'',m:''};let wz=null,cat=false;const saveAct=()=>{try{localStorage.setItem('fp2_pause',String(pause));if(S2)localStorage.setItem('fp2_act',JSON.stringify({s:S2,tmEnd,tmDur}));else localStorage.removeItem('fp2_act');return true}catch(x){if(S2){saveErr=true;showNotice()}return false}};try{const ps=+localStorage.getItem('fp2_pause');if(PAUSES.includes(ps))pause=ps;const ra=JSON.parse(localStorage.getItem('fp2_act')||'null');const la=ra&&cleanAct(ra.s);if(la){S2=la;T='tr';if(ra.tmEnd&&ra.tmEnd>Date.now()){tmEnd=ra.tmEnd;tmDur0=Math.max(5,+ra.tmDur||60,Math.ceil((tmEnd-Date.now())/1000))}}}catch(x){}
 const UI_ICO={book:'<svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',moon:'<svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',sun:'<svg viewBox="0 0 24 24" class="uico"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',plates:'<svg viewBox="0 0 24 24" class="uico-sm"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>'};
 let curTheme='';
 function applyTheme(t){
@@ -122,7 +122,7 @@ function factoryResetApp(){
   fdNav=[];fdDraft=null;fdQ='';
   stopTimer();stopAni();stopGrip3D();gripModal='';gripSel='sz_cab';gripCat='all';aniStyle='sport';
   S2=null;D=null;sub=null;wz=null;cat=false;
-  pltOpen=null;noteOpen={};openLog={};logq='';statEx='';esq='';
+  pltOpen=null;noteOpen={};openLog={};logq='';statEx='';
   postSummary=null;mesoRepOpen=false;chkOpen=false;chkDraft={sleep:4,joints:4,rhr:''};
   nwPlanDet=null;nwGenPlan=null;nwOpenWu={};nwRampDone={};nwAddOpen=false;nwAddQ='';
   nwSimDeload=false;nwRelEx='';cockpitDay='';rmrCmpOpen=false;glModal='';glQ='';glCat='all';glLetter='';glFocusId='';
@@ -133,7 +133,7 @@ function factoryResetApp(){
   dashOpen={meso:false,vol:false,bs:false,dl:false,prof:false};
   fltOpen={nwPlan:false,nwEx:false,clPlan:false};
   sessFocusIdx=0;sessShowAll=false;pause=60;
-  ['fp2','fp2_act','fp2_bk','fp2_mode','fp2_pause','fp2_theme',...defektKeys()].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
+  ['fp2','fp2_act','fp2_entwurf','fp2_bk','fp2_mode','fp2_pause','fp2_theme',...defektKeys()].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});
   loadErrRaw=null;saveBlocked=false;saveErr=false;lastRaw='';nutrTmp={};mesoRepSel=null;showNotice();
   S={fav:[],favE:[],cus:[],log:[],body:[],arch:[],h:'',notes:{},readiness:[],nutr:NUTR_DEF(),food:FOOD_DEF(),nw:NW_DEF()};
   appMode='nwos';mainTab='today';planSub='plans';progSub='log';moreSub='settings';nwPlanTab='lib';nwInfoTab='train';T='plans';nwT='nw_dash';

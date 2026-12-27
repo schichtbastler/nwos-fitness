@@ -1,7 +1,7 @@
 let histD=0,histWait=false,histOn=false;
 function navDepth(){
   let d=mainTab!=='today'?1:0;
-  if(D||nwPlanDet||wz||cat)d++;
+  if(D||nwPlanDet||wz||cat)d++;if(D&&ed.wahl)d++;
   if(mainTab==='today'&&dashSub)d++;
   if(mainTab==='today')d+=fdNav.length;
   if(sub)d+=sub.e&&sub.p?2:1;

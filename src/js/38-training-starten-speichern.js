@@ -33,4 +33,4 @@ function finishSess(mode){
 }
 let D0='';
 function draftDirty(){return !!D&&JSON.stringify(D)!==D0}
-function askDraft(onDrop){openDlg({title:'Änderungen verwerfen?',text:'Dein Plan ist noch nicht gespeichert. Ohne Speichern gehen die Änderungen verloren.',okLabel:'Verwerfen',cancelLabel:'Weiter bearbeiten',danger:true,onOk:onDrop})}
+function askDraft(onDrop){openDlg({title:'Änderungen verwerfen?',text:'Dein Plan ist noch nicht gespeichert. Ohne Speichern gehen die Änderungen verloren.',okLabel:'Verwerfen',cancelLabel:'Weiter bearbeiten',danger:true,onOk:()=>{if(D&&D.isNew)edVergessen();onDrop()}})}
