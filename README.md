@@ -63,7 +63,7 @@ Nach dem ersten Öffnen läuft die App auch ohne Internet. Neue Versionen meldet
 
 ## Fehler gefunden oder eine Idee?
 
-Schreib sie als [neues Issue](https://github.com/schichtbastler/nwos-fitness/issues/new). Hilfreich sind Handy, Version (steht unter „Mehr“) und ein Bildschirmfoto. Bitte keine Datensicherung anhängen, denn Issues sind öffentlich.
+In der App unter „Mehr“ gibt es „Fehler melden oder Wunsch äußern“, auf jeder Übungsseite einen eigenen Knopf. Die App füllt die Meldung aus, abgeschickt wird sie erst von dir auf GitHub. Du kannst sie auch direkt als [neues Issue](https://github.com/schichtbastler/nwos-fitness/issues/new) schreiben. Hilfreich sind Handy, Version (steht unter „Mehr“) und ein Bildschirmfoto. Bitte keine Datensicherung anhängen, denn Issues sind öffentlich.
 
 ## Für Entwickler
 

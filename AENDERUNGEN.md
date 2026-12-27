@@ -2,6 +2,12 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.14.0 (27.12.2026)
+
+- Neu: Fehler melden oder Wunsch äußern, unter „Mehr“ und auf jeder Übungsseite. Die App füllt die Meldung aus und öffnet GitHub, abgeschickt wird sie erst dort
+- Mitgeschickt werden auf Wunsch nur App-Version, Gerät, Browser und Anzeige, nie Trainings- oder Ernährungsdaten
+- Ohne GitHub-Konto lässt sich der Text kopieren
+
 ## 31.13.0 (26.12.2026)
 
 - Bilder zu Griff und Stand neu gezeichnet: von oben gesehen, mit Händen, Hantel oder Griff, Schuhen und deiner Schulterbreite als gestrichelter Linie

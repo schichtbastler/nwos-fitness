@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fitness Planer 31.13.0
+  Fitness Planer 31.14.0
   KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
   mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
   Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
@@ -762,6 +762,15 @@ svg.mm.kk{max-width:380px}
 .gs-d{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}
 .gs-s{fill:none;stroke:var(--sub);stroke-width:1.2;stroke-linecap:round}
 .gs-a.b{stroke-width:13}.gs-a.u{stroke-width:10}.gs-x{margin-top:10px}
+/* Fehler melden oder Wunsch äußern */
+.dlg-box.meld{max-height:calc(100dvh - 32px);overflow-y:auto}
+.meld-l{display:block;margin:14px 0 6px;font-size:14px;font-weight:700}
+.meld textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--sub);color:var(--ink);resize:vertical}
+.meld .dlg-chk small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mut);line-height:1.45}
+.dlg-box .meld-h{margin:10px 0 0;font-size:13px}
+.meld-w{width:100%;margin-top:14px}
+.meld-ex{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px}
+.meld-fuss{text-align:center;margin:14px 0 4px}
 </style></head><body>
 <header><div class="hd-top"><div class="hd-brand"><span id="hdTitle">Fitness Planer</span><span class="hd-badge" id="hdBadge">Smart</span></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn norm" id="langBtn" data-a="langTog" aria-label="Sprach-Level wechseln" title="Zwischen normaler Sprache und Fachsprache wechseln">Normal</button><button class="th-btn" data-a="goGloss" aria-label="Begriffs-Bibliothek öffnen" title="Begriffs-Bibliothek (Glossar)"><svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button><button class="th-btn" id="thBtn" data-a="theme" aria-label="Design wechseln" title="Hell / Dunkel wechseln"><svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header><nav></nav><div id="sysNote" role="alert"></div><main></main><div id="toast" role="status" aria-live="polite"></div>
 <div id="glossModal" class="gl-ov" role="dialog" aria-modal="true" aria-label="Begriffserklärung"></div>
@@ -771,7 +780,7 @@ svg.mm.kk{max-width:380px}
 <div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
 <script>
 // Wird beim Bauen aus package.json eingesetzt
-const APP_VERSION='31.13.0';
+const APP_VERSION='31.14.0';
 const MN={schulter:'Schultern',brust:'Brust',bizeps:'Bizeps',trizeps:'Trizeps',unterarm:'Unterarme',bauch:'Bauch',ruecken:'Oberer Rücken',lat:'Latissimus',uruecken:'Unterer Rücken',gesaess:'Gesäß',quad:'Oberschenkel vorn',beuger:'Oberschenkel hinten',waden:'Waden',nacken:'Nacken',hueftbeuger:'Hüftbeuger',adduktor:'Adduktoren'};
 const M=[['schulter',20,30,7,6,'fb'],['brust',9,38,9,7,'f'],['bizeps',25,46,4.5,9,'f'],['trizeps',25,46,4.5,9,'b'],['unterarm',28,64,4,9,'fb'],['bauch',6,60,6,11,'f'],['ruecken',8,34,9,8,'b'],['lat',13,48,6,10,'b'],['uruecken',4,64,4,6,'b'],['gesaess',8,80,9,7,'b'],['quad',9,94,7,14,'f'],['beuger',9,94,7,14,'b'],['waden',9,116,5,9,'fb'],['nacken',0,21,5,4,'fb'],['hueftbeuger',8,74,5,5,'f'],['adduktor',4,90,3.5,9,'f']];
 const TIPS={
@@ -1815,6 +1824,11 @@ function vMoreSettings(){
     </div>
     <p class="m" style="margin:8px 0 0;font-size:12.5px">Allgemeine Trainings- und Wellness-Software für gesunde Erwachsene — kein Medizinprodukt, keine Diagnose. Bei Schmerzen oder Vorerkrankungen bitte ärztlich abklären.</p>
   </div>
+  <div class="c" data-nolang="1">
+    <h3>Fehler gefunden oder eine Idee?</h3>
+    <p class="m" style="margin:4px 0 0;font-size:13px">Schreib kurz, was nicht stimmt oder was dir fehlt. Die App füllt die Meldung aus, du schickst sie auf GitHub ab.</p>
+    <div class="r">${meldKnopf('','Fehler melden oder Wunsch äußern')}</div>
+  </div>
   <div class="c" id="kiVermerk" data-nolang="1">
     <h3>Über diese App</h3>
     <p class="m" style="margin:4px 0 0;font-size:13px">Version ${APP_VERSION}</p>
@@ -2120,7 +2134,7 @@ function setTypeBtn(i,j,tp){
   return `<button class="stp-btn tp-${k}" data-a="setType" data-i="${i}" data-j="${j}" title="Satztyp wechseln: Arbeitssatz / Drop-Set / Rest-Pause (${STP_META[k].name})">${lbl}</button>`;
 }
 
-function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}${schulterText(e,k)}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<div class="ux-kopf"><button type="button" class="t-back" data-a="back">${CH_L}${uxOffen()?'Alle Übungen':'Zurück'}</button>${uxNav(id)}</div><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Übungsausführung</h3>${descBox(id,`${ablaufVon(id)?`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>`:''}${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div><div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(muskelBild(e).p,muskelBild(e).s)}<div class="c"><p class="m" style="margin:0 0 4px"><span class="kk-p"></span>Hauptmuskel (rot · 1,0 Satz)</p>${nm(e.p)}${(t=>t.length?`<p class="m" style="margin:6px 0 0">Auf der Karte auch orange: ${t.map(x=>MN_TEIL[x]).join(', ')}. ${t.length>1?'Diese Teile helfen':'Dieser Teil hilft'} etwas mit.</p>`:'')(e.p.includes('schulter')?muskelBild(e).s.filter(x=>MN_TEIL[x]):[])}<p class="m" style="margin:10px 0 4px"><span class="kk-p n"></span>Unterstützend (orange · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div>${altBox(e)}`}
+function vExDet(id){const e=ex(id),nm=a=>a.filter(Boolean).map(k=>`<span class="tag">${MN[k]}${schulterText(e,k)}</span>`).join('');const curNote=(S.notes&&S.notes[id])||'';return `<div class="ux-kopf"><button type="button" class="t-back" data-a="back">${CH_L}${uxOffen()?'Alle Übungen':'Zurück'}</button>${uxNav(id)}</div><div class="r sp"><h2 style="margin:8px 0">${e.n}</h2><button class="star ${S.favE.includes(id)?'on':''}" data-a="favE" data-i="${id}" aria-label="Favorit">★</button></div>${aniBox(id)}<div class="c"><h3>Übungsausführung</h3>${descBox(id,`${ablaufVon(id)?`<p class="m"><b>Kurz gesagt:</b> ${e.how}</p>`:''}${e.tip?`<p class="m"><b>Tipp:</b> ${e.tip}</p>`:''}`)}</div><div class="c"><h3>Meine Geräte-Setup-Notiz</h3><p class="m" style="margin:2px 0 6px">Wird lokal gespeichert & beim Training in Klassisch + NWOS direkt angezeigt.</p><input class="setup-inp" style="margin-top:0" type="text" maxlength="220" placeholder="z. B. Sitz 4, Polster 3…" value="${X(curNote)}" data-f="ex_note" data-i="${id}"></div>${nwExCard(id)}${mapSvg(muskelBild(e).p,muskelBild(e).s)}<div class="c"><p class="m" style="margin:0 0 4px"><span class="kk-p"></span>Hauptmuskel (rot · 1,0 Satz)</p>${nm(e.p)}${(t=>t.length?`<p class="m" style="margin:6px 0 0">Auf der Karte auch orange: ${t.map(x=>MN_TEIL[x]).join(', ')}. ${t.length>1?'Diese Teile helfen':'Dieser Teil hilft'} etwas mit.</p>`:'')(e.p.includes('schulter')?muskelBild(e).s.filter(x=>MN_TEIL[x]):[])}<p class="m" style="margin:10px 0 4px"><span class="kk-p n"></span>Unterstützend (orange · 0,5 Fraktionalsatz)</p>${nm(e.s)||'–'}<p class="m" style="margin:10px 0 0">${e.eq} · ${LV[e.lv]}</p></div><div class="c"><h3>Benötigtes Equipment</h3>${eqChips(eqOf(id))}</div>${altBox(e)}<div class="meld-fuss">${meldKnopf(id,'Fehler bei dieser Übung melden')}</div>`}
 function exOpts(sel){const q=esq.toLowerCase();return [...new Set(E.map(e=>e.g))].map(g=>{const l=E.filter(e=>e.g===g&&(e.id===sel||e.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n,'de'));return l.length?`<optgroup label="${g}">${l.map(e=>`<option value="${e.id}" ${e.id===sel?'selected':''}>${e.n}</option>`).join('')}</optgroup>`:''}).join('')}
 function wkStart(d){const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return m}
 // Eine gemeinsame Regel für beide Modi: Maximalgewicht nur aus Sätzen bis 10 Wiederholungen (K11)
@@ -11481,6 +11495,71 @@ function finishSess(mode){
 let D0='';
 function draftDirty(){return !!D&&JSON.stringify(D)!==D0}
 function askDraft(onDrop){openDlg({title:'Änderungen verwerfen?',text:'Dein Plan ist noch nicht gespeichert. Ohne Speichern gehen die Änderungen verloren.',okLabel:'Verwerfen',cancelLabel:'Weiter bearbeiten',danger:true,onOk:onDrop})}
+// Fehler melden oder Wunsch äußern. Die App verschickt nichts selbst:
+// Sie öffnet nur das ausgefüllte Formular bei GitHub, abgesendet wird dort.
+const MELD_URL='https://github.com/schichtbastler/nwos-fitness/issues/new',MELD_MAX=1500;
+let meld={art:'fehler',text:'',ex:'',tech:true};
+function meldGeraet(){
+  const u=navigator.userAgent,sys=/iPhone|iPad/.test(u)?'iPhone oder iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'unbekannt',
+    b=u.match(/(SamsungBrowser|Firefox|FxiOS|EdgA?|OPR|CriOS|Chrome)\/(\d+)/)||u.match(/(Version)\/(\d+)/),
+    n={SamsungBrowser:'Samsung Internet',FxiOS:'Firefox',Edg:'Edge',EdgA:'Edge',OPR:'Opera',CriOS:'Chrome',Version:'Safari'};
+  return sys+(b?', '+(n[b[1]]||b[1])+' '+b[2]:'');
+}
+// Nur diese Angaben kommen mit. Trainings-, Körper- und Ernährungsdaten gehören nie hierher
+function meldTechnik(){
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  return [['App-Version',APP_VERSION],['Gerät',meldGeraet()],['Geöffnet als',app?'installierte App':'Seite im Browser'],['Anzeige',`${innerWidth} × ${innerHeight}, ${document.documentElement.dataset.theme==='dark'?'dunkel':'hell'}`]];
+}
+function meldInhalt(){
+  const e=meld.ex&&ex(meld.ex),art=meld.art==='wunsch'?'Wunsch':'Fehler',t=meld.text.trim(),kurz=t.split('\n')[0].slice(0,70);
+  const zeilen=[t];
+  if(e)zeilen.push('',`**Übung:** ${e.n}`);
+  if(meld.tech)zeilen.push('','---',...meldTechnik().map(([k,v])=>`- ${k}: ${v}`));
+  return {titel:`${art}: ${e?e.n+' – ':''}${kurz}`,text:zeilen.join('\n')};
+}
+function meldLink(){
+  const {titel,text}=meldInhalt(),voll=`${MELD_URL}?title=${encodeURIComponent(titel)}&body=${encodeURIComponent(text)}`;
+  return voll.length<7500?voll:`${MELD_URL}?title=${encodeURIComponent(titel)}`;
+}
+function meldOeffnen(id){
+  if(id!==undefined&&(id||'')!==meld.ex){meld.ex=ex(id)?id:''}
+  dlgState={meld:true};
+  const host=document.getElementById('dlgModal');if(!host)return;
+  const e=meld.ex&&ex(meld.ex),w=meld.art==='wunsch';
+  host.innerHTML=`<div class="dlg-box meld" data-nolang="1" role="dialog" aria-label="Fehler melden oder Wunsch äußern"><h3>Fehler melden oder Wunsch äußern</h3>
+    <div class="lang-seg" style="margin-top:10px">${[['fehler','Fehler'],['wunsch','Wunsch']].map(([k,n])=>`<button type="button" class="${meld.art===k?'on':''}" aria-pressed="${meld.art===k}" data-a="meldArt" data-i="${k}">${n}</button>`).join('')}</div>
+    ${e?`<div class="meld-ex"><span>Übung: <b>${X(e.n)}</b></span><button type="button" class="b s" data-a="meldOhneEx">Entfernen</button></div>`:''}
+    <label class="meld-l" for="meldText">${w?'Was wünschst du dir?':'Was ist passiert, und was hättest du erwartet?'}</label>
+    <textarea id="meldText" rows="5" maxlength="${MELD_MAX}" placeholder="${w?'z. B. Ich möchte Übungen nach Gerät sortieren.':'z. B. Beim Seitheben sind die Schultern verschoben.'}">${X(meld.text)}</textarea>
+    <label class="dlg-chk"><input type="checkbox" id="meldTech" ${meld.tech?'checked':''}><span>Diese Angaben mitschicken<small>${meldTechnik().map(([k,v])=>X(k+': '+v)).join('<br>')}</small></span></label>
+    <p class="meld-h"><b>Öffentlich:</b> Jeder kann die Meldung auf GitHub lesen. Schreib nichts Persönliches hinein. Deine Trainings- und Ernährungsdaten sind nicht dabei.</p>
+    <button type="button" class="b p meld-w" data-a="meldSenden">Weiter zu GitHub</button>
+    <p class="meld-h">Dort tippst du auf „Absenden“ (Create oder Submit). Du brauchst ein GitHub-Konto. Bilder kannst du dort anhängen.</p>
+    <div class="dlg-act"><button type="button" class="b s" data-a="dlgCancel">Schließen</button><button type="button" class="b s" data-a="meldKopie">Text kopieren</button></div></div>`;
+  document.getElementById('meldText').addEventListener('input',x=>{meld.text=x.target.value.slice(0,MELD_MAX)});
+  document.getElementById('meldTech').addEventListener('change',x=>{meld.tech=x.target.checked});
+  host.classList.add('open');syncHist();
+}
+async function meldKopieren(){
+  const {titel,text}=meldInhalt(),t=titel+'\n\n'+text;
+  try{await navigator.clipboard.writeText(t);return true}catch(_){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  a.remove();return ok;
+}
+function meldPruefen(){
+  if(meld.text.trim().length>=10)return true;
+  toast('Beschreib es bitte kurz in einem Satz');const t=document.getElementById('meldText');if(t)t.focus();return false;
+}
+function meldSenden(){
+  if(!meldPruefen())return;
+  if(navigator.onLine===false){toast('Kein Internet. Dein Text bleibt stehen, bis du die App schließt');return}
+  const link=meldLink();
+  meldKopieren(); // Reserve, falls das Formular bei GitHub leer erscheint
+  window.open(link,'_blank','noopener');
+  toast('GitHub geöffnet. Der Text ist auch kopiert');
+}
+const meldKnopf=(id,t)=>`<button type="button" class="b s" data-a="meldAuf" data-i="${id||''}">${t}</button>`;
 function act(a,i,j){switch(a){
 case 'navTab':{
   if(D&&i!=='plan'&&draftDirty()){askDraft(()=>{D=null;act('navTab',i)});return}
@@ -11556,6 +11635,11 @@ case 'gripGoEx':{
   return;
 }
 case 'dlgCancel':{closeDlg();return}
+case 'meldAuf':meldOeffnen(i||'');return;
+case 'meldArt':meld.art=i==='wunsch'?'wunsch':'fehler';meldOeffnen();return;
+case 'meldOhneEx':meldOeffnen('');return;
+case 'meldSenden':meldSenden();return;
+case 'meldKopie':if(meldPruefen())meldKopieren().then(ok=>toast(ok?'Text kopiert':'Kopieren hat nicht geklappt'));return;
 case 'dlgOk':{
   if(dlgState&&dlgState.requireCheck){
     const ck=document.getElementById('dlgChk');

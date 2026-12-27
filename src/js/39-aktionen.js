@@ -73,6 +73,11 @@ case 'gripGoEx':{
   return;
 }
 case 'dlgCancel':{closeDlg();return}
+case 'meldAuf':meldOeffnen(i||'');return;
+case 'meldArt':meld.art=i==='wunsch'?'wunsch':'fehler';meldOeffnen();return;
+case 'meldOhneEx':meldOeffnen('');return;
+case 'meldSenden':meldSenden();return;
+case 'meldKopie':if(meldPruefen())meldKopieren().then(ok=>toast(ok?'Text kopiert':'Kopieren hat nicht geklappt'));return;
 case 'dlgOk':{
   if(dlgState&&dlgState.requireCheck){
     const ck=document.getElementById('dlgChk');

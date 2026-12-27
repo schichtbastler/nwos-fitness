@@ -104,6 +104,11 @@ function vMoreSettings(){
     </div>
     <p class="m" style="margin:8px 0 0;font-size:12.5px">Allgemeine Trainings- und Wellness-Software für gesunde Erwachsene — kein Medizinprodukt, keine Diagnose. Bei Schmerzen oder Vorerkrankungen bitte ärztlich abklären.</p>
   </div>
+  <div class="c" data-nolang="1">
+    <h3>Fehler gefunden oder eine Idee?</h3>
+    <p class="m" style="margin:4px 0 0;font-size:13px">Schreib kurz, was nicht stimmt oder was dir fehlt. Die App füllt die Meldung aus, du schickst sie auf GitHub ab.</p>
+    <div class="r">${meldKnopf('','Fehler melden oder Wunsch äußern')}</div>
+  </div>
   <div class="c" id="kiVermerk" data-nolang="1">
     <h3>Über diese App</h3>
     <p class="m" style="margin:4px 0 0;font-size:13px">Version ${APP_VERSION}</p>

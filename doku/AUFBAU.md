@@ -62,6 +62,7 @@
 | `36-glossar.js` | Begriffserklärungen |
 | `37-seite-wissen.js` | Wissen, Sicherheit, Ernährung |
 | `38-training-starten-speichern.js` | Training starten und speichern |
+| `38a-melden.js` | Fehler melden oder Wunsch äußern (öffnet GitHub) |
 | `39-aktionen.js` | act(): reagiert auf alle Knöpfe |
 | `40-eingaben.js` | Reagiert auf Eingabefelder |
 | `41-bildschirm-wach.js` | Bildschirm anlassen |
