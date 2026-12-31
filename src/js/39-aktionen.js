@@ -476,6 +476,12 @@ case 'glLet':{glLetter=String(i||'');glFocusId='';break}
 
 case 'fibSort':{fibSort=['port','100g','si'].includes(i)?i:'port';break}
 case 'goNutrGuide':{mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;break}
+case 'goEiweiss':{
+  mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;
+  render();
+  setTimeout(()=>{const el=document.getElementById('eiweissKarte');if(el)el.scrollIntoView({block:'start'})},40);
+  return;
+}
 case 'nutrDayTog':{cockpitDay=nutrTodayIsTrain()?'rest':'train';break}
 case 'fd':{if(foodAct(i))return;break}
 case 'fehlerW':{const [id,k]=i.split(':');fehlerBild=k&&FE[k]?{id,k}:{};break}

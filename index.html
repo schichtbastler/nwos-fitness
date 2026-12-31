@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fitness Planer 31.15.0
+  Fitness Planer 31.16.0
   KI-Vermerk: Der Programmcode wurde mit künstlicher Intelligenz erstellt,
   mit Gemini (Google) und Claude (Anthropic). Siehe KI-VERMERK.md im Projekt.
   Diese Datei wird automatisch gebaut. Änderungen gehören in den Ordner src.
@@ -801,6 +801,13 @@ svg.mm.kk{max-width:380px}
 .ed-je label{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--mut)}
 .ed-je input{flex:1;width:100%;min-width:0;min-height:44px;box-sizing:border-box;text-align:center;padding:8px 4px}
 .ed-um{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent-ink);font:inherit;font-size:15px;font-weight:600}
+/* Eiweißarten und Koffein-Abstand: Liste mit Wert rechts */
+.ew{list-style:none;margin:8px 0 0;padding:0}
+.ew li{padding:10px 0;border-top:1px solid var(--line)}
+.ew-k{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ew-k{align-items:baseline}.ew-k>span{flex:none;max-width:60%;text-align:right}.ew-k>span:not([class]){font-weight:700}
+.ew i{display:block;height:4px;border-radius:2px;margin:6px 0 0;background:var(--accent)}
+.ew p{margin:5px 0 0;font-size:14px}.ew p span{color:var(--mut)}
 </style></head><body>
 <header><div class="hd-top"><div class="hd-brand"><span id="hdTitle">Fitness Planer</span><span class="hd-badge" id="hdBadge">Smart</span></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn norm" id="langBtn" data-a="langTog" aria-label="Sprach-Level wechseln" title="Zwischen normaler Sprache und Fachsprache wechseln">Normal</button><button class="th-btn" data-a="goGloss" aria-label="Begriffs-Bibliothek öffnen" title="Begriffs-Bibliothek (Glossar)"><svg viewBox="0 0 24 24" class="uico"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></button><button class="th-btn" id="thBtn" data-a="theme" aria-label="Design wechseln" title="Hell / Dunkel wechseln"><svg viewBox="0 0 24 24" class="uico"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header><nav></nav><div id="sysNote" role="alert"></div><main></main><div id="toast" role="status" aria-live="polite"></div>
 <div id="glossModal" class="gl-ov" role="dialog" aria-modal="true" aria-label="Begriffserklärung"></div>
@@ -810,7 +817,7 @@ svg.mm.kk{max-width:380px}
 <div id="tm"><div class="tm-bar"><div class="tm-fill" id="tmFill"></div></div><div class="tm-left"><span class="tm-lbl">Pause</span><b id="tl"></b></div><div class="tm-act" data-nolang="1"><button class="b s" data-a="tadj" data-i="-15" id="tmMinus">−15s</button><button class="b s" data-a="tadj" data-i="15" id="tmPlus">+15s</button><button class="b s p" data-a="skip">Fertig</button></div></div>
 <script>
 // Wird beim Bauen aus package.json eingesetzt
-const APP_VERSION='31.15.0';
+const APP_VERSION='31.16.0';
 const MN={schulter:'Schultern',brust:'Brust',bizeps:'Bizeps',trizeps:'Trizeps',unterarm:'Unterarme',bauch:'Bauch',ruecken:'Oberer Rücken',lat:'Latissimus',uruecken:'Unterer Rücken',gesaess:'Gesäß',quad:'Oberschenkel vorn',beuger:'Oberschenkel hinten',waden:'Waden',nacken:'Nacken',hueftbeuger:'Hüftbeuger',adduktor:'Adduktoren'};
 const M=[['schulter',20,30,7,6,'fb'],['brust',9,38,9,7,'f'],['bizeps',25,46,4.5,9,'f'],['trizeps',25,46,4.5,9,'b'],['unterarm',28,64,4,9,'fb'],['bauch',6,60,6,11,'f'],['ruecken',8,34,9,8,'b'],['lat',13,48,6,10,'b'],['uruecken',4,64,4,6,'b'],['gesaess',8,80,9,7,'b'],['quad',9,94,7,14,'f'],['beuger',9,94,7,14,'b'],['waden',9,116,5,9,'fb'],['nacken',0,21,5,4,'fb'],['hueftbeuger',8,74,5,5,'f'],['adduktor',4,90,3.5,9,'f']];
 const TIPS={
@@ -7065,7 +7072,7 @@ function nutrResultHtml(res){
     <div class="nutr-ext">
       <div class="nutr-ext-box"><span class="m">Ballaststoffe${qBtn('ballast')}</span><b>${res.fibTarget} g/Tag (${res.fibMin}–${res.fibMax} g)</b><span class="m" style="font-size:11px">${fde(res.fibDensity)} g / 1.000 kcal · 1–3 h Pre-WO arm</span></div>
       <div class="nutr-ext-box"><span class="m">Flüssigkeit (DGE)</span><b>${fde(res.waterMin)}–${fde(res.waterMax)} L/Tag</b><span class="m" style="font-size:11px">Pre-WO (2–4 h): ${res.preWaterMin}–${res.preWaterMax} ml</span></div>
-      <div class="nutr-ext-box"><span class="m">AIS Gruppe A${qBtn('ais')}</span>${res.lock==='minor'?'<b>Nicht unter 18</b><span class="m" style="font-size:11px">Nur nach ärztlicher Rücksprache</span>':`<b>Kreatin 3–5 g/Tag</b><span class="m" style="font-size:11px">Koffein optional: bis ${res.caffMax} mg vor dem Training, höchstens 400 mg am Tag aus allen Quellen</span>`}</div>
+      <div class="nutr-ext-box"><span class="m">AIS Gruppe A${qBtn('ais')}</span>${res.lock==='minor'?'<b>Nicht unter 18</b><span class="m" style="font-size:11px">Nur nach ärztlicher Rücksprache</span>':`<b>Kreatin 3–5 g/Tag</b><span class="m" style="font-size:11px">Koffein optional: bis ${res.caffMax} mg vor dem Training, höchstens 400 mg am Tag aus allen Quellen. Über 100 mg: mindestens 12 Stunden vor dem Schlaf</span>`}</div>
     </div>
 
     ${cycHtml}
@@ -7082,7 +7089,7 @@ function nutrResultHtml(res){
     ${rmrCmpOpen?`<table class="nw-tbl" style="margin-top:6px"><tr><th>RMR-Formel</th><th>Wert</th><th>Eignung</th></tr>${rmrRows}</table>`:''}
     ${calHtml}
     ${res.warnings.map(w=>`<div class="nw-warn" style="margin-top:6px">${X(w)}</div>`).join('')}
-    <div class="r" style="margin-top:8px"><button class="b s" data-a="goNutrGuide">Ballaststoff-, Mikronährstoff- &amp; Supplement-Guide öffnen</button></div>
+    <div class="r" style="margin-top:8px"><button class="b s" data-a="goNutrGuide">Ballaststoff-, Mikronährstoff- &amp; Supplement-Guide öffnen</button><button class="b s" data-a="goEiweiss">Eiweißarten vergleichen</button></div>
   </div>`;
 }
 
@@ -11230,7 +11237,7 @@ const GLOSSARY=[
   // --- MAKROS, BALLASTSTOFFE & SUPPLEMENTS ---
   {id:'diaas',term:'DIAAS (Proteinqualität)',cat:'macro',
     sum:'Internationaler FAO-Standard für die tatsächliche Aminosäuren-Verdaulichkeit im Dünndarm (≥100 exzellent, 75–99 gut, <75 limitiert).',
-    ex:'Milch/Whey/Ei/Soja liegen hoch; Erbsen- + Reisprotein (70:30) hebt den DIAAS von 42 (Reis allein) auf 82. Kollagen liegt wegen fehlendem Tryptophan nahe 0.',
+    ex:'Milch/Whey/Ei/Soja liegen hoch; Reisprotein allein erreicht nur etwa 37, Erbse je nach Quelle bis 82. Zusammen ergänzen sie sich. Kollagen liegt wegen fehlendem Tryptophan nahe 0.',
     app:'Kalorien- & Proteinrechner (Ernährungsform-Puffer) & NWOS-Wissen.',
     rel:['leucin','kreatin']},
   {id:'leucin',term:'Leucin-Schwelle & Anabole Resistenz',cat:'macro',
@@ -11255,11 +11262,11 @@ const GLOSSARY=[
     rel:['ballast','cut']},
   {id:'ais',term:'AIS-Evidenzklassen & Kölner Liste®',cat:'macro',
     sum:'Das ABCD-System des Australian Institute of Sport trennt klar belegte Supplements (Gruppe A) von unwirksamen Produkten; die Kölner Liste® listet unabhängig auf Reinheit geprüfte Produkte.',
-    ex:'Gruppe A für Kraftsport: Kreatin-Monohydrat, Proteinpulver, Koffein. Überflüssig: BCAAs (bei genug Gesamtprotein), Testo-Booster und Kollagen für Muskelaufbau.',
+    ex:'Gruppe A für Kraftsport: Kreatin-Monohydrat, Proteinpulver, Koffein. Überflüssig: BCAAs (bei genug Gesamtprotein), Testo-Booster. Kollagen ist kein Ersatz für normales Eiweiß.',
     app:'NWOS-Wissen → Ernährung (AIS-Tabelle) & Kalorienrechner (Supplement-Box).',
     rel:['kreatin','diaas']},
   {id:'kreatin',term:'Kreatin-Monohydrat & Kollagen',cat:'macro',
-    sum:'Kreatin-Monohydrat (3–5 g/Tag) ist das am besten belegte Kraftsport-Supplement (+10–20 % hochintensive Wdh.); Kollagen zählt dagegen nicht aufs Muskel-Proteinziel.',
+    sum:'Kreatin-Monohydrat (3–5 g/Tag) ist das am besten belegte Kraftsport-Supplement (im Schnitt gut 1 kg mehr fettfreie Masse, teils Wasser); Kollagen zählt dagegen nicht aufs Muskel-Proteinziel.',
     ex:'Kreatin steigert Muskel-Phosphokreatin sicher bei gesunden Nieren (leichte Wasserzunahme im Muskel am Anfang ist kein Fett). Kollagen fehlt Tryptophan (DIAAS ≈ 0).',
     app:'Kalorien- & Proteinrechner (AIS-Box) & NWOS-Wissen → Ernährung.',
     rel:['ais','diaas']},
@@ -11442,6 +11449,8 @@ function vNwInfoNutr(){
     </div>
   </div>
 
+  ${eiweissKarte()}
+
   <div class="c">
     <h3>DGE-Mikronährstoffe im Kraftsport</h3>
     <p class="m" style="margin:2px 0 6px;font-size:12.5px">Typische Lücken bei Defizit, Winterhalbjahr oder pflanzlicher Kost (inkl. Tolerierbarer Obergrenze UL):</p>
@@ -11459,17 +11468,19 @@ function vNwInfoNutr(){
 
   <div class="c">
     <h3>Supplements (AIS-Evidenzklassen &amp; Kölner Liste®)</h3>
-    <table class="nw-tbl">
-      <tr><th>Supplement</th><th>Klasse</th><th>Dosierung &amp; Bewertung</th></tr>
-      <tr><td><b>Kreatin-Monohydrat</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>3–5 g/Tag</b> dauerhaft. +10–20 % hochintensive Wdh., sicher bei gesunden Nieren; besonders stark bei vegetarisch/vegan.</td></tr>
-      <tr><td><b>Proteinpulver</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>20–40 g/Portion</b> (Whey, Casein, Soja, Erbse-Reis 70:30) zum flexiblen Schließen der Tages- &amp; Leucin-Lücke.</td></tr>
-      <tr><td><b>Koffein</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>Bis 200 mg</b> (höchstens 3 mg/kg) ~60 Min. vor dem Training, am Tag höchstens <b>400 mg</b> aus allen Quellen (EFSA 2015, gesunde Erwachsene). Studien nutzen teils 3–6 mg/kg, das liegt oft darüber. Schwanger oder stillend: höchstens 200 mg am Tag. Bei Herzproblemen, Bluthochdruck oder Medikamenten vorher ärztlich fragen. Kein reines Koffeinpulver. Spät am Tag stört es den Schlaf.</td></tr>
-      <tr><td><b>Beta-Alanin</b></td><td><span class="tag">Speziell</span></td><td><b>4–6 g/Tag</b> (Einzeldosen ≤1,6 g) über 4–8 Wo. Nur bei 1–4-Min.-Belastungen (Zirkel/HIIT), kaum Effekt bei kurzen Sätzen.</td></tr>
-      <tr><td><b>Citrullin-Malat</b></td><td><span class="tag">Nachrangig</span></td><td>6–8 g vor Training; gemischte Studienlage &amp; schwankende Qualität.</td></tr>
-      <tr><td><b>BCAAs / Kollagen / Testo-Booster</b></td><td><span class="pr-tag" style="margin:0;background:#FEE2E2;color:#991B1B">Überflüssig</span></td><td>BCAAs ohne Mehrwert bei genug Gesamtprotein; Kollagen (DIAAS ≈ 0) stimuliert MPS nicht; zu 61,5 % der Inhaltsstoffe von Testo-Boostern fanden sich keine Daten zu Testosteron (Clemesha 2020).</td></tr>
-    </table>
+    <ul class="ew">
+      <li><div class="ew-k"><b>Kreatin-Monohydrat</b><span class="nw-pill">Gruppe A</span></div><p><b>3–5 g/Tag</b> dauerhaft. Zusammen mit Krafttraining im Schnitt gut 1 kg mehr fettfreie Masse, ein Teil davon ist Wasser. Für Gesunde gut verträglich. Sag vor einer Blutuntersuchung, dass du Kreatin nimmst: Der Kreatininwert kann leicht steigen. Bei Nierenerkrankung vorher ärztlich klären.</p></li>
+      <li><div class="ew-k"><b>Proteinpulver</b><span class="nw-pill">Gruppe A</span></div><p><b>20–40 g/Portion</b> (Whey, Casein, Soja, Erbse-Reis 70:30) zum flexiblen Schließen der Tages- &amp; Leucin-Lücke.</p></li>
+      <li><div class="ew-k"><b>Koffein</b><span class="nw-pill">Gruppe A</span></div><p><b>Bis 200 mg</b> (höchstens 3 mg/kg) ~60 Min. vor dem Training, am Tag höchstens <b>400 mg</b> aus allen Quellen (EFSA 2015, gesunde Erwachsene). Studien nutzen teils 3–6 mg/kg, das liegt oft darüber. Schwanger oder stillend: höchstens 200 mg am Tag. Bei Herzproblemen, Bluthochdruck oder Medikamenten vorher ärztlich fragen. Kein reines Koffeinpulver. Vor dem Schlaf: bis 100 mg mindestens 4 Stunden Abstand, bei mehr mindestens 12.</p></li>
+      <li><div class="ew-k"><b>Beta-Alanin</b><span class="tag">Speziell</span></div><p><b>4–6 g/Tag</b> (Einzeldosen ≤1,6 g) über 4–8 Wo. Nur bei 1–4-Min.-Belastungen (Zirkel/HIIT), kaum Effekt bei kurzen Sätzen.</p></li>
+      <li><div class="ew-k"><b>Citrullin-Malat</b><span class="tag">Nachrangig</span></div><p>6–8 g vor Training; gemischte Studienlage &amp; schwankende Qualität.</p></li>
+      <li><div class="ew-k"><b>Kollagen</b><span class="tag">Unsicher</span></div><p>Kein Ersatz für normales Eiweiß. Ein Nutzen für Sehnen ist möglich, aber unsicher.</p></li>
+      <li><div class="ew-k"><b>BCAAs / Testo-Booster</b><span class="pr-tag" style="margin:0;background:#FEE2E2;color:#991B1B">Überflüssig</span></div><p>BCAAs ohne Mehrwert bei genug Gesamtprotein; zu 61,5 % der Inhaltsstoffe von Testo-Boostern fanden sich keine Daten zu Testosteron (Clemesha 2020).</p></li>
+    </ul>
     <p class="m" style="margin:6px 0 0;font-size:12px"><b>Rechtlicher Hinweis (DE):</b> Nahrungsergänzungsmittel werden beim BVL nur angezeigt, nicht vorab geprüft. Im Zweifel unabhängig geprüfte Produkte der <b>Kölner Liste®</b> wählen.</p>
   </div>
+
+  ${boosterKarte()}
 
   <div class="c">
     <h3>6-Punkte-Checkliste zur Feinsteuerung</h3>
@@ -11652,6 +11663,49 @@ function vNwInfo(){
     </div>
     <p class="m" style="margin:8px 0 0;font-size:13px"><b>Zweckbestimmung (EU-MDR / MDCG 2025-4):</b> Allgemeine Trainings- und Wellness-Software für gesunde Erwachsene — kein Medizinprodukt, keine Diagnose, keine Reha-Verschreibung. Bei Schmerzen oder Vorerkrankungen bitte ärztlich abklären.<br><b>Produkthaftungsgesetz (ab 09.12.2026) &amp; § 309 Nr. 7a BGB:</b> Keine pauschalen Haftungsausschlüsse; deterministische Sicherheits-Guardrails (Lastsprung-Warnung, Volumen-Obergrenzen, Safety-Bar-Hinweise) sind fest im Code verankert.</p>
     <div class="r"><button class="b p" data-a="exp">JSON-Backup (Alles)</button><label class="b">Importieren<input type="file" accept="application/json" data-f="imp" class="hide"></label>${S.log.length?'<button class="b" data-a="expCsv">Satz-CSV</button><button class="b" data-a="expWkCsv">Wochen-CSV (NWOS)</button>':''}</div>
+  </div>`;
+}
+// Wissen → Ernährung: Eiweißarten im Vergleich und Warnung vor riskanten Boostern.
+// Portion: Gramm reines Eiweiß mit so viel Leucin wie 25 g Whey-Eiweiß (Gorissen 2018, Tabelle 2)
+const EIWEISS=[
+  ['Whey (Molke)',25,'Viel Leucin und am besten untersucht.','Aus Milch. Konzentrat enthält Milchzucker, Isolat meist kaum.'],
+  ['Milcheiweiß',31,'Mischung aus Whey und Casein.','Aus Milch, enthält oft Milchzucker.'],
+  ['Casein',34,'Wird langsam verdaut.','Aus Milch. Abends getrunken nicht besser als tagsüber, wenn die Tagesmenge stimmt.'],
+  ['Reis',37,'Ergänzt Erbse gut.','Allein schwach, weil Lysin fehlt.'],
+  ['Erbse',38,'Ohne Milch und Soja, gut in Mischungen.','Allein wenig Methionin.'],
+  ['Ei',39,'Sehr hochwertig, auch einfach als Lebensmittel.','Nicht geeignet bei Ei-Allergie.'],
+  ['Soja',40,'Über Wochen gleich viel Muskelaufbau wie mit tierischem Eiweiß.','Nicht geeignet bei Soja-Allergie.'],
+  ['Hanf',54,'Rein pflanzlich.','Wenig Leucin, deshalb große Portion.']
+];
+function eiweissKarte(){
+  return `<div class="c" id="eiweissKarte">
+    <h3>Eiweißarten im Vergleich</h3>
+    <p style="margin:4px 0 0;font-size:14px"><b>Die Menge am Tag zählt mehr als die Art.</b> Rund 1,6 g pro kg Körpergewicht reichen den meisten. Normales Essen genügt dafür, Pulver ist nur bequem.</p>
+    <p class="m" style="margin:8px 0 0;font-size:13px">So viel reines Eiweiß liefert gleich viel Leucin wie 25 g aus Whey. Leucin ist der Baustein, der den Muskelaufbau anstößt.</p>
+    <ul class="ew">${EIWEISS.map(([n,g,gut,acht])=>`<li><div class="ew-k"><b>${n}</b><span>${g} g</span></div><i style="width:${Math.round(g/54*100)}%"></i><p>${gut} <span>${acht}</span></p></li>`).join('')}
+      <li><div class="ew-k"><b>Kollagen</b><span>zählt nicht</span></div><p>Kein Ersatz für normales Eiweiß. <span>Ein Nutzen für Sehnen ist möglich, aber unsicher.</span></p></li></ul>
+    <p style="margin:10px 0 0;font-size:14px"><b>Kurz gesagt:</b> Whey, wenn du Milch verträgst. Sonst Soja oder eine Mischung aus Erbse und Reis, dann eher 35 bis 40 g Eiweiß pro Portion.</p>
+    <p class="m" style="margin:8px 0 0;font-size:12px">Die Grammzahl meint das Eiweiß, nicht das Pulver. Einzelne Produkte weichen ab. Quellen: Gorissen 2018, Morton 2018, Messina 2018, Hevia-Larraín 2021, Bischof 2024.</p>
+  </div>`;
+}
+function boosterKarte(){
+  return `<div class="c" id="boosterKarte">
+    <h3>Vorsicht bei Boostern</h3>
+    <p style="margin:4px 0 0;font-size:14px">Fertige Trainingsbooster brauchst du nicht. Eine Tasse Kaffee vor dem Training erfüllt meist den gleichen Zweck.</p>
+    <div class="nw-warn"><b>Nicht kaufen, wenn das draufsteht:</b>
+      <ul style="margin:6px 0 0 18px;padding:0">
+        <li><b>Synephrin oder Bitterorange:</b> kann mit Koffein Blutdruck und Puls gefährlich erhöhen.</li>
+        <li><b>Yohimbin:</b> in Nahrungsergänzung verboten.</li>
+        <li><b>DMAA oder DMHA:</b> unerlaubte Aufputschmittel.</li>
+        <li><b>„Blend“ oder „Matrix“ ohne Mengen:</b> Du weißt nicht, wie viel wovon drin ist.</li>
+      </ul></div>
+    <h4 style="margin:14px 0 4px">Koffein und Schlaf</h4>
+    <p style="margin:0;font-size:14px">Es zählt der Abstand zu deinem Schlaf, nicht die Uhrzeit. Das gilt auch nach der Nachtschicht.</p>
+    <ul class="ew">
+      <li><div class="ew-k"><b>Bis 100 mg</b><span>mindestens 4 Stunden</span></div><p>Etwa eine Tasse Kaffee. Besser sind 8 bis 9 Stunden.</p></li>
+      <li><div class="ew-k"><b>Mehr als 100 mg</b><span>mindestens 12 Stunden</span></div><p>Viele Booster liegen bei rund 200 mg.</p></li>
+    </ul>
+    <p class="m" style="margin:10px 0 0;font-size:12px">Jeder reagiert anders. Booster sind nichts für Jugendliche, in Schwangerschaft und Stillzeit. Bei Herz-, Blutdruck- oder Nierenproblemen und bei Medikamenten vorher ärztlich fragen. Bei Brustschmerz, Herzrasen oder Atemnot nach der Einnahme: 112 rufen. Quellen: Verbraucherzentrale, Bundesinstitut für Risikobewertung, Jagim 2019, Gardiner 2023 und 2025.</p>
   </div>`;
 }
 
@@ -12233,6 +12287,12 @@ case 'glLet':{glLetter=String(i||'');glFocusId='';break}
 
 case 'fibSort':{fibSort=['port','100g','si'].includes(i)?i:'port';break}
 case 'goNutrGuide':{mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;break}
+case 'goEiweiss':{
+  mainTab='more';moreSub='nutr';nwInfoTab='nutr';sub=null;
+  render();
+  setTimeout(()=>{const el=document.getElementById('eiweissKarte');if(el)el.scrollIntoView({block:'start'})},40);
+  return;
+}
 case 'nutrDayTog':{cockpitDay=nutrTodayIsTrain()?'rest':'train';break}
 case 'fd':{if(foodAct(i))return;break}
 case 'fehlerW':{const [id,k]=i.split(':');fehlerBild=k&&FE[k]?{id,k}:{};break}

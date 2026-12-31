@@ -379,7 +379,7 @@ function nutrResultHtml(res){
     <div class="nutr-ext">
       <div class="nutr-ext-box"><span class="m">Ballaststoffe${qBtn('ballast')}</span><b>${res.fibTarget} g/Tag (${res.fibMin}–${res.fibMax} g)</b><span class="m" style="font-size:11px">${fde(res.fibDensity)} g / 1.000 kcal · 1–3 h Pre-WO arm</span></div>
       <div class="nutr-ext-box"><span class="m">Flüssigkeit (DGE)</span><b>${fde(res.waterMin)}–${fde(res.waterMax)} L/Tag</b><span class="m" style="font-size:11px">Pre-WO (2–4 h): ${res.preWaterMin}–${res.preWaterMax} ml</span></div>
-      <div class="nutr-ext-box"><span class="m">AIS Gruppe A${qBtn('ais')}</span>${res.lock==='minor'?'<b>Nicht unter 18</b><span class="m" style="font-size:11px">Nur nach ärztlicher Rücksprache</span>':`<b>Kreatin 3–5 g/Tag</b><span class="m" style="font-size:11px">Koffein optional: bis ${res.caffMax} mg vor dem Training, höchstens 400 mg am Tag aus allen Quellen</span>`}</div>
+      <div class="nutr-ext-box"><span class="m">AIS Gruppe A${qBtn('ais')}</span>${res.lock==='minor'?'<b>Nicht unter 18</b><span class="m" style="font-size:11px">Nur nach ärztlicher Rücksprache</span>':`<b>Kreatin 3–5 g/Tag</b><span class="m" style="font-size:11px">Koffein optional: bis ${res.caffMax} mg vor dem Training, höchstens 400 mg am Tag aus allen Quellen. Über 100 mg: mindestens 12 Stunden vor dem Schlaf</span>`}</div>
     </div>
 
     ${cycHtml}
@@ -396,7 +396,7 @@ function nutrResultHtml(res){
     ${rmrCmpOpen?`<table class="nw-tbl" style="margin-top:6px"><tr><th>RMR-Formel</th><th>Wert</th><th>Eignung</th></tr>${rmrRows}</table>`:''}
     ${calHtml}
     ${res.warnings.map(w=>`<div class="nw-warn" style="margin-top:6px">${X(w)}</div>`).join('')}
-    <div class="r" style="margin-top:8px"><button class="b s" data-a="goNutrGuide">Ballaststoff-, Mikronährstoff- &amp; Supplement-Guide öffnen</button></div>
+    <div class="r" style="margin-top:8px"><button class="b s" data-a="goNutrGuide">Ballaststoff-, Mikronährstoff- &amp; Supplement-Guide öffnen</button><button class="b s" data-a="goEiweiss">Eiweißarten vergleichen</button></div>
   </div>`;
 }
 

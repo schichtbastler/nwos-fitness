@@ -2,6 +2,16 @@
 
 Die erste Zahl steigt bei großen Umbauten, die zweite bei neuen Funktionen, die dritte bei Fehlerbehebungen.
 
+## 31.16.0 (31.12.2026)
+
+- Neu unter „Mehr“ → „Ernährung“: Eiweißarten im Vergleich, mit passender Portion, Vorteil und Nachteil. Der Rechner führt direkt dorthin
+- Neu: Warnung vor riskanten Booster-Zutaten wie Synephrin, Yohimbin, DMAA und DMHA
+- Koffein: Abstand zum Schlaf in Stunden statt „spät am Tag“, passt damit auch zur Schichtarbeit
+- Kreatin: nicht belegte Zahl „+10–20 %“ ersetzt, Hinweis für Blutuntersuchungen ergänzt
+- Kollagen genauer eingeordnet: kein Ersatz für normales Eiweiß, Nutzen für Sehnen unsicher
+- Übersicht der Nahrungsergänzungen als Liste, am Handy ist nichts mehr abgeschnitten
+- Glossar: Wert für Reisprotein berichtigt
+
 ## 31.15.0 (27.12.2026)
 
 - Eigenen Plan erstellen: Name und Zahl der Tage wählen, dann jedem Tag Übungen mit Sätzen und Wiederholungen zuweisen. Der Knopf steht jetzt gut sichtbar unter „Pläne“, bisher fehlte er in der normalen Ansicht

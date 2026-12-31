@@ -62,6 +62,7 @@
 | `35-aufwaermen.js` | Aufwärmprogramm |
 | `36-glossar.js` | Begriffserklärungen |
 | `37-seite-wissen.js` | Wissen, Sicherheit, Ernährung |
+| `37a-eiweiss-und-booster.js` | Eiweißarten im Vergleich, Vorsicht bei Boostern, Koffein und Schlaf |
 | `38-training-starten-speichern.js` | Training starten und speichern |
 | `38a-melden.js` | Fehler melden oder Wunsch äußern (öffnet GitHub) |
 | `39-aktionen.js` | act(): reagiert auf alle Knöpfe |
@@ -80,6 +81,7 @@
 | `test/offline.spec.mjs` | Start ohne Internet |
 | `test/lesbarkeit.spec.mjs` | Kontrast der Schrift, hell und dunkel |
 | `test/bewegungen.spec.mjs` | Animationen: Aufwärmübungen vollständig, Gelenke plausibel, 3D zeichnet |
+| `test/eiweiss.spec.mjs` | Eiweißarten, Booster-Warnung und Koffein-Abstand |
 | `test/ernaehrung.spec.mjs` | Ernährungstagebuch und Einlesen der BLS-Datei |
 | `test/uebersicht.spec.mjs` | Übungsübersicht: alle Übungen, Suche, Blättern, Zurück |
 | `test/lebensmittel.spec.mjs` | Mitgelieferte Lebensmitteldaten und Trefferreihenfolge |

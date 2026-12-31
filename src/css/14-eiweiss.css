@@ -1,0 +1,7 @@
+/* Eiweißarten und Koffein-Abstand: Liste mit Wert rechts */
+.ew{list-style:none;margin:8px 0 0;padding:0}
+.ew li{padding:10px 0;border-top:1px solid var(--line)}
+.ew-k{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ew-k{align-items:baseline}.ew-k>span{flex:none;max-width:60%;text-align:right}.ew-k>span:not([class]){font-weight:700}
+.ew i{display:block;height:4px;border-radius:2px;margin:6px 0 0;background:var(--accent)}
+.ew p{margin:5px 0 0;font-size:14px}.ew p span{color:var(--mut)}

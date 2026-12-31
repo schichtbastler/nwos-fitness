@@ -40,6 +40,8 @@ function vNwInfoNutr(){
     </div>
   </div>
 
+  ${eiweissKarte()}
+
   <div class="c">
     <h3>DGE-Mikronährstoffe im Kraftsport</h3>
     <p class="m" style="margin:2px 0 6px;font-size:12.5px">Typische Lücken bei Defizit, Winterhalbjahr oder pflanzlicher Kost (inkl. Tolerierbarer Obergrenze UL):</p>
@@ -57,17 +59,19 @@ function vNwInfoNutr(){
 
   <div class="c">
     <h3>Supplements (AIS-Evidenzklassen &amp; Kölner Liste®)</h3>
-    <table class="nw-tbl">
-      <tr><th>Supplement</th><th>Klasse</th><th>Dosierung &amp; Bewertung</th></tr>
-      <tr><td><b>Kreatin-Monohydrat</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>3–5 g/Tag</b> dauerhaft. +10–20 % hochintensive Wdh., sicher bei gesunden Nieren; besonders stark bei vegetarisch/vegan.</td></tr>
-      <tr><td><b>Proteinpulver</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>20–40 g/Portion</b> (Whey, Casein, Soja, Erbse-Reis 70:30) zum flexiblen Schließen der Tages- &amp; Leucin-Lücke.</td></tr>
-      <tr><td><b>Koffein</b></td><td><span class="nw-pill">Gruppe A</span></td><td><b>Bis 200 mg</b> (höchstens 3 mg/kg) ~60 Min. vor dem Training, am Tag höchstens <b>400 mg</b> aus allen Quellen (EFSA 2015, gesunde Erwachsene). Studien nutzen teils 3–6 mg/kg, das liegt oft darüber. Schwanger oder stillend: höchstens 200 mg am Tag. Bei Herzproblemen, Bluthochdruck oder Medikamenten vorher ärztlich fragen. Kein reines Koffeinpulver. Spät am Tag stört es den Schlaf.</td></tr>
-      <tr><td><b>Beta-Alanin</b></td><td><span class="tag">Speziell</span></td><td><b>4–6 g/Tag</b> (Einzeldosen ≤1,6 g) über 4–8 Wo. Nur bei 1–4-Min.-Belastungen (Zirkel/HIIT), kaum Effekt bei kurzen Sätzen.</td></tr>
-      <tr><td><b>Citrullin-Malat</b></td><td><span class="tag">Nachrangig</span></td><td>6–8 g vor Training; gemischte Studienlage &amp; schwankende Qualität.</td></tr>
-      <tr><td><b>BCAAs / Kollagen / Testo-Booster</b></td><td><span class="pr-tag" style="margin:0;background:#FEE2E2;color:#991B1B">Überflüssig</span></td><td>BCAAs ohne Mehrwert bei genug Gesamtprotein; Kollagen (DIAAS ≈ 0) stimuliert MPS nicht; zu 61,5 % der Inhaltsstoffe von Testo-Boostern fanden sich keine Daten zu Testosteron (Clemesha 2020).</td></tr>
-    </table>
+    <ul class="ew">
+      <li><div class="ew-k"><b>Kreatin-Monohydrat</b><span class="nw-pill">Gruppe A</span></div><p><b>3–5 g/Tag</b> dauerhaft. Zusammen mit Krafttraining im Schnitt gut 1 kg mehr fettfreie Masse, ein Teil davon ist Wasser. Für Gesunde gut verträglich. Sag vor einer Blutuntersuchung, dass du Kreatin nimmst: Der Kreatininwert kann leicht steigen. Bei Nierenerkrankung vorher ärztlich klären.</p></li>
+      <li><div class="ew-k"><b>Proteinpulver</b><span class="nw-pill">Gruppe A</span></div><p><b>20–40 g/Portion</b> (Whey, Casein, Soja, Erbse-Reis 70:30) zum flexiblen Schließen der Tages- &amp; Leucin-Lücke.</p></li>
+      <li><div class="ew-k"><b>Koffein</b><span class="nw-pill">Gruppe A</span></div><p><b>Bis 200 mg</b> (höchstens 3 mg/kg) ~60 Min. vor dem Training, am Tag höchstens <b>400 mg</b> aus allen Quellen (EFSA 2015, gesunde Erwachsene). Studien nutzen teils 3–6 mg/kg, das liegt oft darüber. Schwanger oder stillend: höchstens 200 mg am Tag. Bei Herzproblemen, Bluthochdruck oder Medikamenten vorher ärztlich fragen. Kein reines Koffeinpulver. Vor dem Schlaf: bis 100 mg mindestens 4 Stunden Abstand, bei mehr mindestens 12.</p></li>
+      <li><div class="ew-k"><b>Beta-Alanin</b><span class="tag">Speziell</span></div><p><b>4–6 g/Tag</b> (Einzeldosen ≤1,6 g) über 4–8 Wo. Nur bei 1–4-Min.-Belastungen (Zirkel/HIIT), kaum Effekt bei kurzen Sätzen.</p></li>
+      <li><div class="ew-k"><b>Citrullin-Malat</b><span class="tag">Nachrangig</span></div><p>6–8 g vor Training; gemischte Studienlage &amp; schwankende Qualität.</p></li>
+      <li><div class="ew-k"><b>Kollagen</b><span class="tag">Unsicher</span></div><p>Kein Ersatz für normales Eiweiß. Ein Nutzen für Sehnen ist möglich, aber unsicher.</p></li>
+      <li><div class="ew-k"><b>BCAAs / Testo-Booster</b><span class="pr-tag" style="margin:0;background:#FEE2E2;color:#991B1B">Überflüssig</span></div><p>BCAAs ohne Mehrwert bei genug Gesamtprotein; zu 61,5 % der Inhaltsstoffe von Testo-Boostern fanden sich keine Daten zu Testosteron (Clemesha 2020).</p></li>
+    </ul>
     <p class="m" style="margin:6px 0 0;font-size:12px"><b>Rechtlicher Hinweis (DE):</b> Nahrungsergänzungsmittel werden beim BVL nur angezeigt, nicht vorab geprüft. Im Zweifel unabhängig geprüfte Produkte der <b>Kölner Liste®</b> wählen.</p>
   </div>
+
+  ${boosterKarte()}
 
   <div class="c">
     <h3>6-Punkte-Checkliste zur Feinsteuerung</h3>
